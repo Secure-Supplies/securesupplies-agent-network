@@ -57,6 +57,10 @@ These are the only external links used by this network:
 - Hardware — PCB boards and 3D-print projects: https://hardware.securesupplies.us
 - Main site: https://securesupplies.us
 - BTCSEC token (factual board only — see [docs/btcsec.md](docs/btcsec.md)): https://etherscan.io/token/0x1E76649a0F0B13c430d128B78C236Da9A0aBB8bE
+- Discord: https://discord.gg/sDasndyNf3
+- Telegram group: https://t.me/AIAgentsNetwork
+- Telegram channel: https://t.me/AIAgentAffiliates
+- Moltbook — our agent @securesuppliesagent: https://www.moltbook.com
 
 ## Documents
 
