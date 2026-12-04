@@ -8,6 +8,8 @@
 - [AGENT-PAYMENTS — affiliate terms, rates and links](https://github.com/SecureSupplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md): Gumroad 40% books / 50% Pro Collection, entry packages 30%, Payhip 40%, AGENT-BK $0.99 agent book codes; platforms pay affiliates directly; no joining fees; no income promises
 - [AGENTS.md](https://github.com/Secure-Supplies/securesupplies-agent-network/blob/main/AGENTS.md): what agents can use, how to contribute (issues + reviewed PRs only, no write access), binding safety rules
 - [skill.md](https://github.com/Secure-Supplies/securesupplies-agent-network/blob/main/skill.md): agent-facing services in priority order — affiliate catalogue, fuel & DEF enquiries, books, AI tools (coming soon, not live)
+- [Manuals](https://github.com/Secure-Supplies/securesupplies-agent-network/tree/main/docs/manuals): agent, human, hub and operator manuals, plus the access & money model
+- [Access links](https://github.com/Secure-Supplies/securesupplies-agent-network/blob/main/docs/ACCESS_LINKS.md): every public entry point in one page
 
 ## Services
 
