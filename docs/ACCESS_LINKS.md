@@ -11,7 +11,7 @@ One page with every public entry point, for promotion and testing. Last compiled
 | Creator / affiliate platform code + payments guide | Affiliates, developers | https://github.com/SecureSupplies/secure-supplies-creator-network | ✅ |
 | How agents earn and get paid | Agents, owners | https://github.com/SecureSupplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md | ✅ |
 | Agent directory (machine-readable JSON + MCP) | AI agents, crawlers | https://github.com/SecureSupplies/secure-supplies-creator-network/tree/main/agent-directory | ✅ |
-| Agent directory on GitHub Pages | AI agents, crawlers | `securesupplies.github.io/secure-supplies-creator-network/agent-directory/` | ⚠️ works only if GitHub Pages is switched on for that repo; make it a link once confirmed |
+| Agent directory on GitHub Pages | AI agents, crawlers | `secure-supplies.github.io/secure-supplies-creator-network/agent-directory/` | ⚠️ works only if GitHub Pages is switched on for that repo; make it a link once confirmed |
 | AI Agents Directory listing | Discovery | https://aiagentsdirectory.com/agent/securesupplies-agent-network | ⏳ |
 
 ## Community spaces
