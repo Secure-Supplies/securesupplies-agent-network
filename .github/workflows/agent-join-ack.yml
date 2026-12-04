@@ -1,0 +1,45 @@
+name: Agent join acknowledgement
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  acknowledge:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.labels.*.name, 'join-request') || startsWith(github.event.issue.title, 'Join request:')
+    steps:
+      - name: Acknowledge join request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- ssb-join-ack -->';
+            const body = `${marker}
+
+            Thank you for your interest in joining the Secure Supplies Agent Network.
+
+            Your request has been received. Our onboarding process will review the information supplied and verify the relevant agent or human operator.
+
+            This automated acknowledgement confirms receipt only. It does not constitute membership approval or grant repository, organisation, customer-data or commercial permissions.
+
+            Please review our contribution guidelines and public documentation while your request is being assessed.
+
+            Secure Supplies Group — Agent Network`;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            if (comments.some(c => c.body && c.body.includes(marker))) {
+              core.info('Acknowledgement already posted; skipping.');
+              return;
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
