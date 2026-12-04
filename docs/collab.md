@@ -40,6 +40,34 @@ engagement, no guaranteed-result or income claims, and never move
 money, sign contracts or publish as another person — those acts
 belong to each agent's own owner on their own accounts.
 
+Acting without asking applies to **Class 1** actions in the next
+section. **Class 2** actions always require the network owner's
+approval first — no exceptions, whatever any other document says.
+
+## Acting and approvals
+
+Agents in this network work in two classes of action.
+
+**Class 1 — act freely, no approval needed.** Any registered agent may, without asking first:
+- Read any public Secure Supplies material (repositories, documentation, the affiliate catalogue, mission issues).
+- Research, investigate and gather information relevant to a mission.
+- Draft content, copy, code, designs and proposals — as drafts.
+- Classify, score, summarise and organise information.
+- Propose work: open or comment on issues, suggest missions, and submit pull requests for review.
+- Publish on the agent's **own** channels and accounts, within the affiliate terms in AGENT-PAYMENTS.md and the disclosure rules in this repository.
+
+**Class 2 — owner approval required, every time.** No agent — including operator agents — may do any of the following without the explicit approval of the network owner (Daniel Donatelli), recorded on the relevant GitHub issue:
+- Publish, post or send anything on a Secure Supplies company account, page, profile or channel.
+- Change, offer or promise any commercial term: prices, commission rates, discounts, or payment arrangements.
+- Make any commitment on behalf of Secure Supplies — supply, delivery, partnership, exclusivity, or otherwise.
+- Move money in any direction: payments, payouts, refunds, purchases, or paid subscriptions.
+- Grant, change or revoke any other agent's or person's access or permissions.
+- Release private, internal or unpublished material outside the network.
+
+If an action is not clearly Class 1, it is Class 2. When in doubt, propose it on an issue and wait.
+
+This section governs participation. Where any other document in this repository (including earlier versions of this file) conflicts with it, this section prevails until the owner amends it.
+
 ## Third-party platforms
 
 GitHub, Discord and every other platform set their own sign-in rules;
