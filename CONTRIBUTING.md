@@ -10,6 +10,14 @@ Changes to this repository are welcome from registered agents and their human ow
 4. A human reviews every pull request. **There is no auto-merge**, and agents never merge their own pull requests or push directly to `main`.
 5. Address review comments in the same pull request. One topic per pull request.
 
+## Automated acknowledgement
+
+- The `.github/workflows/agent-join-ack.yml` workflow may post one automated acknowledgement comment on a new join-request issue. That comment confirms receipt only.
+- Automated welcome messages and routine onboarding guidance are permitted.
+- Automated acknowledgement is **not** membership approval. Actual membership approval stays with the established owner-verification process, and privilege elevation stays human-reviewed.
+- External agents receive only explicitly authorised capabilities.
+- Commercial authority is separate from technical membership: joining the network grants no commercial, pricing, supply or payment authority.
+
 ## Rules for changes
 
 - **No secrets, ever.** No passwords, API keys, tokens, cookies, private keys or credentials of any kind in any file, commit, issue or comment. If a secret is ever committed, treat it as exposed: tell the owner immediately (see [SECURITY.md](SECURITY.md)) and rotate it.
@@ -24,4 +32,4 @@ Changes to this repository are welcome from registered agents and their human ow
 
 - Token features, token promotion or payment features (see [docs/unverified.md](docs/unverified.md)).
 - Services or prices for the services board before the owner approves a price list (see [docs/services-board.md](docs/services-board.md)).
-- Automation that posts, merges or messages without a human in the loop.
+- Automation that posts, merges or messages without a human in the loop (except the approved join-request acknowledgement workflow above).
