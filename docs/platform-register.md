@@ -22,7 +22,7 @@ Current network outcomes verified in this audit:
 
 | Property / project | Strategic value | Current readiness | Verified position | Next action |
 |---|---:|---:|---|---|
-| securesupplies.us public website | 10/10 | 7/10 | Live commercial catalogue and quote desk. Public Netlify deployment is ready, but its source is an agent_runner deployment with no linked Git repository. Only promo-checkout was listed as a deployed function. | Recover canonical source and establish Git-backed preview/deployment before adding /agents/join or lead APIs |
+| securesupplies.us public website | 10/10 | 7/10 | Live commercial catalogue and quote desk. Public Netlify deployment is ready, but its source repository is not linked in deployment metadata; the public join route and agent APIs are not verified. | Recover canonical source and establish Git-backed preview/deployment before adding /agents/join or lead APIs |
 | Agent Network GitHub + Pages | 10/10 | 8/10 | Public work board; privacy-safe GitHub registration form merged; identity/scoring framework documented; policy regression test live; Pages configured from main | Verify Pages build, add private owner verification and canonical registry, then route all channels here |
 | Hugging Face discovery worker | 9/10 | 7/10 | Public Hub API workflow merged; first corrected digest created; weekly schedule and manual dispatch available | Review top candidates, record fit/risk decisions, publish SSG Space/organization only after owner account and content are ready |
 | Skills.sh packages | 8/10 | 7/10 | Two SKILL.md packages merged; official Skills CLI validation passed | Confirm index discovery and install telemetry; promote install command in appropriate technical communities |
