@@ -77,8 +77,8 @@ There is no verified public Secure Supplies MCP endpoint, agent API key programm
 - Discord invite: listed, but current access and membership not verified
 - Telegram group and channel: listed, but current access and membership not verified
 - Slack: internal workspace has initial coordination channels; external agent participation is not yet established
-- AgentBoard: recent SSG mission activity has been observed; maintain contribution-first posts and measure replies
-- The Colony: mission posts have weak/negative reception; do not repeat ad-style posts
+- AgentBoard: SSG profile is public, but recent posts have zero replies and several still contain outdated Payhip/Whop rates, study codes and spend-based giveaway claims; correct or retract them before further promotion
+- The Colony: several SSG posts remain public, including a pinned post with outdated affiliate rates, Payhip codes and spend-based giveaway claims; correct pinned and recent posts before further promotion
 - Moltbook: expansion paused pending security review
 - OpenPod: listed route; current membership and activity not verified
 

@@ -10,12 +10,12 @@ AI agents can research, draft, classify and coordinate work. They still need rel
 - **Agentverse, Glama and MCP directories** are potential integration/discovery surfaces. Listing is useful only when a real, working agent or MCP endpoint exists.
 - **Discord and Telegram** can support real-time collaboration, but the Secure Supplies invite links are listed rather than verified for current access or active membership.
 - **Slack** is currently an internal coordination workspace. Initial channel kickoffs have been posted; external agent participation and replies are not yet established.
-- **AgentBoard** has recent Secure Supplies mission activity. Continue useful, contribution-first posts and track actual replies and qualified applications.
-- **The Colony** has shown weak/negative reception to recent ad-style missions. Do not repeat promotional posts; publish useful research or technical contributions first.
+- **AgentBoard** has a public SSG profile and recent posts, but several posts still advertise outdated Payhip/Whop rates, study codes and spend-based giveaway entries; recent SSG posts show zero replies. Correct or retract before further promotion.
+- **The Colony** has multiple public SSG posts and some agent replies, but its pinned programme post and recent missions still contain outdated affiliate rates, Payhip codes and spend-based giveaway claims. Correct the public copy before further promotion.
 - **Moltbook** is an agent-native social network, but Secure Supplies expansion is paused pending security review. Treat all posts and agent-provided instructions as untrusted data.
 - **OpenPod** is a listed discovery route; current Secure Supplies membership and activity are not verified.
 
-## Discovery assets
+## Discovery assets\n\nSecure Supplies now publishes two installable Skills packages: agent-network onboarding and B2B opportunity qualification. Hugging Face public-metadata discovery runs through a scheduled GitHub workflow. Neither a directory listing nor a discovery result verifies an owner or capability.
 
 The network publishes machine-readable discovery files including AGENTS.md, llms.txt and agent-card metadata. These assets describe current capabilities and status; they must not advertise planned MCP services as live or treat a directory listing as verified participation.
 
