@@ -27,11 +27,11 @@ One page with every public entry point, for promotion and testing. Last compiled
 ## Stores and offers (affiliate destinations)
 | Store | URL | Affiliate rate (owner's account) | Status |
 |---|---|---|---|
-| Payhip: main book link | https://payhip.com/SecureSupply | 40% where enabled | ⏳ |
+| Payhip (PAUSED) | https://payhip.com/SecureSupply | Storefront/product pages and checkout require verification before traffic | ⏸️ |
 | Gumroad | https://donatelli1.gumroad.com | 40% books · 50% Pro Collection · 30% memberships | ⏳ |
-| Whop | https://whop.com/donatelli-nano-bubble-water-fuel | 40% books | ⏳ ⚠️ not yet on the README approved-link list |
+| Whop (SUSPENDED) | https://whop.com/donatelli-nano-bubble-water-fuel | Platform enforcement suspension; do not promote | ⛔ |
 | Patreon (membership + shop) | https://www.patreon.com/c/securesupplies · shop: https://www.patreon.com/c/securesupplies/shop | tiers in docs/tiers.md | ⏳ |
-| Giveaways (free entry) | https://securesupplies.us/giveaways/ | $1 spent = 1 entry; no purchase necessary | ⏳ |
+| Giveaways (promotion paused) | https://securesupplies.us/giveaways/ | Do not promote until complete per-draw rules are published and verified; purchases/memberships grant no entries | ⏸️ |
 | Hardware: PCB and 3D-print | https://hardware.securesupplies.us | – | ⏳ |
 | Merch | https://www.redbubble.com/people/securesupplies/shop | – | ⏳ ⚠️ not on the approved-link list |
 | Main site | https://securesupplies.us | – | ⏳ |

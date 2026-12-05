@@ -1,0 +1,25 @@
+name: Public policy consistency
+
+on:
+  pull_request:
+    paths:
+      - '**/*.md'
+      - '**/*.json'
+      - '**/*.txt'
+      - '.github/scripts/public-policy-check.js'
+      - '.github/workflows/public-policy-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check public policy and privacy claims
+        run: node .github/scripts/public-policy-check.js
