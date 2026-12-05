@@ -61,7 +61,7 @@ test('runner: comment on #1 mentions the author; bot comment ignored', async () 
 test('roster counts per team', async () => {
   const gh = fakeGithub([{ number: 3, labels: [{ name: 'submitted' }, { name: 'team-fuel' }] }, { number: 4, labels: ['submitted', 'team-fuel'] }]);
   await a.roster({ github: gh, context: ctx('schedule', {}) });
-  assert.match(gh.calls[0].args.body, /\| Fuel & DEF Supply \| 2 \| #3 #4 \|/);
+  assert.match(gh.calls[0].args.body, /\| Fuel, DEF & Industrial Supply \| 2 \| #3 #4 \|/);
 });
 
 test('idempotent: no second welcome to the same author on #1; secret warning posted once', async () => {
