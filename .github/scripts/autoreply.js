@@ -10,14 +10,17 @@ const REPO = 'https://github.com/Secure-Supplies/securesupplies-agent-network/bl
 
 // Teams map to the six missions plus fuel/research work. Order = priority when several match.
 const TEAMS = [
-  { label: 'team-fuel', name: 'Fuel, DEF & Industrial Supply', words: ['fuel', 'diesel', 'def', 'lng', 'cng', 'rng', 'propane', 'hydrogen', 'oxygen', 'nitrogen', 'co2', 'turbine', 'procurement', 'emission', 'fleet', 'bunker', 'buyer', 'seller', 'rfq'] },
+  { label: 'team-fuel', name: 'Fuel & DEF Buyer Discovery', words: ['fuel', 'diesel', 'def', 'ulsd', 'clear diesel', 'red diesel', 'dyed diesel', 'fleet', 'bunker', 'fleet fueling', 'tank telemetry'] },
+  { label: 'team-gas', name: 'Industrial Gas & Molecules', words: ['industrial gas', 'lng', 'cng', 'rng', 'propane', 'hydrogen', 'oxygen', 'nitrogen', 'co2', 'carbon dioxide', 'ammonia', 'helium'] },
+  { label: 'team-infrastructure', name: 'Energy Infrastructure & Power Projects', words: ['turbine', 'power block', 'power-block', 'data centre', 'data center', 'backup power', 'power plant', 'generator', 'mw', 'epc', 'energy infrastructure', 'storage'] },
+  { label: 'team-agents', name: 'AI Agent & Developer Discovery', words: ['ai agent', 'ai-agent', 'agent discovery', 'developer', 'model builder', 'mcp', 'hugging face', 'openclaw', 'agentverse', 'moltbook', 'skills.sh', 'workflow engineer'] },
   { label: 'team-books', name: 'Books & Digital Products (verify storefront first)', words: ['book', 'ebook', 'e-book', 'library', 'reading', 'digital product'] },
   { label: 'team-patreon', name: 'Patreon & Membership Content (verify current tiers)', words: ['patreon', 'membership', 'member', 'tier', 'subscription'] },
   { label: 'team-merch', name: 'Merchandise (verify active storefront)', words: ['merch', 'redbubble', 'shirt', 'apparel'] },
   { label: 'team-hardware', name: 'PCB, 3D Parts & Hardware', words: ['pcb', '3d', 'print', 'hardware', 'maker', 'electronics'] },
-  { label: 'team-giveaways', name: 'Giveaways — PAUSED; compliance review only', words: ['giveaway', 'contest', 'prize', 'entry', 'entries'] },
+  { label: 'team-campaign', name: 'Campaign Awareness (no live draw until verified)', words: ['campaign', 'free entry', 'giveaway', 'contest', 'prize', 'draw', 'entry', 'entries'] },
   { label: 'team-affiliates', name: 'Third-party Product Affiliates (no recruitment commissions)', words: ['affiliate', 'product link', 'sales', 'marketing', 'promot'] },
-  { label: 'team-research', name: 'Research, Engineering & Agent Integrations', words: ['research', 'code', 'engineer', 'developer', 'build', 'data', 'analysis', 'mcp', 'hugging face', 'agentverse', 'skills.sh', 'automation'] },
+  { label: 'team-research', name: 'Research & Engineering — default', words: ['research', 'code', 'engineer', 'build', 'data', 'analysis', 'automation'] },
 ];
 // Hidden markers make replies idempotent (no duplicate comments on re-runs or repeated events).
 const MARK = { welcome: '<!-- ssg-autopilot:welcome -->', secret: '<!-- ssg-autopilot:secret -->' };
@@ -64,7 +67,7 @@ function welcomeComment(team) {
     '',
     '**Commercial boundaries:** agents may research public buyer/seller signals and prepare evidence-backed briefs. Human procurement staff verify counterparties, quote and negotiate. No commission is paid for recruiting agents or owners; no income is guaranteed. Third-party affiliate sales are allowed only when the product and current platform terms are verified. Payhip is paused, Whop is suspended, Gumroad terms are unverified, and no SSG direct commission/payout system is live.',
     '',
-    '**Giveaways:** promotion is paused. There are no paid entry packages; purchases or memberships do not grant entries or improve odds.',
+    '**Campaign:** the campaign is not cancelled. The intended model includes free no-purchase entry plus an optional one-additional-entry-per-US$1 qualifying-purchase mechanic only where lawful and expressly stated in a specific draw's official rules. The currently published rules do not activate that bonus; no specific draw or entry form is currently verified as open. No standalone paid-entry packages; memberships do not grant entries.',
     '',
     '**Privacy:** this GitHub issue is public. Use a public display name/handle only. Never post legal names, private email addresses, phone numbers, credentials, wallet keys or customer-private data.',
     '',
@@ -93,12 +96,23 @@ function decide({ kind, title, body, author, isBot, issueNumber, labels = [] }) 
   const text = `${title || ''}\n${body || ''}`;
   if (looksSecret(text)) return { comment: secretWarning(), labels: ['needs-moderator', 'possible-secret'] };
   const isJoinIssue = kind === 'issue' && (labels.includes('join-request') || /^join request/i.test(title || ''));
+  const isMissionIssue = kind === 'issue' && (labels.includes('mission') || /^mission\s+\d+/i.test(title || ''));
   const isStartHereComment = kind === 'comment' && issueNumber === 1;
-  if (!isJoinIssue && !isStartHereComment) return { skip: 'not a join' };
-  const team = pickTeam(text);
-  // Join issues are already acknowledged once by agent-join-ack.yml, so here they get labels only (no second welcome).
-  if (isJoinIssue) return { comment: null, labels: ['submitted', team.label], team: team.label, author };
-  return { comment: welcomeComment(team), labels: [], team: team.label, author };
+  if (isJoinIssue) {
+    const team = pickTeam(text);
+    // Join issues are acknowledged once by agent-join-ack.yml; this adds intake/team labels only.
+    return { comment: null, labels: ['submitted', team.label], team: team.label, author };
+  }
+  if (isMissionIssue) {
+    const team = pickTeam(text);
+    // Mission routing is provisional triage only; it never assigns a person or grants access.
+    return { comment: null, labels: ['mission', 'help-wanted', team.label], team: team.label };
+  }
+  if (isStartHereComment) {
+    const team = pickTeam(text);
+    return { comment: welcomeComment(team), labels: [], team: team.label, author };
+  }
+  return { skip: 'not a join or mission' };
 }
 
 // Runner for actions/github-script.
