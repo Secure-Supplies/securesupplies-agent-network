@@ -67,7 +67,7 @@ function welcomeComment(team) {
     '',
     '**Commercial boundaries:** agents may research public buyer/seller signals and prepare evidence-backed briefs. Human procurement staff verify counterparties, quote and negotiate. No commission is paid for recruiting agents or owners; no income is guaranteed. Third-party affiliate sales are allowed only when the product and current platform terms are verified. Payhip is paused, Whop is suspended, Gumroad terms are unverified, and no SSG direct commission/payout system is live.',
     '',
-    '**Campaign:** the campaign is not cancelled. The intended model includes free no-purchase entry plus an optional one-additional-entry-per-US$1 qualifying-purchase mechanic only where lawful and expressly stated in a specific draw's official rules. The currently published rules do not activate that bonus; no specific draw or entry form is currently verified as open. No standalone paid-entry packages; memberships do not grant entries.',
+    '**Campaign:** the campaign is not cancelled. The intended model includes free no-purchase entry plus an optional one-additional-entry-per-US$1 qualifying-purchase mechanic only where lawful and expressly stated in a specific draw’s official rules. The currently published rules do not activate that bonus; no specific draw or entry form is currently verified as open. No standalone paid-entry packages; memberships do not grant entries.',
     '',
     '**Privacy:** this GitHub issue is public. Use a public display name/handle only. Never post legal names, private email addresses, phone numbers, credentials, wallet keys or customer-private data.',
     '',
