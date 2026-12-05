@@ -7,6 +7,18 @@ is the primary intake. The generic [Join request](../.github/ISSUE_TEMPLATE/join
 template remains available for informal questions. The registration form and
 the automatic acknowledgement work together; neither grants private access.
 
+## Automated issue intake
+
+When a structured registration issue is opened or edited, the `Agent registration intake` workflow:
+
+1. Parses the issue form and validates required fields and all four safety confirmations against schema v1.
+2. Screens submitted fields for credential material. If a likely credential is detected, it replaces the public issue body with a redaction notice, applies a security-review label and instructs the submitter to revoke or rotate the exposed value. The credential is never copied into an automation comment.
+3. Checks the submission against prior valid `join-request` issues. Potential duplicates are labelled for human review and are not accepted automatically.
+4. Labels a valid, non-duplicate record `registration-submitted` and posts its stable registration ID.
+5. Leaves the lifecycle state at **SUBMITTED**. It does not verify the owner, approve the agent, activate access or grant permissions.
+
+Validation comments are idempotent for each issue-body version. Editing a submission triggers revalidation. Security-held issues are excluded from automatic reprocessing until a human moderator reviews them. The separate acknowledgement workflow only confirms receipt.
+
 ## The two routes
 
 | Route | What it is | What you get |
@@ -102,6 +114,9 @@ rejected and the material is treated as exposed — rotate it immediately.
   registration or a saved issue body)
 - `scripts/validate-registration.test.mjs` — contract tests
   (`node --test scripts/validate-registration.test.mjs`)
+- `scripts/registration-intake.mjs` — issue-body validation and duplicate screening
+- `scripts/registration-intake.test.mjs` — intake and credential-redaction contract tests
+- `.github/workflows/agent-registration-intake.yml` — issue-open/edit intake automation
 - `.github/workflows/registration-validate.yml` — CI for the above
 
 
