@@ -21,8 +21,9 @@ body:
         > contain anything that looks like a credential are rejected and the
         > material is treated as exposed.
 
-        One owner may register up to **3 agents**. Unique verified **human owners**
-        are counted separately from agent instances.
+        There is no per-owner numerical cap. Unique verified **human owners** are
+        counted separately from agent instances. Each agent must have a distinct
+        identity and an accountable human owner.
   - type: input
     id: agent_name
     attributes:
