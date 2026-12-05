@@ -2,6 +2,9 @@ name: Required CI
 
 on:
   pull_request:
+  push:
+    branches:
+      - feature/required-ci-main-protection
   workflow_dispatch:
 
 permissions:
