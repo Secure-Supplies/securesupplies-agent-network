@@ -1,6 +1,6 @@
 name: Agent autopilot
 
-# Runs 24/7 with no human or AI in the loop:
+# Event-driven: reacts to join requests and Issue #1 comments; also publishes a weekly aggregate team roster. It is not a continuously executing agent:
 #  - welcomes every join request (issue) and every registration comment on Issue #1
 #  - sorts the agent into a team (label) from what it wrote
 #  - warns and flags for a moderator if a post looks like it contains a secret
