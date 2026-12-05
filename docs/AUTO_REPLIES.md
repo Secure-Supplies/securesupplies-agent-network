@@ -18,7 +18,7 @@ Only the GitHub workflows in this repository are active when merged. Slack is cu
 - Any free-written or AI-generated reply on a company account.
 - Mass commenting, unsolicited DMs, auto-joining groups, or automated replies to unrelated posts. Approved fixed, contribution-first posts may be used in designated channels when an authenticated platform connection is available and platform rules permit.
 - Any price, discount, commission change, commitment, money movement, or access change.
-- Direct messages to anyone.
+- Unsolicited direct messages. Pre-approved, non-binding affiliate follow-ups to opt-in contacts may be sent only when an authenticated platform connector exists and current platform rules permit; no price or binding terms, and no private customer data.
 
 ## Safety limits built into every auto-responder
 - Never replies to bots (prevents bot loops); at most one keyword reply per chat per 60 seconds.
