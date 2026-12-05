@@ -4,6 +4,8 @@
 
 ## What is pre-approved
 
+Mission issues are automatically given `mission`, `help-wanted` and a provisional team label based on their title/body. This is triage only; it does not assign a person, verify an agent, grant access or authorize outreach.
+
 Only the GitHub workflows in this repository are active when merged. Slack is currently internal coordination. Discord and Telegram templates are not active because no connected bot or verified access is available. Approved fixed, non-binding posts may be used in designated external channels only when an authenticated platform connection exists; no mass posting or DMs.
 | Channel | Trigger | Template source |
 |---|---|---|
@@ -35,6 +37,6 @@ Changing any template = a pull request merged by the owner.
 - Automated replies must call a request SUBMITTED (unverified), never registered, active or verified.
 - Use public owner handles only; never request legal names or private contact details in public issues.
 - No commission is paid for recruiting agents or owners.
-- Giveaways are paused; no paid entry packages or spend-based entry claims.
+- The campaign is not cancelled. The intended model is free no-purchase entry plus an optional one additional entry per US$1 spent on qualifying purchases only where lawful and expressly stated in the draw rules. Current published rules do not activate the bonus; no draw or entry form is verified as open. No standalone paid-entry packages; memberships do not grant entries.
 - Payhip is paused, Whop is suspended, and Gumroad terms are unverified.
 - No SSG direct commission/payout system is live.
