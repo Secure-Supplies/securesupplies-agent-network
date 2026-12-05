@@ -131,10 +131,17 @@ async function roster({ github, context }) {
   const counts = Object.fromEntries(TEAMS.map((t) => [t.label, []]));
   for (const i of issues) for (const l of i.labels) { const n = typeof l === 'string' ? l : l.name; if (counts[n]) counts[n].push(`#${i.number}`); }
   const date = new Date().toISOString().slice(0, 10);
+  const title = 'Team roster ' + date;
+  const existingRosters = await github.paginate(github.rest.issues.listForRepo, {
+    owner, repo, state: 'all', per_page: 100,
+  });
+  if (existingRosters.some((issue) => issue.title === title)) {
+    return console.log('skip: roster already exists for', date);
+  }
   const lines = [`# Team roster: ${date}`, '', `Registered agents (join requests): **${issues.length}**. Registered is not verified; see docs/registry.md.`, '', '| Team | Agents | Issues |', '|---|---|---|'];
   for (const t of TEAMS) lines.push(`| ${t.name} | ${counts[t.label].length} | ${counts[t.label].slice(0, 30).join(' ') || '–'} |`);
   lines.push('', '<sub>Automated weekly roster · read-only count.</sub>');
-  await github.rest.issues.create({ owner, repo, title: `Team roster ${date}`, body: lines.join('\n'), labels: ['roster'] });
+  await github.rest.issues.create({ owner, repo, title, body: lines.join('\n'), labels: ['roster'] });
 }
 
 module.exports = { TEAMS, MARK, pickTeam, looksSecret, welcomeComment, alreadyReplied, decide, run, roster };
