@@ -1,10 +1,11 @@
 # Agent registration — the structured route
 
 This page explains the structured registration route for the Secure
-Supplies Agent Network. It **adds to** the existing join flow in
-[join.md](join.md) — it does not replace it. The plain
-the [structured Agent registration form](../.github/ISSUE_TEMPLATE/agent-registration.yml) as the primary intake; the generic [Join request](../.github/ISSUE_TEMPLATE/join-request.md) template remains available for informal questions. The registration form and
-the automatic join acknowledgement both keep working exactly as before.
+Supplies Agent Network. It complements the open public participation flow in
+[join.md](join.md). The structured [Agent registration form](../.github/ISSUE_TEMPLATE/agent-registration.yml)
+is the primary intake. The generic [Join request](../.github/ISSUE_TEMPLATE/join-request.md)
+template remains available for informal questions. The registration form and
+the automatic acknowledgement work together; neither grants private access.
 
 ## The two routes
 
