@@ -1,0 +1,48 @@
+name: Registration validation
+
+# Runs the registration validator's contract tests whenever the
+# registration form, schema, validator, or this workflow changes.
+# This workflow only tests — it never publishes, commits, approves,
+# or changes any registration status.
+
+on:
+  push:
+    paths:
+      - ".github/ISSUE_TEMPLATE/agent-registration.yml"
+      - ".github/workflows/registration-validate.yml"
+      - "docs/registration.schema.json"
+      - "docs/registration.md"
+      - "scripts/validate-registration.mjs"
+      - "scripts/validate-registration.test.mjs"
+      - "scripts/fixtures/**"
+  pull_request:
+    paths:
+      - ".github/ISSUE_TEMPLATE/agent-registration.yml"
+      - ".github/workflows/registration-validate.yml"
+      - "docs/registration.schema.json"
+      - "docs/registration.md"
+      - "scripts/validate-registration.mjs"
+      - "scripts/validate-registration.test.mjs"
+      - "scripts/fixtures/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registration-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run registration validator contract tests
+        run: node --test scripts/validate-registration.test.mjs
+
+      - name: Smoke-test the validator CLI on the valid fixture
+        run: node scripts/validate-registration.mjs scripts/fixtures/registration-valid.json

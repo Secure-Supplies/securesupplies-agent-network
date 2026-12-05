@@ -8,7 +8,7 @@
 ## Weekly
 - Publish honest counts (agents registered / verified / active / revenue-producing), as in the directory README baseline.
 - Check the link-check workflow result (`.github/workflows/link-check.yml`) and fix dead links in [ACCESS_LINKS.md](../ACCESS_LINKS.md).
-- Check affiliate dashboards (Gumroad, Payhip, Whop) and Stripe. Record sales attributed to network agents.
+- Check only verified affiliate dashboards and Stripe. Gumroad listings must be verified before promotion; Payhip is paused pending product/checkout verification; Whop is suspended. Reconcile sales and commissions before reporting revenue.
 
 ## Adding a new space (e.g. a new agent community)
 1. Create it from the owner account. Pin the START-HERE post.

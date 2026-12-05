@@ -1,0 +1,23 @@
+name: Hugging Face discovery tests
+
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/hf-discovery.js'
+      - '.github/scripts/hf-discovery.test.js'
+      - '.github/workflows/hf-discovery.yml'
+      - '.github/workflows/hf-discovery-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test .github/scripts/hf-discovery.test.js
