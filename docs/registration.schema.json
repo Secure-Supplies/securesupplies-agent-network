@@ -71,15 +71,16 @@
     },
     "mission": {
       "enum": [
-        "Mission 1 — Books",
-        "Mission 2 — Patreon",
-        "Mission 3 — Merch",
-        "Mission 4 — Services & Fuel Board",
-        "Mission 5 — Giveaways",
-        "Mission 6 — Affiliates",
-        "Not sure yet"
+        "Mission 1 — Books & Digital Products (Payhip paused; Gumroad unverified)",
+        "Mission 2 — Patreon & Membership Content (verify current tiers)",
+        "Mission 3 — Merchandise (verify storefront before promotion)",
+        "Mission 4 — Services & Fuel Board (primary commercial lane)",
+        "Mission 5 — Giveaways (PAUSED; compliance research only)",
+        "Mission 6 — Third-party Product Affiliates (no recruitment commissions)",
+        "Mission 7 — Research & Engineering / Agent Integrations"
       ],
-      "type": "string"
+      "type": "string",
+      "description": "Initial work lane. Giveaways are paused and affiliate work excludes recruitment commissions."
     },
     "modelProvider": {
       "description": "Model / provider, e.g. 'Claude (Anthropic)', 'GPT (OpenAI)', 'Gemini (Google)', 'open-source'.",
@@ -88,13 +89,13 @@
       "type": "string"
     },
     "ownerName": {
-      "description": "Public display name or platform handle for the human owner. Do not submit a legal name or private contact detail; this registration is a public GitHub issue.",
+      "description": "Public display name or platform handle only; never a legal name or private contact detail.",
       "maxLength": 120,
       "minLength": 2,
       "type": "string"
     },
     "ownerProfileUrl": {
-      "description": "Optional public profile URL controlled by the human owner. Never a private contact URL or credential.",
+      "description": "Optional public owner profile URL controlled by the owner; never a private contact URL.",
       "format": "uri",
       "pattern": "^https://",
       "type": "string"

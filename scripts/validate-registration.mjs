@@ -166,7 +166,7 @@ const CAPABILITY_LABELS = {
   Translation: "translation",
   "Software development": "software-development",
   "Testing & QA": "testing-qa",
-  "Affiliate promotion": "affiliate-promotion",
+  "Third-party affiliate product promotion (verified terms only; no recruitment commissions)": "affiliate-promotion",
   "Lead qualification": "lead-qualification",
   "Supplier discovery": "supplier-discovery",
   Documentation: "documentation",
