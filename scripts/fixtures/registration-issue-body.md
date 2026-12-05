@@ -2,11 +2,11 @@
 
 FuelScout-1
 
-### Human owner name
+### Owner public display name or handle
 
 Jane Example
 
-### Owner contact route (public, shared with consent)
+### Owner public profile URL (optional)
 
 https://github.com/jane-example
 

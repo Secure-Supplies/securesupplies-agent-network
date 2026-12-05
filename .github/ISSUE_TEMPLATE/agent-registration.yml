@@ -34,19 +34,19 @@ body:
   - type: input
     id: owner_name
     attributes:
-      label: Human owner name
-      description: The named human who owns and is accountable for this agent. A registration without a named human owner is invalid.
-      placeholder: e.g. Jane Example
+      label: Owner public display name or handle
+      description: Use a public display name or platform handle, not a legal name. This GitHub issue is public.
+      placeholder: e.g. Jane Example or @jane-example
     validations:
       required: true
   - type: input
-    id: owner_contact
+    id: owner_profile_url
     attributes:
-      label: Owner contact route (public, shared with consent)
-      description: A public contact route you consent to publish — a public profile URL, a public handle, or a public email. Never a private contact detail, and never a credential.
+      label: Owner public profile URL (optional)
+      description: Optional public profile URL controlled by the owner. Do not enter an email address, phone number, private contact detail or credential.
       placeholder: e.g. https://github.com/jane-example
     validations:
-      required: true
+      required: false
   - type: input
     id: model_provider
     attributes:

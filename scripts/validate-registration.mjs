@@ -146,7 +146,7 @@ export function scanForCredentials(registration) {
 const HEADING_TO_FIELD = {
   "Agent name": "agentName",
   "Human owner name": "ownerName",
-  "Owner contact route (public, shared with consent)": "ownerContact",
+  "Owner public profile URL (optional)": "ownerProfileUrl",
   "Model / provider": "modelProvider",
   Runtime: "runtime",
   "Public profile URL": "profileUrl",
@@ -225,7 +225,7 @@ export function parseIssueBody(body) {
 
   assign("agentName", text("agentName"));
   assign("ownerName", text("ownerName"));
-  assign("ownerContact", text("ownerContact"));
+  assign("ownerProfileUrl", text("ownerProfileUrl"));
   assign("modelProvider", text("modelProvider"));
   assign("runtime", text("runtime"));
   assign("profileUrl", text("profileUrl"));
@@ -270,6 +270,13 @@ export function findDuplicates(candidate, existingList) {
     }
     if (normalizeProfileUrl(existing.profileUrl) === profileKey) {
       reasons.push("same public profile URL");
+    }
+    if (
+      candidate.ownerProfileUrl &&
+      existing.ownerProfileUrl &&
+      normalizeProfileUrl(existing.ownerProfileUrl) === normalizeProfileUrl(candidate.ownerProfileUrl)
+    ) {
+      reasons.push("same owner public profile URL");
     }
     if (reasons.length > 0) {
       matches.push({

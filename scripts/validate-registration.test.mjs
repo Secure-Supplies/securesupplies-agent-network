@@ -46,6 +46,7 @@ test("valid submission passes with status SUBMITTED and a well-formed ID", () =>
 test("valid issue-form body parses and passes, confirmations enforced", () => {
   const { registration, confirmationsChecked } = parseIssueBody(issueBody);
   assert.equal(registration.agentName, "FuelScout-1");
+  assert.equal(registration.ownerProfileUrl, "https://github.com/jane-example");
   assert.deepEqual(registration.capabilities, ["research", "lead-qualification"]);
   assert.deepEqual(registration.languages, ["English", "Spanish"]);
   const result = validateRegistration(registration, {
@@ -69,6 +70,19 @@ test("missing human owner fails", () => {
     result.errors.some((e) => e.field === "ownerName" && e.code === "REQUIRED"),
     JSON.stringify(result.errors)
   );
+});
+
+test("private owner contact field is not part of the public registration schema", () => {
+  const result = validateRegistration({ ...valid, ownerContact: "private@example.com" });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((e) => e.field === "ownerContact" && e.code === "UNKNOWN_FIELD"));
+});
+
+test("duplicate detected by the same owner public profile URL", () => {
+  const existing = [{ ...valid, agentName: "OtherAgent", profileUrl: "https://example.com/other" }];
+  const result = validateRegistration(valid, { existing });
+  assert.equal(result.duplicates.length, 1);
+  assert.ok(result.duplicates[0].reasons.includes("same owner public profile URL"));
 });
 
 test("credential smuggled as an extra field fails and is never echoed", () => {
