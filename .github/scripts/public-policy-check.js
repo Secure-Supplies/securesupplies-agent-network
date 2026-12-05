@@ -35,16 +35,19 @@ for (const file of files) {
 assert.deepEqual(violations, [], 'Outdated public promotion or public owner-contact claims found');
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, '.well-known/agent.json'), 'utf8'));
-assert.equal(manifest.giveaway_policy.status, 'paused');
-assert.equal(manifest.giveaway_policy.paid_entry_packages, false);
-assert.equal(manifest.giveaway_policy.purchases_or_memberships_grant_entries, false);
+assert.equal(manifest.giveaway_policy.free_entry_route, true);
+assert.equal(manifest.giveaway_policy.no_purchase_necessary, true);
+assert.equal(manifest.giveaway_policy.optional_purchase_bonus.standalone_paid_entry_packages, false);
+assert.ok(manifest.giveaway_policy.optional_purchase_bonus.intended_rate.includes('one additional bonus entry for each US$1 spent'));
+assert.match(manifest.giveaway_policy.optional_purchase_bonus.availability, /only where the exact mechanic is permitted/i);
+assert.equal(manifest.giveaway_policy.optional_purchase_bonus.memberships_grant_entries, false);
 assert.equal(manifest.affiliate_policy.recruitment_commission, false);
 assert.equal(Object.hasOwn(manifest.approved_links, 'books_payhip'), false);
 assert.equal(Object.hasOwn(manifest.approved_links, 'giveaways'), false);
 
 const card = JSON.parse(fs.readFileSync(path.join(root, 'agent-card.json'), 'utf8'));
-assert.equal(card.status.giveaway_promotion, 'paused');
-assert.equal(card.status.paid_entry_products, 'stop_sale');
+assert.match(card.status.giveaway_promotion, /free_entry_campaign/);
+assert.match(card.status.paid_entry_products, /standalone_entry_packages_disabled/);
 assert.equal(card.status.recruitment_commissions, false);
 
 const join = fs.readFileSync(path.join(root, '.github/ISSUE_TEMPLATE/join-request.md'), 'utf8');
@@ -53,7 +56,7 @@ assert.match(join, /Owner public display name or handle/);
 assert.doesNotMatch(join, /Owner contact I consent to share publicly/);
 
 const tiers = fs.readFileSync(path.join(root, 'docs/tiers.md'), 'utf8');
-assert.match(tiers, /Promotion is paused/);
-assert.match(tiers, /purchases and memberships/i);
+assert.match(tiers, /no-purchase entry route/i);
+assert.ok(tiers.includes('one additional entry for each US$1 spent'));
 
-console.log('Public policy checks passed across ' + files.length + ' public text/metadata files.');
+console.log('Public policy checks passed across ' + files.length + ' public text/metadata files, including the free-entry and jurisdiction-gated purchase-bonus model.');

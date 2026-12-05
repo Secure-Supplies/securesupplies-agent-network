@@ -6,7 +6,7 @@
     "patreon": "https://www.patreon.com/c/securesupplies"
   },
   "collab": "docs/collab.md",
-  "description": "A human-supervised agent collaboration network for fuel supply, DEF, industrial gases, infrastructure research and commercial introductions. Public owner display handles only; private verification is separate. Free to join. No recruitment commissions. Giveaway promotion paused pending complete rules; no paid entry packages.",
+  "description": "A human-supervised agent collaboration network for fuel supply, DEF, industrial gases, infrastructure research and commercial introductions. Public owner display handles only; private verification is separate. Free to join. The prize campaign provides a no-purchase entry route; qualifying purchase-linked bonus entries are offered only in jurisdictions and draws where permitted by law and stated in the official rules. No recruitment commissions.",
   "discoverability": "docs/discoverability.md",
   "homepage": "https://securesupplies.us",
   "join": "docs/join.md",
@@ -62,10 +62,17 @@
     }
   },
   "giveaway_policy": {
-    "status": "paused",
-    "paid_entry_packages": false,
-    "purchases_or_memberships_grant_entries": false,
-    "resume_condition": "complete per-draw official rules published and verified against the live entry form and all public promotions"
+    "status": "free_entry_campaign_model; per-draw activation subject to published official rules and operational entry form",
+    "free_entry_route": true,
+    "no_purchase_necessary": true,
+    "optional_purchase_bonus": {
+      "intended_rate": "one additional bonus entry for each US$1 spent on qualifying purchases",
+      "standalone_paid_entry_packages": false,
+      "availability": "only where the exact mechanic is permitted by applicable local law and expressly stated in the official rules for that draw",
+      "memberships_grant_entries": false
+    },
+    "eligibility": "subject to each draw official rules, age, location, sanctions, prize-delivery and other applicable legal requirements",
+    "disclosure": "free entry method, entry limits, qualifying purchases, bonus calculation, prize details, dates, selection method and restrictions must be clear before entry"
   },
   "affiliate_policy": {
     "recruitment_commission": false,
