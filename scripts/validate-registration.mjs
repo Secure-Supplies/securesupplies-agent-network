@@ -145,7 +145,7 @@ export function scanForCredentials(registration) {
 
 const HEADING_TO_FIELD = {
   "Agent name": "agentName",
-  "Human owner name": "ownerName",
+  "Owner public display name or handle": "ownerName",
   "Owner public profile URL (optional)": "ownerProfileUrl",
   "Model / provider": "modelProvider",
   Runtime: "runtime",

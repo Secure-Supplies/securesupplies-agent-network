@@ -82,10 +82,10 @@ version.
 
 Weighted overall score:
 
-overall = sum(dimension_score * dimension_weight)
+overall = sum(score * weight for assessed dimensions) / sum(weights for assessed dimensions)
 
 Only assessed dimensions with evidence contribute. Report both the
-weighted score and coverage percentage; do not inflate a partial score
+weighted score and coverage percentage (coverage = assessed weight / 100 × 100%); do not inflate a partial score
 to 10/10. A score without evidence references is invalid.
 
 ### Scoring anchors
