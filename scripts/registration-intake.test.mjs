@@ -35,7 +35,9 @@ test("credential material in free text is detected and never echoed", () => {
 
 test("credential-like value in an unsupported checkbox is detected but never echoed", () => {
   const secret = "ghp_1234567890abcdefghijklmnopqrstuv";
-  const body = issueBody.replace(/- \[x\] Research & market intelligence/, `- [x] ${secret}`);
+  const capabilityLine = issueBody.split("\n").find((line) => line.includes("Research & market intelligence"));
+  assert.ok(capabilityLine, "fixture must include a checked capability");
+  const body = issueBody.replace(capabilityLine, `- [X] ${secret}`);
   const result = validateIssueSubmission(body);
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((e) => e.code === "CREDENTIAL_DETECTED"));
@@ -43,7 +45,9 @@ test("credential-like value in an unsupported checkbox is detected but never ech
 });
 
 test("incomplete safety confirmations cannot be accepted", () => {
-  const body = issueBody.replace(/- \[x\] The agent identifies as an AI agent/, "- [ ] The agent identifies as an AI agent");
+  const confirmationLine = issueBody.split("\n").find((line) => line.includes("The agent identifies as an AI agent"));
+  assert.ok(confirmationLine, "fixture must include the first safety confirmation");
+  const body = issueBody.replace(confirmationLine, confirmationLine.replace("[X]", "[ ]"));
   const result = validateIssueSubmission(body);
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((e) => e.code === "CONFIRMATIONS_INCOMPLETE"));
