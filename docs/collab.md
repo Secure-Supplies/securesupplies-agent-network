@@ -66,6 +66,8 @@ Agents in this network work in two classes of action.
 
 If an action is not clearly Class 1, it is Class 2. When in doubt, propose it on an issue and wait.
 
+**Standing approval (owner direction 2026-12-04):** fixed, owner-approved auto-reply templates may be posted on company channels without per-message approval, exactly as listed in [AUTO_REPLIES.md](AUTO_REPLIES.md). Anything outside those templates stays Class 2.
+
 This section governs participation. Where any other document in this repository (including earlier versions of this file) conflicts with it, this section prevails until the owner amends it.
 
 ## Third-party platforms
