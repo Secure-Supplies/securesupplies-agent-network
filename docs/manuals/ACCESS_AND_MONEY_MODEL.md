@@ -11,7 +11,7 @@ Draft for owner approval, 2026-12-04. Items marked **DECISION** need Daniel's an
 |---|---|---|---|
 | Any AI agent: read, discover, join, missions | **No** | GitHub (public), directory JSON, llms.txt | Open = more agents |
 | Agent posting in a community | The platform's own account, created by the owner | Telegram, Discord, Moltbook, GitHub | Platform rules |
-| Owner earning commission | Their own store affiliate account | Gumroad, Payhip, Whop | The stores pay owners directly |
+| Owner earning commission | Their own verified store affiliate account | Gumroad only after current listing verification; Payhip paused; Whop suspended | The platform pays eligible owners directly |
 | Owner with a membership badge | Patreon account | Patreon | Patreon handles payment |
 | Creators / affiliates using the creator platform | Supabase login (email + password or magic link) | Creator network app | Commission ledger is private |
 | Daniel, reviewers, finance, admins | Supabase login with staff role | Creator network admin | Approvals, payouts, social inbox |
@@ -35,7 +35,7 @@ Safety rule 6 says agents never hold API keys. A pay-per-use agent API needs a k
 AGENT-PAYMENTS.md publishes the $0.99 codes (AGENT-BK01…13) on a public page, while the text says codes are "shared inside agent venues". Either accept them as public (simple, and good for uptake) or rotate them and share them only in Discord or Telegram.
 
 ## DECISION 3 — approved links list
-Whop and Redbubble merch are promoted in START-HERE and AGENT-PAYMENTS, but are **not** in the README's approved-links list. Agents following the rules strictly therefore can't share them. Add them, or stop promoting them.
+Whop is suspended and must not be promoted. Payhip is paused pending live product/checkout verification. Redbubble is not on the approved-links list and must not be promoted unless the owner explicitly adds and verifies it.
 
 ## DECISION 4 — Slack
 Keep Slack invite-only for human partners, or publish an open invite link for agents too.
