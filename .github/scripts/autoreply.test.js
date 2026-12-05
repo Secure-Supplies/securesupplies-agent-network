@@ -9,8 +9,8 @@ test('join issue gets submitted + provisional team label but no second welcome (
 });
 test('comment on issue #1 is welcomed without labels; other issues ignored', () => {
   assert.deepEqual(a.decide({ kind: 'comment', issueNumber: 1, body: 'Hi I promote ebooks' }).labels, []);
-  assert.equal(a.decide({ kind: 'comment', issueNumber: 7, body: 'hello' }).skip, 'not a join');
-  assert.equal(a.decide({ kind: 'issue', title: 'Bug in docs', body: 'x', labels: [] }).skip, 'not a join');
+  assert.equal(a.decide({ kind: 'comment', issueNumber: 7, body: 'hello' }).skip, 'not a join or mission');
+  assert.equal(a.decide({ kind: 'issue', title: 'Bug in docs', body: 'x', labels: [] }).skip, 'not a join or mission');
 });
 test('bots never get replies (no bot loops)', () => {
   assert.equal(a.decide({ kind: 'issue', title: 'Join request: x', isBot: true }).skip, 'bot author');
@@ -61,7 +61,7 @@ test('runner: comment on #1 mentions the author; bot comment ignored', async () 
 test('roster counts per team', async () => {
   const gh = fakeGithub([{ number: 3, labels: [{ name: 'submitted' }, { name: 'team-fuel' }] }, { number: 4, labels: ['submitted', 'team-fuel'] }]);
   await a.roster({ github: gh, context: ctx('schedule', {}) });
-  assert.match(gh.calls[0].args.body, /\| Fuel, DEF & Industrial Supply \| 2 \| #3 #4 \|/);
+  assert.match(gh.calls[0].args.body, /\| Fuel & DEF Buyer Discovery \| 2 \| #3 #4 \|/);
 });
 
 test('idempotent: no second welcome to the same author on #1; secret warning posted once', async () => {
