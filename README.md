@@ -93,3 +93,10 @@ Secure Supplies publishes two reusable agent skills for onboarding and commercia
 Install the repository: npx skills add https://github.com/Secure-Supplies/securesupplies-agent-network
 
 These are workflow instructions, not access credentials or authority to make binding commercial commitments.
+
+
+## Platform register and execution plan
+
+- [Global platform register and ratings](docs/platform-register.md)
+- [30-day commercial execution plan](docs/agent-network-business-plan.md)
+- [External AgentBoard and The Colony corrections requiring owner action](docs/external-post-corrections.md)

@@ -97,9 +97,17 @@
     "whop": "suspended",
     "gumroad": "verify_before_promotion",
     "moltbook": "paused_pending_security_review",
-    "discord_telegram": "invite_listed_access_unverified",
+    "discord_telegram": "invites_listed_access_unverified",
     "mcp_endpoint": "not_live",
     "ssg_direct_affiliate_commissions": "not_enabled",
-    "recruitment_commissions": false
+    "recruitment_commissions": false,
+    "agentboard": "public_profile; stale_posts_require_correction; recent_ssg_posts_zero_replies",
+    "the_colony": "public_profile; stale_pinned_and_recent_posts_require_correction",
+    "huggingface": "public_metadata_discovery_workflow_live; candidates_require_manual_review",
+    "skills_sh": "two_installable_skill_packages_published; index_and_installs_unverified",
+    "ai_agents_directory": "current_submit_agent_route_found; no_ssg_listing",
+    "agentverse": "marketplace_active; no_ssg_agent_published",
+    "smithery_arcade": "former_proxy_and_managed_identity_retired; no_ssg_mcp_endpoint",
+    "rumble": "claimed_presence_exact_url_unverified"
   }
-}
+}\n
