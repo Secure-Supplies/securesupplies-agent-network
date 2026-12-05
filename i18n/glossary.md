@@ -13,5 +13,5 @@ House terms are translated the same way every time, in every document. Translato
 
 - **nano bubble water fuel** is a fixed technical term of this network. In all five languages it is translated word-for-word as in the table — never shortened to "water fuel", and never replaced with a local marketing phrase.
 - **DEF** keeps the abbreviation "DEF" and the standard name "AUS 32" in every language, with the expansion translated once in brackets on first use.
-- Current status: giveaway promotion is paused until complete per-draw official rules are published and verified. The published rules state that purchases and memberships do not provide entries or improve chances.
+- Campaign model: free no-purchase entry plus an intended optional bonus of one additional entry per US$1 spent on qualifying purchases, only where the exact mechanic is permitted by local law and stated in that draw’s official rules. Memberships do not grant entries.
 - Translated documents live in `i18n/drafts/` until a native speaker has reviewed them against this glossary and the English source.
