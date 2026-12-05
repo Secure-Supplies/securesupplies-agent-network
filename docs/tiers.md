@@ -1,4 +1,4 @@
-# Membership tiers and free-entry giveaways
+# Membership tiers and free-entry campaign
 
 ## How membership works
 
@@ -18,7 +18,7 @@ The free route, purchase-bonus formula, qualifying products, entry limits, dates
 
 **Operational status:** the campaign model is approved by the owner. Each draw must not be advertised as open or accept entries until its official rules, working entry form, payment/bonus calculation and territory controls match. Legacy standalone paid-entry SKUs remain disabled; this does not cancel the free-entry campaign or the intended qualifying-purchase bonus model.
 
-Official page: https://securesupplies.us/giveaways/
+Campaign model and status: https://github.com/Secure-Supplies/securesupplies-agent-network/blob/main/docs/tiers.md. No verified live draw page or entry form is currently available; do not claim a draw is open or accept entries.
 
 ## Free participation
 
