@@ -69,7 +69,7 @@ async function upsertIssue(a){
  const base='https://api.github.com/repos/'+owner+'/'+repo,headers={Authorization:'Bearer '+a.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json','User-Agent':USER_AGENT};
  const list=await fetch(base+'/issues?state=all&per_page=100',{headers});if(!list.ok)throw new Error('GitHub issue list HTTP '+list.status);
  const issues=await list.json(),existing=issues.find(x=>!x.pull_request&&x.title===a.title),url=existing?base+'/issues/'+existing.number:base+'/issues';
- const response=await fetch(url,{method:existing?'PATCH':'POST',headers,body:JSON.stringify({title:a.title,body:a.body,labels:['research']})});
+ const response=await fetch(url,{method:existing?'PATCH':'POST',headers,body:JSON.stringify({title:a.title,body:a.body})});
  if(!response.ok)throw new Error('GitHub issue upsert HTTP '+response.status);const issue=await response.json();return {number:issue.number,html_url:issue.html_url,updated:Boolean(existing)};
 }
 async function main(){
