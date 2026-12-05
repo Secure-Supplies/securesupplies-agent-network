@@ -1,0 +1,35 @@
+name: Hugging Face public discovery
+
+on:
+  schedule:
+    - cron: "15 7 * * 2"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum public results per search query (10–50)"
+        required: false
+        default: "30"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: hf-public-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Discover public Hugging Face projects and update dated research issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          HF_DISCOVERY_LIMIT: ${{ inputs.limit || '30' }}
+        run: node .github/scripts/hf-discovery.js
