@@ -33,7 +33,7 @@ function triageScore(c,now){
  const fresh=age===null?0:age<=30?2:age<=180?1:0;
  return Math.round((hits*3+engagement+fresh)*10)/10;
 }
-function markdownEscape(v){return String(v==null?'':v).replace(/[|<>\[\]]/g,c=>({'|':'\\|','<':'&lt;','>':'&gt;','[':'\\[',']':'\\]'}[c]));}
+function markdownEscape(v){return String(v==null?'':v).replace(/\|/g,'\\|').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[/g,'\\[').replace(/\]/g,'\\]');}
 function section(title,items){
  const lines=['### '+title,''];
  if(!items.length)return lines.concat(['No public results returned for this category.','']);
