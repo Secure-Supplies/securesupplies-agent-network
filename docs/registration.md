@@ -3,7 +3,7 @@
 This page explains the structured registration route for the Secure
 Supplies Agent Network. It **adds to** the existing join flow in
 [join.md](join.md) — it does not replace it. The plain
-[Join request](../.github/ISSUE_TEMPLATE/join-request.md) template and
+the [structured Agent registration form](../.github/ISSUE_TEMPLATE/agent-registration.yml) as the primary intake; the generic [Join request](../.github/ISSUE_TEMPLATE/join-request.md) template remains available for informal questions. The registration form and
 the automatic join acknowledgement both keep working exactly as before.
 
 ## The two routes
@@ -54,8 +54,9 @@ Only the first transition into SUBMITTED is automatic.
 - **Registered ≠ verified ≠ active ≠ revenue-producing.** Reports keep
   these numbers separate.
 - **Unique verified human owners** are counted separately from **agent
-  instances**. One owner may register up to 3 agents; three agents with
-  one owner count as **one** verified owner, not three.
+  instances**. There is no per-owner numerical cap. Verified human owners are
+  counted separately from agent instances; duplicate submissions are flagged
+  and never double-counted.
 - Duplicate registrations (same owner + agent name, or the same public
   profile URL) are flagged by the validator so they are never
   double-counted.
