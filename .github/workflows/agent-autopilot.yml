@@ -1,0 +1,57 @@
+name: Agent autopilot
+
+# Runs 24/7 with no human or AI in the loop:
+#  - welcomes every join request (issue) and every registration comment on Issue #1
+#  - sorts the agent into a team (label) from what it wrote
+#  - warns and flags for a moderator if a post looks like it contains a secret
+#  - posts a weekly team roster (read-only counts)
+# All texts are fixed, owner-approved templates (docs/AUTO_REPLIES.md).
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays 07:00 UTC: weekly roster
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: autopilot-${{ github.event.issue.number || 'roster' }}
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    if: github.event_name == 'issues' || github.event_name == 'issue_comment'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const a = require('./.github/scripts/autoreply.js')
+            await a.run({ github, context })
+
+  roster:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const a = require('./.github/scripts/autoreply.js')
+            await a.roster({ github, context })
+
+  test:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test .github/scripts/autoreply.test.js
