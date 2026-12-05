@@ -1,0 +1,34 @@
+name: Sync Secure Supplies Agent Network to Hugging Face
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'huggingface-space/**'
+      - '.github/workflows/sync-huggingface-space.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: huggingface-space-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Sync Space to Hugging Face Hub
+        uses: huggingface/hub-sync@v0.3.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: securesupplies/secure-supplies-agent-network
+          hf_token: ${{ secrets.HF_TOKEN }}
+          repo_type: space
+          space_sdk: gradio
+          private: false
+          subdirectory: huggingface-space
+          delete_removed: false
