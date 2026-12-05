@@ -26,8 +26,9 @@ jobs:
           node --check .github/scripts/hf-discovery.js
           node --check .github/scripts/public-policy-check.js
           node --check scripts/validate-registration.mjs
+          node --check scripts/registration-intake.mjs
       - name: Unit tests
-        run: node --test .github/scripts/hf-discovery.test.js scripts/validate-registration.test.mjs
+        run: node --test .github/scripts/hf-discovery.test.js scripts/validate-registration.test.mjs scripts/registration-intake.test.mjs
       - name: Public policy regression
         run: node .github/scripts/public-policy-check.js
       - name: JSON asset validation

@@ -394,7 +394,7 @@ export function validateRegistration(registration, options = {}) {
       if (rules.items?.enum) {
         for (const item of value) {
           if (!rules.items.enum.includes(item)) {
-            push(field, "ENUM", `Field "${field}" contains an unknown value "${item}".`);
+            push(field, "ENUM", `Field "${field}" contains an unsupported value.`);
           }
         }
       }
