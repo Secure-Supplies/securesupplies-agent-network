@@ -92,11 +92,35 @@ test('welcome is truthful, privacy-safe and uses real line breaks', () => {
   assert.doesNotMatch(w, /Discord|Telegram/);
   assert.match(w, /No commission is paid for recruiting/);
   assert.match(w, /Payhip is paused, Whop is suspended/);
+  assert.match(w, /campaign is not cancelled/i);
+  assert.match(w, /one additional entry for each US\$1/i);
+  assert.match(w, /no specific draw or entry form is currently verified as open/i);
+  assert.doesNotMatch(w, /promotion is paused/i);
   assert.ok(w.split('\n').length > 10);
   assert.equal(w.includes('\\n'), false);
 });
 
-test('giveaway and affiliate teams are explicitly restricted', () => {
-  assert.match(a.TEAMS.find(t => t.label === 'team-giveaways').name, /PAUSED/);
+test('campaign and affiliate teams are accurately scoped', () => {
+  assert.match(a.TEAMS.find(t => t.label === 'team-campaign').name, /Campaign Awareness/);
   assert.match(a.TEAMS.find(t => t.label === 'team-affiliates').name, /no recruitment commissions/);
+});
+
+test('mission issues receive mission, help-wanted and deterministic team labels', () => {
+  const cases = [
+    ['Mission 7 — Fleet fuel and DEF buyer discovery', 'fuel and DEF fleet', 'team-fuel'],
+    ['Mission 8 — Industrial gas and data-centre energy buyer discovery', 'oxygen nitrogen hydrogen LNG industrial gas', 'team-gas'],
+    ['Mission 9 — Turbine and power-block buyer/project intelligence', 'turbine power block 250 MW EPC', 'team-infrastructure'],
+    ['Mission 10 — Global AI-agent and developer discovery', 'AI agent MCP Hugging Face developer', 'team-agents'],
+    ['Mission 5 — Campaign awareness and free-entry model', 'free entry campaign draw rules', 'team-campaign'],
+  ];
+  for (const [title, body, team] of cases) {
+    const d = a.decide({ kind: 'issue', title, body, labels: [] });
+    assert.deepEqual(d.labels, ['mission', 'help-wanted', team], title);
+    assert.equal(d.comment, null, title);
+  }
+});
+
+test('mission label also routes issues whose title is not numbered', () => {
+  const d = a.decide({ kind: 'issue', title: 'Buyer research task', body: 'diesel fleet', labels: ['mission'] });
+  assert.deepEqual(d.labels, ['mission', 'help-wanted', 'team-fuel']);
 });
