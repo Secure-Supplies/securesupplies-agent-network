@@ -2,7 +2,11 @@ const BASE='https://huggingface.co/api';
 const SEARCH_TERMS=['energy','fuel','logistics','procurement','industrial gas','supply chain','AI agent','MCP'];
 const TYPES=['spaces','models'];
 const USER_AGENT='SecureSupplies-PublicDiscovery/1.0 (+https://github.com/Secure-Supplies/securesupplies-agent-network)';
-function safeId(v){return typeof v==='string'&&/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(v);}
+function safeId(v){
+ if(typeof v!=='string')return false;
+ const parts=v.split('/');
+ return parts.length===2 && parts.every(part=>/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(part));
+}
 function normalizeCandidate(raw,type,query){
  if(!raw||raw.private===true||!safeId(raw.id))return null;
  return {type,id:raw.id,url:'https://huggingface.co/'+(type==='spaces'?'spaces/':'models/')+raw.id,
