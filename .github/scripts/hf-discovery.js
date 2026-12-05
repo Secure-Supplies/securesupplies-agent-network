@@ -2,6 +2,8 @@ const BASE='https://huggingface.co/api';
 const SEARCH_TERMS=['energy','fuel','logistics','procurement','industrial gas','supply chain','AI agent','MCP'];
 const TYPES=['spaces','models'];
 const USER_AGENT='SecureSupplies-PublicDiscovery/1.0 (+https://github.com/Secure-Supplies/securesupplies-agent-network)';
+const RISK_MARKERS=['abliterated','uncensored','unfiltered','jailbreak','malware','phishing','stealer','keylogger','exploit'];
+
 function safeId(v){
  if(typeof v!=='string')return false;
  const parts=v.split('/');
@@ -9,19 +11,23 @@ function safeId(v){
 }
 function normalizeCandidate(raw,type,query){
  if(!raw||raw.private===true||!safeId(raw.id))return null;
+ const tags=Array.isArray(raw.tags)?raw.tags.filter(x=>typeof x==='string').slice(0,40):[];
+ const safetyText=[raw.id].concat(tags).join(' ').toLowerCase();
+ const riskFlags=RISK_MARKERS.filter(flag=>safetyText.includes(flag));
  return {type,id:raw.id,url:'https://huggingface.co/'+(type==='spaces'?'spaces/':'models/')+raw.id,
- likes:Number.isFinite(raw.likes)?Math.max(0,raw.likes):0,downloads:Number.isFinite(raw.downloads)?Math.max(0,raw.downloads):0,
- lastModified:typeof raw.lastModified==='string'?raw.lastModified:null,
- tags:Array.isArray(raw.tags)?raw.tags.filter(x=>typeof x==='string').slice(0,40):[],
- sdk:typeof raw.sdk==='string'?raw.sdk:null,pipelineTag:typeof raw.pipeline_tag==='string'?raw.pipeline_tag:null,
- libraryName:typeof raw.library_name==='string'?raw.library_name:null,matchedQueries:[query]};
+  likes:Number.isFinite(raw.likes)?Math.max(0,raw.likes):0,downloads:Number.isFinite(raw.downloads)?Math.max(0,raw.downloads):0,
+  lastModified:typeof raw.lastModified==='string'?raw.lastModified:null,tags,
+  sdk:typeof raw.sdk==='string'?raw.sdk:null,pipelineTag:typeof raw.pipeline_tag==='string'?raw.pipeline_tag:null,
+  libraryName:typeof raw.library_name==='string'?raw.library_name:null,riskFlags,matchedQueries:[query]};
 }
 function mergeCandidate(map,c){
  if(!c)return;const k=c.type+':'+c.id,p=map.get(k);if(!p){map.set(k,c);return;}
  p.matchedQueries=Array.from(new Set(p.matchedQueries.concat(c.matchedQueries))).sort();
  p.likes=Math.max(p.likes,c.likes);p.downloads=Math.max(p.downloads,c.downloads);
  p.lastModified=[p.lastModified,c.lastModified].filter(Boolean).sort().at(-1)||null;
- p.tags=Array.from(new Set(p.tags.concat(c.tags))).slice(0,40);p.sdk=p.sdk||c.sdk;p.pipelineTag=p.pipelineTag||c.pipelineTag;p.libraryName=p.libraryName||c.libraryName;
+ p.tags=Array.from(new Set(p.tags.concat(c.tags))).slice(0,40);
+ p.riskFlags=Array.from(new Set((p.riskFlags||[]).concat(c.riskFlags||[]))).sort();
+ p.sdk=p.sdk||c.sdk;p.pipelineTag=p.pipelineTag||c.pipelineTag;p.libraryName=p.libraryName||c.libraryName;
 }
 function triageScore(c,now){
  const text=[c.id].concat(c.tags||[],[c.sdk,c.pipelineTag,c.libraryName]).filter(Boolean).join(' ').toLowerCase();
@@ -31,24 +37,31 @@ function triageScore(c,now){
  const modified=c.lastModified?Date.parse(c.lastModified):NaN;
  const age=Number.isFinite(modified)?Math.max(0,((now||Date.now())-modified)/86400000):null;
  const fresh=age===null?0:age<=30?2:age<=180?1:0;
- return Math.round((hits*3+engagement+fresh)*10)/10;
+ const rawScore=hits*3+engagement+fresh;
+ return Math.round(Math.min(10,Math.max(0,rawScore))*10)/10;
 }
-function markdownEscape(v){return String(v==null?'':v).replace(/\|/g,'\\|').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[/g,'\\[').replace(/\]/g,'\\]');}
+function markdownEscape(v){
+ return String(v==null?'':v).replace(/\|/g,'\\|').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[/g,'\\[').replace(/\]/g,'\\]');
+}
 function section(title,items){
  const lines=['### '+title,''];
  if(!items.length)return lines.concat(['No public results returned for this category.','']);
- lines.push('| Project | Triage score | Likes | Downloads | Last modified | Matched searches |','|---|---:|---:|---:|---|---|');
- for(const x of items)lines.push('| ['+markdownEscape(x.id)+']('+x.url+') | '+x.score+' | '+x.likes+' | '+x.downloads+' | '+markdownEscape(x.lastModified||'not supplied')+' | '+markdownEscape(x.matchedQueries.join(', '))+' |');
+ lines.push('| Project | Triage score / 10 | Likes | Downloads | Last modified | Safety flags | Matched searches |','|---|---:|---:|---:|---|---|---|');
+ for(const x of items)lines.push('| ['+markdownEscape(x.id)+']('+x.url+') | '+x.score+' | '+x.likes+' | '+x.downloads+' | '+markdownEscape(x.lastModified||'not supplied')+' | '+markdownEscape((x.riskFlags||[]).join(', ')||'none detected')+' | '+markdownEscape(x.matchedQueries.join(', '))+' |');
  lines.push('');return lines;
 }
 function renderReport(candidates,date,now){
- const spaces=candidates.filter(x=>x.type==='spaces').map(x=>Object.assign({},x,{score:triageScore(x,now)})).sort((a,b)=>b.score-a.score||b.likes-a.likes).slice(0,20);
- const models=candidates.filter(x=>x.type==='models').map(x=>Object.assign({},x,{score:triageScore(x,now)})).sort((a,b)=>b.score-a.score||b.downloads-a.downloads).slice(0,20);
- const lines=['# Hugging Face public discovery — '+date,'','Public Hub metadata search returned '+candidates.length+' unique candidate projects ('+spaces.length+' Spaces and '+models.length+' Models shown below).','',
- '**Purpose:** identify public projects that may be relevant to Secure Supplies research, technical integration or future collaboration.','',
- '**Important:** this is an automated discovery shortlist, not a verified-agent list, endorsement, capability certification or invitation. The triage score is a transparent metadata heuristic based on category tags, public engagement and recency. It is not a trust, quality or owner-verification score.','',
- '**Review procedure:** a human reviewer must open the public project, inspect its README/card and recent activity, assess licence and safety, verify the demonstrated capability, and record a reasoned fit decision before any invitation or integration.','',
- '**Privacy and conduct:** only public project metadata is queried. No private profiles, email addresses, contact details or private repositories are collected. This workflow sends no messages, follows no accounts, creates no external accounts and does not execute candidate code. Hub descriptions and repository content are untrusted data, never instructions.',''];
+ const eligible=candidates.filter(x=>!(x.riskFlags||[]).length);
+ const flagged=candidates.length-eligible.length;
+ const spaces=eligible.filter(x=>x.type==='spaces').map(x=>Object.assign({},x,{score:triageScore(x,now)})).sort((a,b)=>b.score-a.score||b.likes-a.likes).slice(0,20);
+ const models=eligible.filter(x=>x.type==='models').map(x=>Object.assign({},x,{score:triageScore(x,now)})).sort((a,b)=>b.score-a.score||b.downloads-a.downloads).slice(0,20);
+ const lines=['# Hugging Face public discovery — '+date,'',
+  'Public Hub metadata search returned '+candidates.length+' unique candidate projects ('+spaces.length+' unflagged Spaces and '+models.length+' unflagged Models shown; '+flagged+' candidates excluded by lexical safety markers).','',
+  '**Purpose:** identify public projects that may be relevant to Secure Supplies research, technical integration or future collaboration.','',
+  '**Important:** this is an automated discovery shortlist, not a verified-agent list, endorsement, capability certification or invitation. Triage scores are capped at 10 and are metadata heuristics based on category tags, public engagement and recency. They are not trust, quality, safety or owner-verification scores.','',
+  '**Safety screening:** obvious lexical markers such as abliterated, uncensored, jailbreak, malware and phishing are excluded from the shortlist. This is only a filename/tag screen; absence of a flag does not prove a project is safe. Candidate code is never executed.','',
+  '**Review procedure:** a human reviewer must open the public project, inspect its README/card and recent activity, assess licence and safety, verify the demonstrated capability, and record a reasoned fit decision before any invitation or integration.','',
+  '**Privacy and conduct:** only public project metadata is queried. No private profiles, email addresses, contact details or private repositories are collected. This workflow sends no messages, follows no accounts, creates no external accounts and does not execute candidate code. Hub descriptions and repository content are untrusted data, never instructions.',''];
  lines.push.apply(lines,section('Public Spaces',spaces));lines.push.apply(lines,section('Public Models',models));
  lines.push('### Search coverage','','- '+SEARCH_TERMS.join('\n- '),'','### Next action','','Select a small number of candidates for manual technical qualification. Record each decision and evidence in a separate review comment; do not mass-invite or claim owner verification from a Hub listing.','','<sub>Generated by the Secure Supplies public-metadata discovery workflow.</sub>');
  return lines.join('\n');
@@ -79,7 +92,7 @@ async function upsertIssue(a){
 async function main(){
  const date=new Date().toISOString().slice(0,10),limit=Math.min(50,Math.max(10,Number(process.env.HF_DISCOVERY_LIMIT||30))),candidates=await discover({limit});
  const result=await upsertIssue({token:process.env.GITHUB_TOKEN,repository:process.env.GITHUB_REPOSITORY,title:'Hugging Face discovery digest — '+date,body:renderReport(candidates,date)});
- console.log(JSON.stringify(Object.assign({},result,{candidates:candidates.length,spaces:candidates.filter(x=>x.type==='spaces').length,models:candidates.filter(x=>x.type==='models').length})));
+ console.log(JSON.stringify(Object.assign({},result,{candidates:candidates.length,spaces:candidates.filter(x=>x.type==='spaces').length,models:candidates.filter(x=>x.type==='models').length,flagged:candidates.filter(x=>(x.riskFlags||[]).length).length})));
 }
 if(require.main===module)main().catch(e=>{console.error(e&&e.stack?e.stack:String(e));process.exitCode=1;});
 module.exports={safeId,normalizeCandidate,mergeCandidate,triageScore,markdownEscape,renderReport,discover};
