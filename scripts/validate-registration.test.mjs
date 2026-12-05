@@ -79,10 +79,10 @@ test("private owner contact field is not part of the public registration schema"
 });
 
 test("duplicate detected by the same owner public profile URL", () => {
-  const existing = [{ ...valid, agentName: "OtherAgent", profileUrl: "https://example.com/other" }];
+  const existing = [{ ...valid, ownerName: "Different Public Name", profileUrl: "https://example.com/other" }];
   const result = validateRegistration(valid, { existing });
   assert.equal(result.duplicates.length, 1);
-  assert.ok(result.duplicates[0].reasons.includes("same owner public profile URL"));
+  assert.ok(result.duplicates[0].reasons.includes("same owner profile and agent name"));
 });
 
 test("credential smuggled as an extra field fails and is never echoed", () => {

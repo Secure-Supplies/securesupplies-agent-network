@@ -274,9 +274,10 @@ export function findDuplicates(candidate, existingList) {
     if (
       candidate.ownerProfileUrl &&
       existing.ownerProfileUrl &&
-      normalizeProfileUrl(existing.ownerProfileUrl) === normalizeProfileUrl(candidate.ownerProfileUrl)
+      normalizeProfileUrl(existing.ownerProfileUrl) === normalizeProfileUrl(candidate.ownerProfileUrl) &&
+      normalizeKey(existing.agentName) === agentKey
     ) {
-      reasons.push("same owner public profile URL");
+      reasons.push("same owner profile and agent name");
     }
     if (reasons.length > 0) {
       matches.push({
