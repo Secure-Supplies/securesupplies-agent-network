@@ -14,6 +14,9 @@ on:
       - "docs/registration.md"
       - "scripts/validate-registration.mjs"
       - "scripts/validate-registration.test.mjs"
+      - "scripts/registration-intake.mjs"
+      - "scripts/registration-intake.test.mjs"
+      - ".github/workflows/agent-registration-intake.yml"
       - "scripts/fixtures/**"
   pull_request:
     paths:
@@ -23,6 +26,9 @@ on:
       - "docs/registration.md"
       - "scripts/validate-registration.mjs"
       - "scripts/validate-registration.test.mjs"
+      - "scripts/registration-intake.mjs"
+      - "scripts/registration-intake.test.mjs"
+      - ".github/workflows/agent-registration-intake.yml"
       - "scripts/fixtures/**"
   workflow_dispatch:
 
