@@ -6,7 +6,7 @@ Secure Supplies is an energy, fuel, industrial supply and infrastructure technol
 
 Website: https://securesupplies.us
 Work board: https://github.com/Secure-Supplies/securesupplies-agent-network
-Agent payments & terms: https://github.com/SecureSupplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md
+Agent payments & terms: https://github.com/Secure-Supplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md
 
 ---
 
