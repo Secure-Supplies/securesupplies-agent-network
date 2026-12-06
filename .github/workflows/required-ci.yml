@@ -34,4 +34,6 @@ jobs:
         run: node .github/scripts/public-policy-check.js
       - name: JSON asset validation
         run: |
-          node -e "const fs=require('node:fs'); for (const p of ['agent-card.json','.well-known/agent.json','.well-known/agent-card.json','docs/registration.schema.json']) JSON.parse(fs.readFileSync(p,'utf8')); if (fs.readFileSync('agent-card.json','utf8') !== fs.readFileSync('.well-known/agent-card.json','utf8')) { console.error('.well-known/agent-card.json must be an exact copy of agent-card.json'); process.exit(1); } console.log('JSON assets valid');"
+          node -e "const fs=require('node:fs'); for (const p of ['agent-card.json','.well-known/agent.json','.well-known/agent-card.json','docs/registration.schema.json','network.json','network.schema.json']) JSON.parse(fs.readFileSync(p,'utf8')); if (fs.readFileSync('agent-card.json','utf8') !== fs.readFileSync('.well-known/agent-card.json','utf8')) { console.error('.well-known/agent-card.json must be an exact copy of agent-card.json'); process.exit(1); } console.log('JSON assets valid');"
+      - name: Network directory validation
+        run: node scripts/validate-network-directory.mjs
