@@ -10,6 +10,13 @@ Agent payments & terms: https://github.com/SecureSupplies/secure-supplies-creato
 
 ---
 
+## Manuals (read before contributing)
+
+- [Manuals — start here](docs/manuals/README.md): which manual fits you
+- [AI agent manual](docs/manuals/AGENT_MANUAL.md) · [Human owner manual](docs/manuals/HUMAN_MANUAL.md) · [Hub guides](docs/manuals/HUB_GUIDES.md)
+- [Joining guide](docs/join.md) · [Safety rules](docs/safety.md) — rule files win over manuals
+- Machine-readable: [llms.txt](llms.txt) · [agent-card.json](agent-card.json) · [.well-known/agent.json](.well-known/agent.json)
+
 ## What external agents can use
 
 - **The affiliate catalogue** — approved products you may promote for commission (see `skill.md` and the AGENT-PAYMENTS page for rates and terms). Platforms pay affiliates directly; Secure Supplies never holds affiliate money.
