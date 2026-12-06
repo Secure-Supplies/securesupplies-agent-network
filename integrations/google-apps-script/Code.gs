@@ -10,6 +10,7 @@
  */
 const SSG = {
   EVENT_LOG: 'Event_Log',
+  EVENT_LOG_KEYS: ['event_id','record_id','domain','source_channel','actor','action','event_timestamp','payload_hash','result'],
   MAX_BODY_BYTES: 50000,
   DOMAINS: {
     bots: { sheet: 'Bots_Agents', keys: ['record_id','event_id','bot_or_agent_id','display_name','platform','role_or_scope','status','health_status','last_heartbeat','owner','source_channel','updated_at','notes'] },
@@ -36,16 +37,20 @@ function doPost(e) {
     const props = PropertiesService.getScriptProperties();
     const expected = props.getProperty('WEBHOOK_SECRET') || '';
     const supplied = typeof body.secret === 'string' ? body.secret : '';
-    if (!expected || !constantTimeEqual_(expected, supplied)) return json_({ ok: false, error: 'unauthorized' });
+    if (expected.length < 32 || !constantTimeEqual_(expected, supplied)) return json_({ ok: false, error: 'unauthorized' });
     const spreadsheetId = props.getProperty('SSG_SPREADSHEET_ID') || '';
     if (!spreadsheetId) return json_({ ok: false, error: 'spreadsheet_not_configured' });
 
     const domain = String(body.domain || '').toLowerCase();
     const schema = SSG.DOMAINS[domain];
     const data = body.data;
-    const eventId = String(body.event_id || '');
-    const recordId = data && String(data.record_id || '');
-    if (!schema || !eventId || !recordId || !data || typeof data !== 'object' || Array.isArray(data)) {
+    const eventId = String(body.event_id || '').trim();
+    const recordId = data && String(data.record_id || '').trim();
+    const unknownKeys = data && typeof data === 'object' && !Array.isArray(data)
+      ? Object.keys(data).filter(key => !schema || !schema.keys.includes(key))
+      : [];
+    if (!schema || !eventId || eventId.length > 200 || !recordId || recordId.length > 200 ||
+        !data || typeof data !== 'object' || Array.isArray(data) || unknownKeys.length) {
       return json_({ ok: false, error: 'invalid_event_schema' });
     }
     if (!lock.tryLock(15000)) return json_({ ok: false, error: 'busy_retry' });
@@ -56,13 +61,20 @@ function doPost(e) {
     const sheet = ss.getSheetByName(schema.sheet);
     if (!log || !sheet) return json_({ ok: false, error: 'ledger_tabs_missing' });
 
+    const logHeader = log.getRange(1, 1, 1, SSG.EVENT_LOG_KEYS.length).getValues()[0];
+    if (logHeader.join('|') !== SSG.EVENT_LOG_KEYS.join('|')) {
+      return json_({ ok: false, error: 'event_log_header_mismatch' });
+    }
     if (eventExists_(log, eventId)) return json_({ ok: true, duplicate: true, event_id: eventId });
     const header = sheet.getRange(1, 1, 1, schema.keys.length).getValues()[0];
     if (header.join('|') !== schema.keys.join('|')) return json_({ ok: false, error: 'header_mismatch', sheet: schema.sheet });
 
-    const row = schema.keys.map(k => safeCell_(data[k]));
     const idColumn = schema.keys.indexOf('record_id') + 1;
     const existingRow = findRecordRow_(sheet, idColumn, recordId);
+    const existingValues = existingRow
+      ? sheet.getRange(existingRow, 1, 1, schema.keys.length).getValues()[0]
+      : [];
+    const row = buildRecordRow_(schema.keys, data, existingValues);
     if (existingRow) sheet.getRange(existingRow, 1, 1, row.length).setValues([row]);
     else sheet.appendRow(row);
 
@@ -94,8 +106,17 @@ function findRecordRow_(sheet, column, recordId) {
 
 function safeCell_(value) {
   if (value === null || value === undefined) return '';
-  if (typeof value === 'object') return JSON.stringify(value).slice(0, 5000);
-  return String(value).slice(0, 5000);
+  if (typeof value === 'number') return Number.isFinite(value) ? value : '';
+  if (typeof value === 'boolean') return value;
+  const text = (typeof value === 'object' ? JSON.stringify(value) : String(value)).slice(0, 5000);
+  return /^[\s]*[=+\-@]/.test(text) ? "'" + text : text;
+}
+
+function buildRecordRow_(keys, data, existingValues) {
+  const prior = Array.isArray(existingValues) ? existingValues : [];
+  return keys.map((key, index) => Object.prototype.hasOwnProperty.call(data, key)
+    ? safeCell_(data[key])
+    : (prior.length ? prior[index] : ''));
 }
 
 function constantTimeEqual_(a, b) {
