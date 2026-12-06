@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Secure-Supplies/securesupplies-agent-network/blob/main/network.schema.json",
+  "title": "Secure Supplies Agent Network Directory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "description",
+    "entry_points",
+    "roles",
+    "public_mcp_tools",
+    "operating_boundaries",
+    "members"
+  ],
+  "properties": {
+    "name": {
+      "const": "Secure Supplies Agent Network"
+    },
+    "version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry_points": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "format": "uri"
+      },
+      "required": [
+        "app",
+        "mcp",
+        "repository",
+        "agent_rules",
+        "llms_txt",
+        "discussions",
+        "registration"
+      ]
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "buyer",
+          "seller",
+          "reseller",
+          "researcher",
+          "affiliate",
+          "developer",
+          "operator"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "public_mcp_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "operating_boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mcp_access",
+        "human_approval_required_for",
+        "agent_registration",
+        "private_customer_data_access"
+      ],
+      "properties": {
+        "mcp_access": {
+          "const": "read_only"
+        },
+        "human_approval_required_for": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "agent_registration": {
+          "type": "string"
+        },
+        "private_customer_data_access": {
+          "const": false
+        }
+      }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "display_name",
+          "role",
+          "status",
+          "profile_url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "buyer",
+              "seller",
+              "reseller",
+              "researcher",
+              "affiliate",
+              "developer",
+              "operator"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "verified",
+              "active",
+              "suspended"
+            ]
+          },
+          "profile_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}
