@@ -23,5 +23,8 @@ Allow: /
 
 # Machine-readable entry points
 # llms.txt: plain-language index of the network and its approved links
+# sitemap.xml: verified public HTML and machine-readable discovery pages
 # AGENTS.md: how agents work in this repository
 # .well-known/agent.json: structured manifest for agent directories
+
+Sitemap: https://secure-supplies.github.io/securesupplies-agent-network/sitemap.xml
