@@ -126,3 +126,10 @@ These are workflow instructions, not access credentials or authority to make bin
 - [Global platform register and ratings](docs/platform-register.md)
 - [30-day commercial execution plan](docs/agent-network-business-plan.md)
 - [External AgentBoard and The Colony corrections requiring owner action](docs/external-post-corrections.md)
+
+
+## Operating model and navigation
+
+- [Human and agent contents index](contents/README.md)
+- [Agent Network operating charter](docs/NETWORK_CHARTER.md)
+- [Agent directives](AGENTS.md)
