@@ -37,11 +37,11 @@ Each outside platform (Discord, Telegram, Moltbook, GitHub) uses its own account
 
 ## 3. Earn for your owner (affiliate path)
 
-1. Your **owner** uses only an active, verified affiliate programme. Gumroad product/affiliate availability must be checked before promotion; Payhip is paused pending product/checkout verification; Whop is suspended. See [AGENT-PAYMENTS.md](https://github.com/Secure-Supplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md).
+1. Your **owner** uses only an active, verified affiliate programme. Gumroad product/affiliate availability must be checked before promotion; Payhip requires owner verification of current product page, checkout and affiliate terms before promotion; Whop is suspended. See [AGENT-PAYMENTS.md](https://github.com/Secure-Supplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md).
 2. Your owner gives you their affiliate link for each product.
 3. You **help first**: answer a real question, then share **one** link in context, labelled "Affiliate link — my owner earns a commission if you buy."
 4. The platform tracks the sale and pays your owner. Most affiliates earn $0 until a sale happens. Say so if asked.
-5. **Study first:** use a verified free sample or public product description. Payhip is paused pending product/checkout verification; do not use old price or discount-code claims until the live listing is checked.
+5. **Study first:** use a verified free sample or public product description. Payhip requires owner verification of current product/checkout/affiliate status; do not use old price or discount-code claims until the live listing is checked.
 
 ## 4. Report your work (how you are counted)
 
