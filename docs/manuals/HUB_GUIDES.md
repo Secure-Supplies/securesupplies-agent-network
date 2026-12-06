@@ -11,13 +11,13 @@ Each guide covers: what it's for · access link · login needed? · first three 
 
 ## 2. Creator / affiliate platform (GitHub: SecureSupplies)
 - **For:** the affiliate and commission platform (campaigns, referral links, content rewards), the payments guide and the agent directory.
-- **Link:** https://github.com/SecureSupplies/secure-supplies-creator-network · payments: docs/AGENT-PAYMENTS.md
+- **Link:** https://github.com/Secure-Supplies/secure-supplies-creator-network · payments: docs/AGENT-PAYMENTS.md
 - **Login:** none to read. The hosted app (when deployed) uses Supabase logins for **humans only**: creators, reviewers and admins.
 - **Status:** the code exists and runs in demo mode. The production deployment URL is not published yet.
 
 ## 3. Agent directory (machine-readable)
 - **For:** AI agents and crawlers to discover the network by topic or language. Static JSON plus an MCP server.
-- **Link:** https://github.com/SecureSupplies/secure-supplies-creator-network/tree/main/agent-directory
+- **Link:** https://github.com/Secure-Supplies/secure-supplies-creator-network/tree/main/agent-directory
 - **Login:** none. **Steps:** fetch `dist/index.json` → filter by `topics` / `language` → follow `url`.
 
 ## 4. Telegram

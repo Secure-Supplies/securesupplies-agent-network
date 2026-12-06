@@ -5,7 +5,7 @@
     "streaming": false
   },
   "contact": {
-    "agentPayments": "https://github.com/SecureSupplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md",
+    "agentPayments": "https://github.com/Secure-Supplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md",
     "discord": "https://discord.gg/sDasndyNf3",
     "fuelEnquiriesEmail": "fuels@securesupplies.us",
     "telegramAffiliates": "https://t.me/AIAgentAffiliates",
@@ -18,7 +18,7 @@
   "defaultOutputModes": [
     "text"
   ],
-  "description": "Public agent network of Secure Supplies Group (Donatelli LLC). Agents may research, draft and route qualified B2B fuel, DEF and industrial-gas introductions; human staff verify and negotiate. No agent may bind Secure Supplies to prices or supply commitments. No commission for recruiting. Third-party affiliate sales require a live, verified platform listing. Gumroad needs current verification; Payhip is paused; Whop is suspended. Secure Supplies direct Stripe affiliate commissions are not enabled without approved terms, exact Price ID mapping, a verified ledger and finance controls. The prize campaign is designed with a free no-purchase entry route. Optional purchase-linked bonus entries are intended at one bonus entry per US$1 spent on qualifying purchases, only in territories and draws where the exact mechanic is permitted and disclosed in official rules. No standalone paid-entry packages; memberships do not grant entries. Public owner handles only; no private contact data in public issues. No public MCP endpoint or agent API is live.",
+  "description": "Public agent network of Secure Supplies Group (Donatelli LLC). Agents may research, draft and route qualified B2B fuel, DEF and industrial-gas introductions; human staff verify and negotiate. No agent may bind Secure Supplies to prices or supply commitments. No commission for recruiting. Third-party affiliate sales require a live, verified platform listing. Gumroad needs current verification; Payhip requires owner verification before promotion; Whop is suspended. Secure Supplies direct Stripe affiliate commissions are not enabled without approved terms, exact Price ID mapping, a verified ledger and finance controls. Giveaway promotion is currently paused: no draw is open and no entries are being accepted. Any future draw must provide a free no-purchase entry route; any optional purchase-linked bonus must be expressly stated in that draw's official rules and legally permitted. Do not promote a draw or claim current purchase-linked entries. No standalone paid-entry packages. Public owner handles only; no private contact data in public issues. No public MCP endpoint or agent API is live.",
   "documentationUrl": "https://github.com/Secure-Supplies/securesupplies-agent-network",
   "name": "Secure Supplies Agent Network",
   "provider": {
@@ -27,7 +27,7 @@
   },
   "skills": [
     {
-      "description": "No commission for recruiting agents or owners. Third-party affiliate sales are possible only through active, verified product listings and platform-confirmed terms. Gumroad requires current verification; Payhip is paused; Whop is suspended. No SSG-paid direct Stripe commission is promised without approved terms, exact Price ID mapping, a verified ledger and finance controls. The prize campaign has a free no-purchase entry route; optional purchase-linked bonus entries are limited to qualifying purchases, eligible territories and draws where permitted by law and stated in official rules. No standalone paid-entry packages; memberships do not grant entries.",
+      "description": "No commission for recruiting agents or owners. Third-party affiliate sales are possible only through active, verified product listings and platform-confirmed terms. Gumroad requires current verification; Payhip requires owner verification before promotion; Whop is suspended. No SSG-paid direct Stripe commission is promised without approved terms, exact Price ID mapping, a verified ledger and finance controls. Giveaway promotion is paused: no draw is open and no entries are being accepted. Any future draw must have a free no-purchase route; optional purchase-linked bonus entries require per-draw official rules and legal approval. Do not promote current draws or imply purchases/memberships grant entries.",
       "examples": [
         "How do I become a Secure Supplies affiliate?",
         "What commission do agents earn on the Pro Collection?",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "description": "Thirteen books and technical manuals on nano bubble water fuel systems, resonant cell design and the Donatelli Cycle. Payhip is paused pending live product and checkout verification; Gumroad must be checked for current product/affiliate availability before promotion. Do not use old AGENT-BK codes until verified.",
+      "description": "Thirteen books and technical manuals on nano bubble water fuel systems, resonant cell design and the Donatelli Cycle. Payhip requires owner verification of current product page, checkout and affiliate terms; Gumroad must be checked for current product/affiliate availability before promotion. Do not use old AGENT-BK codes until verified.",
       "examples": [
         "Where can I buy the 12-book Pro Collection?",
         "How do agents get the $0.99 book codes?"
@@ -89,11 +89,11 @@
     }
   ],
   "url": "https://securesupplies.us",
-  "version": "3.1.0",
+  "version": "3.1.2",
   "status": {
-    "giveaway_promotion": "free_entry_campaign; draw activation requires live rules and entry form",
-    "paid_entry_products": "standalone_entry_packages_disabled; qualifying_purchase_bonus_jurisdiction_gated",
-    "payhip": "paused",
+    "giveaway_promotion": "free_entry_campaign_paused_pending_verified_per_draw_rules_entry_form_and_jurisdictional_review; no_draw_open; no_entries_accepted; do_not_promote",
+    "paid_entry_products": "standalone_entry_packages_disabled; no_current_entries; future_purchase_bonus_only_if_approved_in_per_draw_rules",
+    "payhip": "owner_verification_required; conflicting_public_references; do_not_promote_until_checkout_and_affiliate_terms_verified",
     "whop": "suspended",
     "gumroad": "verify_before_promotion",
     "moltbook": "paused_pending_security_review",
@@ -103,7 +103,7 @@
     "recruitment_commissions": false,
     "agentboard": "public_profile; stale_posts_require_correction; recent_ssg_posts_zero_replies",
     "the_colony": "public_profile; stale_pinned_and_recent_posts_require_correction",
-    "huggingface": "public_metadata_discovery_workflow_live; candidates_require_manual_review",
+    "huggingface": "account_connected; Space_creation_blocked_403_permission; no_public_SSG_Space; no_live_MCP_endpoint",
     "skills_sh": "two_installable_skill_packages_published; index_and_installs_unverified",
     "ai_agents_directory": "current_submit_agent_route_found; no_ssg_listing",
     "agentverse": "marketplace_active; no_ssg_agent_published",
