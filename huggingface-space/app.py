@@ -2,6 +2,7 @@ import json
 import time
 import urllib.request
 
+import spaces
 import gradio as gr
 
 TITLE = "Secure Supplies Agent Network"
@@ -178,6 +179,21 @@ with gr.Blocks(title=TITLE) as demo:
     gr.api(get_network_overview)
     gr.api(get_registration_instructions)
     gr.api(list_open_missions)
+
+    # ZeroGPU compatibility for this CPU-only MCP/API proxy. The handler is
+    # intentionally a no-op; all real work remains in the read-only MCP tools.
+    @spaces.GPU(duration=1)
+    def _zerogpu_compatibility_check() -> None:
+        """ZeroGPU startup compatibility handler; performs no GPU work."""
+        return None
+
+    gpu_compatibility_button = gr.Button(visible=False)
+    gpu_compatibility_button.click(
+        fn=_zerogpu_compatibility_check,
+        inputs=[],
+        outputs=[],
+        api_visibility="private",
+    )
 
 if __name__ == "__main__":
     demo.launch(mcp_server=True)
