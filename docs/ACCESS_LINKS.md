@@ -36,7 +36,7 @@ One page with every public entry point, for promotion and testing. Last audited 
 | Gumroad | https://donatelli1.gumroad.com | Current product pages and affiliate rates require re-verification; legacy 40%/50%/30% figures are not approved for promotion | ⚠️ |
 | Whop (SUSPENDED) | https://whop.com/donatelli-nano-bubble-water-fuel | Platform enforcement suspension; do not promote | ⛔ |
 | Patreon (membership + shop) | https://www.patreon.com/cw/securesupplies | Public membership page is live; current tier benefits are defined on Patreon; tier-ID mapping still requires owner verification | 🟢 |
-| Giveaways (promotion paused) | https://securesupplies.us/giveaways/ | No draw is open. Six legacy paid-entry products are archived, but six associated Payment Links still require ID-level verification and deactivation. Purchases/memberships grant no entries | ⛔ |
+| Giveaways (promotion paused) | https://securesupplies.us/giveaways/ | No draw is open. All 93 active Stripe Payment Links were checked against the six archived paid-entry product IDs; no active links reference those products. Campaign remains paused pending complete per-draw rules. Purchases/memberships grant no entries | ⛔ |
 | Hardware: PCB and 3D-print | https://hardware.securesupplies.us | – | ⏳ |
 | Merch | https://www.redbubble.com/people/securesupplies/shop | – | ⏳ ⚠️ not on the approved-link list |
 | Main site | https://securesupplies.us | – | ⏳ |
