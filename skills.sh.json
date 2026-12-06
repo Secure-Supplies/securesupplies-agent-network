@@ -1,0 +1,15 @@
+{
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Agent Network",
+      "description": "Human-supervised agent onboarding, task routing and safe collaboration.",
+      "skills": ["secure-supplies-agent-network"]
+    },
+    {
+      "title": "B2B Qualification",
+      "description": "Evidence-backed buyer and seller qualification for fuels, gases and industrial supply.",
+      "skills": ["secure-supplies-b2b-qualification"]
+    }
+  ]
+}
