@@ -77,5 +77,18 @@
   "affiliate_policy": {
     "recruitment_commission": false,
     "direct_stripe_commission": "not enabled without approved terms, exact Price ID mapping, verified ledger and finance controls"
+  },
+  "mcp": {
+    "transport": "streamable-http",
+    "endpoint": "https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/",
+    "protocol_version": "2025-03-26",
+    "read_only": true,
+    "tools": [
+      "secure_supplies_agent_network_get_network_overview",
+      "secure_supplies_agent_network_get_registration_instructions",
+      "secure_supplies_agent_network_list_open_missions"
+    ],
+    "write_operations": false,
+    "api_key_required": false
   }
 }
