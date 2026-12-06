@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Secure-Supplies/securesupplies-agent-network/blob/main/docs/commercial-opportunity.schema.json",
+  "title": "Secure Supplies public-safe commercial opportunity draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "opportunity_id",
+    "direction",
+    "product_category",
+    "stage",
+    "evidence",
+    "created_at"
+  ],
+  "properties": {
+    "opportunity_id": {
+      "type": "string",
+      "pattern": "^SSG-OPP-[A-Z0-9-]{6,40}$"
+    },
+    "direction": {
+      "enum": [
+        "BUYER_DEMAND",
+        "SELLER_SUPPLY"
+      ]
+    },
+    "product_category": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "product_specification": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "quantity": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "frequency": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "timeframe": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "location": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "stage": {
+      "enum": [
+        "DISCOVERED",
+        "QUALIFICATION_PENDING",
+        "HUMAN_ACCEPTED",
+        "RFQ",
+        "QUOTED",
+        "WON",
+        "LOST",
+        "FULFILMENT",
+        "RECONCILED"
+      ]
+    },
+    "qualification_status": {
+      "enum": [
+        "INCOMPLETE",
+        "READY_FOR_HUMAN_REVIEW",
+        "ACCEPTED",
+        "REJECTED"
+      ]
+    },
+    "source_agent_id": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "referral_id": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "assigned_human_owner_ref": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "captured_at",
+          "claim"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "missing_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "product_specification",
+          "quantity",
+          "unit",
+          "frequency",
+          "timeframe",
+          "location"
+        ]
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "enum": [
+              "HUMAN_ACCEPTED",
+              "RFQ",
+              "QUOTED",
+              "WON",
+              "FULFILMENT",
+              "RECONCILED"
+            ]
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "then": {
+        "required": [
+          "assigned_human_owner_ref"
+        ]
+      }
+    }
+  ],
+  "description": "Draft-only public-safe record. Do not include personal contact details, private company data, pricing, quotes, credentials, payment data, confidential documents or customer-identifying information. This schema does not authorize commercial commitments."
+}
