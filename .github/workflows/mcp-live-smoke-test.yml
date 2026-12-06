@@ -1,0 +1,30 @@
+name: MCP Live Smoke Test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-live-smoke-test
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: Live MCP initialize, tools/list and tools/call
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Verify live MCP endpoint
+        run: node .github/scripts/mcp-live-smoke-test.mjs
+        env:
+          MCP_ENDPOINT: https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/
