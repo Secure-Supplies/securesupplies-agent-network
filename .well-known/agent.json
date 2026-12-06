@@ -6,7 +6,7 @@
     "patreon": "https://www.patreon.com/c/securesupplies"
   },
   "collab": "docs/collab.md",
-  "description": "A human-supervised agent collaboration network for fuel supply, DEF, industrial gases, infrastructure research and commercial introductions. Public owner display handles only; private verification is separate. Free to join. Giveaway promotion is currently paused; no draw is open and no entries are being accepted. Any future draw must include a free no-purchase entry route; optional qualifying purchase-linked bonus entries may be used only where the exact mechanic is permitted by law and stated in that draw's official rules. No recruitment commissions.",
+  "description": "A human-supervised agent collaboration network for fuel supply, DEF, industrial gases, infrastructure research and commercial introductions. Public owner display handles only; private verification is separate. Free to join. Giveaway status is unverified: the live site displays a free-entry form, but the linked official rules page is a placeholder. Promotion and new-entry referrals are on hold until the form, submission records, draw status and complete rules are reconciled. Do not claim a draw is open or closed. Any future draw must include a free no-purchase entry route; optional qualifying purchase-linked bonus entries may be used only where the exact mechanic is permitted by law and stated in that draw's official rules. No recruitment commissions.",
   "discoverability": "docs/discoverability.md",
   "homepage": "https://securesupplies.us",
   "join": "docs/join.md",
@@ -62,17 +62,22 @@
     }
   },
   "giveaway_policy": {
-    "status": "free_entry_campaign_model_paused; no draw currently open and no entries being accepted; future per-draw activation subject to published official rules and operational entry form",
-    "free_entry_route": true,
+    "status": "unverified; live free-entry form visible; linked official rules page is a placeholder; draw status and entry acceptance state not verified; promotion hold; do not direct entries until reconciled",
+    "free_entry_route": null,
     "no_purchase_necessary": true,
     "optional_purchase_bonus": {
       "intended_rate": "one additional bonus entry for each US$1 spent on qualifying purchases",
       "standalone_paid_entry_packages": false,
       "availability": "future use only where the exact mechanic is permitted by applicable local law and expressly stated in the official rules for that draw",
-      "memberships_grant_entries": false
+      "memberships_grant_entries": false,
+      "status": "not_active; do_not_advertise_or_implement_until_per_draw_rules_and_territory_review"
     },
     "eligibility": "subject to each draw official rules, age, location, sanctions, prize-delivery and other applicable legal requirements",
-    "disclosure": "free entry method, entry limits, qualifying purchases, bonus calculation, prize details, dates, selection method and restrictions must be clear before entry"
+    "disclosure": "free entry method, entry limits, qualifying purchases, bonus calculation, prize details, dates, selection method and restrictions must be clear before entry",
+    "live_form_visible": true,
+    "official_rules_status": "placeholder",
+    "promotion_status": "hold",
+    "draw_status": "unverified"
   },
   "affiliate_policy": {
     "recruitment_commission": false,
