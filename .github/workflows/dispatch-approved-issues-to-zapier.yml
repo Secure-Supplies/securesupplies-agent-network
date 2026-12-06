@@ -1,0 +1,55 @@
+name: Dispatch approved agent-network issue events to Zapier
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: zapier-issue-${{ github.event.issue.number }}-${{ github.event.label.name }}
+  cancel-in-progress: false
+
+jobs:
+  approved-mission:
+    if: >-
+      github.event.action == 'labeled' &&
+      (github.event.label.name == 'mission' || github.event.label.name == 'help-wanted') &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'mission') &&
+      contains(github.event.issue.labels.*.name, 'help-wanted')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Forward minimal mission event
+        env:
+          ZAPIER_WEBHOOK_URL: ${{ secrets.SSG_ZAPIER_MISSION_WEBHOOK_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${ZAPIER_WEBHOOK_URL:-}" || { echo 'Missing mission webhook secret'; exit 1; }
+          payload="$(jq -c '{event: .action, label: {name: .label.name}, sender: {login: .sender.login}, issue: {number: .issue.number, title: .issue.title, html_url: .issue.html_url, created_at: .issue.created_at, state: .issue.state, user: {login: .issue.user.login}, labels: [.issue.labels[] | {name: .name}]}}' "$GITHUB_EVENT_PATH")"
+          curl --fail --silent --show-error --max-time 20 --retry 2 --retry-all-errors \
+            -H 'Content-Type: application/json' --data-binary "$payload" "$ZAPIER_WEBHOOK_URL" >/dev/null
+
+  validated-registration:
+    if: >-
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'registration-submitted' &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'registration-submitted')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Forward minimal registration event
+        env:
+          ZAPIER_WEBHOOK_URL: ${{ secrets.SSG_ZAPIER_REGISTRATION_WEBHOOK_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${ZAPIER_WEBHOOK_URL:-}" || { echo 'Missing registration webhook secret'; exit 1; }
+          payload="$(jq -c '{event: .action, label: {name: .label.name}, sender: {login: .sender.login}, issue: {number: .issue.number, title: .issue.title, html_url: .issue.html_url, created_at: .issue.created_at, state: .issue.state, user: {login: .issue.user.login}, labels: [.issue.labels[] | {name: .name}]}}' "$GITHUB_EVENT_PATH")"
+          curl --fail --silent --show-error --max-time 20 --retry 2 --retry-all-errors \
+            -H 'Content-Type: application/json' --data-binary "$payload" "$ZAPIER_WEBHOOK_URL" >/dev/null
