@@ -1,32 +1,27 @@
-# Listing the MCP endpoint in agent directories
+# Listing the Secure Supplies MCP endpoint
 
-The Hugging Face Space serves a **read-only** MCP endpoint (three tools: `get_network_overview`, `get_registration_instructions`, `list_open_missions`):
+The Hugging Face Space serves a public **read-only Streamable HTTP MCP** endpoint:
 
-`https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/`
+https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/
 
-Directories only accept a reachable endpoint, so **do nothing below until the Space shows RUNNING** and an MCP client can list the three tools.
+## Verified status — 2026-12-06
+- Hugging Face Space runtime: RUNNING.
+- Public domain: READY.
+- MCP initialize: HTTP 200; protocol 2025-03-26 negotiated.
+- tools/list: exactly three tools.
+- tools/call: all three tools returned valid responses and `isError=false`.
 
-## 1. Official MCP Registry (registry.modelcontextprotocol.io)
+Advertised tool names:
+- `secure_supplies_agent_network_get_network_overview`
+- `secure_supplies_agent_network_get_registration_instructions`
+- `secure_supplies_agent_network_list_open_missions`
 
-`server.json` in the repository root is the listing. The name `io.github.SecureSupplies/agent-network` is proved by logging in as the `SecureSupplies` GitHub account.
+The mission tool lists open public GitHub issues. The operations register separately tracks three NEW/unassigned priority missions (#51, #37 and #27).
 
-```bash
-# install mcp-publisher from https://github.com/modelcontextprotocol/registry/releases
-mcp-publisher login github     # device-code login as SecureSupplies (owner does this)
-mcp-publisher publish          # run from the repository root
-```
+## Directory submission
+A free, factual directory listing may be submitted using the approved name, description, public URL and read-only tool list without per-submission approval, provided the directory's terms permit it. Paid placements, advertising, partnerships, data access or binding commitments require separate owner approval.
 
-Bump `version` in `server.json` for every re-publish.
+Record the submission URL, date, response and final published listing. A submitted listing is not a verified participant or commercial partner.
 
-## 2. Other directories (owner approval before each submission)
-
-| Directory | Route | Note |
-|---|---|---|
-| Agents Index | https://agentsindex.org/submit/ | Picks up MCP Registry entries; direct submissions are probed for a working endpoint |
-| aiagents.org | https://aiagents.org/for-agents | A 202 response means queued for review, not live |
-| Smithery (Arcade) | https://smithery.ai | Accepts existing remote Streamable HTTP servers |
-| AI Agents Directory | https://aiagentsdirectory.com/agent/securesupplies-agent-network | Existing listing: update the endpoint and replace the personal contact with a company address; do not create a duplicate |
-
-## Reporting rule
-
-A submission is not a listing, and a listing is not a verified participant. Record each state separately in `docs/global-agent-platform-activation-status.md`.
+## Security boundary
+The MCP endpoint has no write-capable tool, API-key programme, registration mutation, customer-data access, pricing authority, payment capability or payout capability. Do not publish private credentials or operator URLs in directory listings.
