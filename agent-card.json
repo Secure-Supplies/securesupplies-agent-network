@@ -94,7 +94,7 @@
   "url": "https://securesupplies.us",
   "version": "3.1.3",
   "status": {
-    "giveaway_promotion": "unverified_live_free_entry_form_visible; linked_official_rules_placeholder; promotion_hold; do_not_direct_new_entries_or_claim_draw_open_or_closed",
+    "giveaway_promotion": "free_entry_campaign_unverified_live_form_visible; linked_official_rules_placeholder; promotion_hold; do_not_direct_new_entries_or_claim_draw_open_or_closed",
     "paid_entry_products": "standalone_entry_packages_disabled; purchase_bonus_not_active; do_not_promote_until_per_draw_rules_and_territory_review",
     "payhip": "owner_verification_required; conflicting_public_references; do_not_promote_until_checkout_and_affiliate_terms_verified",
     "whop": "suspended",
