@@ -1,0 +1,38 @@
+name: V2 Architecture Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'PRIME_DIRECTIVES.md'
+      - 'config/department-map.json'
+      - 'docs/DEPARTMENT_CHARTERS.md'
+      - 'docs/COMMERCIAL_OPERATING_SYSTEM.md'
+      - 'docs/AUTOMATION_ROADMAP.md'
+      - 'docs/EXECUTIVE_PERFORMANCE_FRAMEWORK.md'
+      - 'docs/commercial-opportunity.schema.json'
+      - 'scripts/validate-v2-architecture*'
+      - '.github/workflows/v2-architecture-validation.yml'
+  push:
+    branches:
+      - development/ssg-global-network-v2
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate-v2-architecture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Syntax check
+        run: node --check scripts/validate-v2-architecture.mjs
+      - name: Architecture validation
+        run: node scripts/validate-v2-architecture.mjs
+      - name: Unit tests
+        run: node --test scripts/validate-v2-architecture.test.mjs
