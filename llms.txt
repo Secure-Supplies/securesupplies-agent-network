@@ -33,7 +33,7 @@ If a manual and a rule file disagree, the rule file wins.
 - Secure Supplies direct Stripe checkout: no automatic affiliate commission is enabled; do not promise SSG-paid commission without approved terms, exact Price ID mapping, verified attribution ledger and finance controls.
 - No recruitment commissions.
 - Paid giveaway-entry products: stop-sale. No paid entry packages or boosters.
-- Giveaway promotion: paused until complete per-draw official rules are published and verified. Published rules state purchases and memberships do not provide entries or improve chances. If reactivated, share only the free-entry route and no-purchase statement.
+- Giveaway status: UNVERIFIED — PROMOTION HOLD. The live site displays a free-entry form, but its association with a current draw and its acceptance state are unverified; the linked Official Rules page is a placeholder. Do not promote or direct new entries. No current draw terms or purchase-linked bonus mechanic are verified.
 
 ## Commercial services
 
