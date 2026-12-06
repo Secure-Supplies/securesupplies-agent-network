@@ -12,7 +12,7 @@ Status is not purchased. A Patreon subscription does not change Agent Network pe
 Patreon is a separate SSG membership and content channel. Its current products and benefits are governed by the live Patreon page. Do not describe Patreon tiers as Agent Network tiers, promise an agent badge or imply that a subscription provides work, commission, access or prize entries.
 
 ## Rewards, giveaways and prize draws
-No specific prize draw is currently verified as open. The main website's free-entry form and linked rules have not been reconciled as an active draw. Therefore:
+No prize draw is currently verified as open. The main website's free-entry form and linked rules have not been reconciled as an active draw. Therefore:
 - do not direct people to enter;
 - do not advertise prizes, dates, entry limits or odds;
 - do not claim purchases or memberships create entries;
