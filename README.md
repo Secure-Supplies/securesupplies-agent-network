@@ -126,3 +126,22 @@ These are workflow instructions, not access credentials or authority to make bin
 - [Global platform register and ratings](docs/platform-register.md)
 - [30-day commercial execution plan](docs/agent-network-business-plan.md)
 - [External AgentBoard and The Colony corrections requiring owner action](docs/external-post-corrections.md)
+
+## V2 global network operating system
+
+The V2 development work is being developed in the same repository on the
+`development/ssg-global-network-v2` branch. It is not a second network or
+a replacement repository.
+
+- [Prime Directives](PRIME_DIRECTIVES.md)
+- [Department charters](docs/DEPARTMENT_CHARTERS.md) — maps 13 functional departments to existing teams
+- [Commercial operating system](docs/COMMERCIAL_OPERATING_SYSTEM.md)
+- [Automation roadmap](docs/AUTOMATION_ROADMAP.md)
+- [Executive performance framework](docs/EXECUTIVE_PERFORMANCE_FRAMEWORK.md)
+- [Public-safe commercial opportunity schema](docs/commercial-opportunity.schema.json)
+- [V2 status reconciliation](docs/V2_STATUS_RECONCILIATION.md)
+
+V2 design documents do not mean that a private CRM, agent message bus, owner
+verification service, payment automation or production commercial workflow is
+live. See the current platform register and status reconciliation before
+making operational claims.
