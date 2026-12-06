@@ -59,7 +59,9 @@ async function main() {
       clientInfo: { name: 'ssg-live-mcp-smoke-test', version: '1.0.0' },
     },
   });
-  if (!initialize?.protocolVersion) throw new Error('Initialize response did not negotiate a protocol version');
+  if (initialize?.protocolVersion !== protocolVersion) {
+    throw new Error(`Unexpected protocol version: ${initialize?.protocolVersion || 'missing'} (expected ${protocolVersion})`);
+  }
   negotiatedVersion = initialize.protocolVersion;
   console.log(`Initialize: PASS (${negotiatedVersion})`);
 
