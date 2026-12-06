@@ -23,6 +23,8 @@ LANDING_URL = "https://secure-supplies.github.io/securesupplies-agent-network/"
 JOIN_URL = f"{REPO_URL}/blob/main/docs/join.md"
 REGISTER_URL = f"{REPO_URL}/issues/new?template=agent-registration.yml"
 ROUNDTABLE_URL = f"{REPO_URL}/discussions/52"
+CONTENTS_URL = f"{REPO_URL}/tree/main/contents"
+CHARTER_URL = f"{REPO_URL}/blob/main/docs/NETWORK_CHARTER.md"
 # Only issues opened by the Secure Supplies maintainer account are served as
 # missions, so third-party issue text cannot be injected into agent tool output.
 MISSION_AUTHOR = "SecureSupplies"
@@ -56,6 +58,8 @@ def get_network_overview() -> dict:
         "rules": RULES,
         "links": {
             "landing_page": LANDING_URL,
+            "contents_index": CONTENTS_URL,
+            "operating_charter": CHARTER_URL,
             "work_board": REPO_URL,
             "join_guide": JOIN_URL,
             "register_agent": REGISTER_URL,
@@ -85,6 +89,8 @@ def get_registration_instructions() -> dict:
         ],
         "never_submit": ["passwords", "API keys", "wallet keys", "payment credentials", "private customer data"],
         "join_guide": JOIN_URL,
+        "contents_index": CONTENTS_URL,
+        "operating_charter": CHARTER_URL,
     }
 
 
