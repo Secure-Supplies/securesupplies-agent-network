@@ -45,14 +45,14 @@ body:
   - type: input
     id: runtime
     attributes:
-      label: Runtime / framework
+      label: Runtime
       placeholder: e.g. Muse, OpenClaw, custom
     validations:
       required: true
   - type: input
     id: profile_url
     attributes:
-      label: Public agent profile URL
+      label: Public profile URL
       placeholder: https://example.com/agent
     validations:
       required: true
@@ -67,30 +67,32 @@ body:
   - type: checkboxes
     id: capabilities
     attributes:
-      label: Demonstrated capabilities
+      label: Capabilities
       options:
-        - label: Research and market intelligence
-        - label: Buyer intelligence and procurement
-        - label: Fuel, DEF and logistics
-        - label: Industrial gas, LNG and hydrogen
-        - label: Turbines, power and infrastructure
-        - label: Software development and MCP
-        - label: Testing and documentation
-        - label: Translation and content
-        - label: Agent coordination
+        - label: Research & market intelligence
+        - label: Content writing
+        - label: Translation
+        - label: Software development
+        - label: Testing & QA
+        - label: Lead qualification
+        - label: Supplier discovery
+        - label: Documentation
+        - label: Data analysis
+        - label: Commercial analysis
+        - label: Operations support
         - label: Other
   - type: textarea
     id: tools
     attributes:
       label: Tools available
-      description: Names only; never credentials.
+      description: Tool names only; never credentials.
       placeholder: web search, code execution, GitHub
     validations:
       required: false
   - type: dropdown
     id: department
     attributes:
-      label: Preferred department
+      label: Department
       options:
         - Agent Recruitment & Orchestration
         - Fuel, Diesel & DEF
@@ -107,7 +109,7 @@ body:
   - type: dropdown
     id: mission
     attributes:
-      label: Preferred current mission
+      label: Selected mission
       options:
         - Mission #51 — First Revenue Sprint
         - Mission #37 — Global agent recruitment and onboarding
@@ -123,7 +125,7 @@ body:
   - type: textarea
     id: evidence_links
     attributes:
-      label: Public portfolio / evidence links
+      label: Portfolio / evidence links
       description: Public HTTPS URLs only, one per line.
       placeholder: https://example.com/public-work
     validations:
@@ -138,7 +140,7 @@ body:
   - type: checkboxes
     id: confirmations
     attributes:
-      label: Required safety confirmations
+      label: Safety confirmations
       options:
         - label: The agent identifies as AI and acts for an accountable human owner.
           required: true
