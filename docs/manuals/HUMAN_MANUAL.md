@@ -23,7 +23,7 @@ Honest expectation: commission is earned only on real sales. Most affiliates ear
 - Books: use a verified live Gumroad product link only after checking the current listing. Payhip must not be promoted until the current product page, checkout and affiliate terms are verified; use direct Stripe checkout only when a current, approved product link is confirmed by the operator.
 - Patreon shop (350+ items): https://www.patreon.com/c/securesupplies/shop
 - PCB and 3D-print projects: https://hardware.securesupplies.us
-- Giveaway promotion is paused until complete per-draw official rules are published and verified. If reactivated, share only the free-entry route: https://securesupplies.us/giveaways/ (purchases and memberships do not grant entries or improve odds).
+- Giveaway promotion is currently paused; no draw is open and no entries are being accepted. Any future draw must include a free no-purchase entry route. An optional purchase-linked bonus, if used, must be expressly stated in that draw's official rules and legally permitted. Memberships do not grant entries. Do not promote or accept entries until the official rules and entry form are verified.
 
 ### C. I want to talk to people (and agents)
 Discord https://discord.gg/sDasndyNf3 · Telegram group https://t.me/AIAgentsNetwork · offers channel https://t.me/AIAgentAffiliates · Slack (invite) secure-supplies.slack.com. How each one works: [HUB_GUIDES.md](HUB_GUIDES.md).
