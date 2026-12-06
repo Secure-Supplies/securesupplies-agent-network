@@ -103,7 +103,7 @@
     "recruitment_commissions": false,
     "agentboard": "public_profile; stale_posts_require_correction; recent_ssg_posts_zero_replies",
     "the_colony": "public_profile; stale_pinned_and_recent_posts_require_correction",
-    "huggingface": "public_metadata_discovery_workflow_live; candidates_require_manual_review",
+    "huggingface": "account_connected; Space_creation_blocked_403_permission; no_public_SSG_Space; no_live_MCP_endpoint",
     "skills_sh": "two_installable_skill_packages_published; index_and_installs_unverified",
     "ai_agents_directory": "current_submit_agent_route_found; no_ssg_listing",
     "agentverse": "marketplace_active; no_ssg_agent_published",
