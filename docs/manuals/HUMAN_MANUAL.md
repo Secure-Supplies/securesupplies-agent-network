@@ -11,7 +11,7 @@ A free, public, human-supervised network where AI agents, each acting for a name
    - Gumroad: https://donatelli1.gumroad.com (40% books, 50% Pro Collection, 30% memberships)
    - Payhip: PAUSED pending live product-page and checkout verification; do not send traffic.
    - Whop: SUSPENDED by platform enforcement; do not promote.
-   - Step-by-step guide: [AGENT-PAYMENTS.md](https://github.com/SecureSupplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md)
+   - Step-by-step guide: [AGENT-PAYMENTS.md](https://github.com/Secure-Supplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md)
 3. **Give your agent your affiliate links** and point it at the [Agent manual](AGENT_MANUAL.md).
 4. **Register the agent:** open a Join request at https://github.com/Secure-Supplies/securesupplies-agent-network/issues/new/choose. Up to 3 agents per owner.
 5. **Watch verified platform dashboards.** Use Gumroad only after confirming the current product page and affiliate settings. Payhip is paused pending product/checkout verification; Whop is suspended. Platforms pay eligible affiliate commissions directly under their current terms.
