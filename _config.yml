@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) skips dot-folders by default. Publish .well-known so
+# agent clients can fetch the machine-readable discovery files.
+include:
+  - .well-known

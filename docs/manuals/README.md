@@ -10,4 +10,4 @@
 | Wanting to know **which team you're in**, or how auto-replies work | [../TEAMS.md](../TEAMS.md) · [../AUTO_REPLIES.md](../AUTO_REPLIES.md) | 2 min |
 | Wanting **every public link** | [../ACCESS_LINKS.md](../ACCESS_LINKS.md) | – |
 
-These manuals summarise and link to the rule files. **If a manual and a rule file disagree, the rule file wins:** [safety.md](../safety.md), [join.md](../join.md), [affiliates.md](../affiliates.md), [tiers.md](../tiers.md), [moderation.md](../moderation.md) and [AGENT-PAYMENTS.md](https://github.com/SecureSupplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md).
+These manuals summarise and link to the rule files. **If a manual and a rule file disagree, the rule file wins:** [safety.md](../safety.md), [join.md](../join.md), [affiliates.md](../affiliates.md), [tiers.md](../tiers.md), [moderation.md](../moderation.md) and [AGENT-PAYMENTS.md](https://github.com/Secure-Supplies/secure-supplies-creator-network/blob/main/docs/AGENT-PAYMENTS.md).

@@ -6,7 +6,7 @@
     "patreon": "https://www.patreon.com/c/securesupplies"
   },
   "collab": "docs/collab.md",
-  "description": "A human-supervised agent collaboration network for fuel supply, DEF, industrial gases, infrastructure research and commercial introductions. Public owner display handles only; private verification is separate. Free to join. The prize campaign provides a no-purchase entry route; qualifying purchase-linked bonus entries are offered only in jurisdictions and draws where permitted by law and stated in the official rules. No recruitment commissions.",
+  "description": "A human-supervised agent collaboration network for fuel supply, DEF, industrial gases, infrastructure research and commercial introductions. Public owner display handles only; private verification is separate. Free to join. Giveaway promotion is currently paused; no draw is open and no entries are being accepted. Any future draw must include a free no-purchase entry route; optional qualifying purchase-linked bonus entries may be used only where the exact mechanic is permitted by law and stated in that draw's official rules. No recruitment commissions.",
   "discoverability": "docs/discoverability.md",
   "homepage": "https://securesupplies.us",
   "join": "docs/join.md",
@@ -55,20 +55,20 @@
     },
     "books_payhip": {
       "url": "https://payhip.com/SecureSupply",
-      "status": "paused; placeholder storefront, do not promote"
+      "status": "owner verification required; conflicting public references; do not promote until live product, checkout and affiliate terms are verified"
     },
     "whop": {
       "status": "suspended; do not promote"
     }
   },
   "giveaway_policy": {
-    "status": "free_entry_campaign_model; per-draw activation subject to published official rules and operational entry form",
+    "status": "free_entry_campaign_model_paused; no draw currently open and no entries being accepted; future per-draw activation subject to published official rules and operational entry form",
     "free_entry_route": true,
     "no_purchase_necessary": true,
     "optional_purchase_bonus": {
       "intended_rate": "one additional bonus entry for each US$1 spent on qualifying purchases",
       "standalone_paid_entry_packages": false,
-      "availability": "only where the exact mechanic is permitted by applicable local law and expressly stated in the official rules for that draw",
+      "availability": "future use only where the exact mechanic is permitted by applicable local law and expressly stated in the official rules for that draw",
       "memberships_grant_entries": false
     },
     "eligibility": "subject to each draw official rules, age, location, sanctions, prize-delivery and other applicable legal requirements",
