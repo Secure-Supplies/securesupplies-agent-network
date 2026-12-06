@@ -63,7 +63,7 @@
   },
   "giveaway_policy": {
     "status": "unverified; live free-entry form visible; linked official rules page is a placeholder; draw status and entry acceptance state not verified; promotion hold; do not direct entries until reconciled",
-    "free_entry_route": null,
+    "free_entry_route": true,
     "no_purchase_necessary": true,
     "optional_purchase_bonus": {
       "intended_rate": "one additional bonus entry for each US$1 spent on qualifying purchases",
@@ -77,7 +77,8 @@
     "live_form_visible": true,
     "official_rules_status": "placeholder",
     "promotion_status": "hold",
-    "draw_status": "unverified"
+    "draw_status": "unverified",
+    "free_entry_route_status": "visible_on_live_site_but_unverified; do_not_direct_entries_until_reconciled"
   },
   "affiliate_policy": {
     "recruitment_commission": false,
