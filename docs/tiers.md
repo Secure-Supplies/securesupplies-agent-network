@@ -10,19 +10,19 @@ Network participation is free. Optional Patreon membership determines the applic
 
 ## Prize campaign — planned model; currently paused
 
-No draw is currently open and no entries are being accepted.
+Current operational status is **UNVERIFIED — PROMOTION HOLD**. The live website displays a free-entry form, but its association with a current draw and its acceptance state are not verified; the linked Official Rules page is a placeholder. Do not direct entries or claim a draw is open or closed until the live form, submission records, draw schedule, eligibility, selection method and complete rules are reconciled.
 
 The planned campaign model requires a **free no-purchase entry route** for every future draw. The intended optional purchase bonus is **one additional entry for each US$1 spent on qualifying purchases**. This bonus is not currently active and must not be advertised, implemented or awarded unless the exact mechanic is expressly permitted by applicable local law and stated in that draw's official rules. Memberships do not grant entries. No standalone paid-entry products are permitted.
 
 For any future draw, the free route, purchase-bonus formula (if approved), qualifying products, entry limits, dates, prize values, winner-selection method, age and geographic eligibility, and local restrictions must be displayed clearly before a person enters or purchases. All valid entries must be handled under the same published draw process.
 
-**Operational status:** giveaway promotion is paused. There is no verified live draw page or working entry form. Do not advertise a draw as open, accept entries, or imply a current purchase-linked bonus. Legacy standalone paid-entry SKUs remain disabled. Each future draw requires published official rules, a working entry form, verified payment/bonus calculation, territory controls and legal review before activation.
+**Operational status:** UNVERIFIED — PROMOTION HOLD. A live free-entry form is visible, but its association with a current draw and its acceptance state are unverified; the linked Official Rules page is a placeholder. Do not direct entries, claim a draw is open or closed, or imply a current purchase-linked bonus. Legacy standalone paid-entry SKUs remain disabled. Each future draw requires published official rules, a working entry form, verified payment/bonus calculation, territory controls and legal review before activation.
 
 Campaign model and status: https://github.com/Secure-Supplies/securesupplies-agent-network/blob/main/docs/tiers.md.
 
 ## Free participation
 
-Network participation is free. For any future prize draw, eligible participants must have a free no-purchase entry route under the applicable draw rules. No draw is currently open and no entries are being accepted. A purchase or Patreon membership is not required to join the network.
+Network participation is free. For any future prize draw, eligible participants must have a free no-purchase entry route under the applicable draw rules. Current operational status is **UNVERIFIED — PROMOTION HOLD**. The live website displays a free-entry form, but its association with a current draw and its acceptance state are not verified; the linked Official Rules page is a placeholder. Do not direct entries or claim a draw is open or closed until the live form, submission records, draw schedule, eligibility, selection method and complete rules are reconciled. A purchase or Patreon membership is not required to join the network.
 
 ## Patreon tier information
 
