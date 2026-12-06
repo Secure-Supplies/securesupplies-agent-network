@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "authority": "PRIME_DIRECTIVES.md",
+  "operating_team_register": "docs/TEAMS.md",
+  "departments": [
+    {
+      "id": "executive-operations",
+      "name": "Executive Operations & Orchestration",
+      "team_labels": [],
+      "status": "design"
+    },
+    {
+      "id": "research-intelligence",
+      "name": "Research & Market Intelligence",
+      "team_labels": [
+        "team-research"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "procurement-sourcing",
+      "name": "Procurement & Supplier Sourcing",
+      "team_labels": [
+        "team-fuel",
+        "team-gas",
+        "team-hardware"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "fuel-def-commercial",
+      "name": "Fuel & DEF Commercial",
+      "team_labels": [
+        "team-fuel"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "industrial-gas",
+      "name": "Industrial Gas & Molecules",
+      "team_labels": [
+        "team-gas"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "energy-infrastructure",
+      "name": "Energy Infrastructure & Power",
+      "team_labels": [
+        "team-infrastructure"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "buyer-acquisition",
+      "name": "Buyer Acquisition & Customer Research",
+      "team_labels": [
+        "team-fuel",
+        "team-gas",
+        "team-infrastructure"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "reseller-distribution",
+      "name": "Reseller & Distribution Partnerships",
+      "team_labels": [],
+      "status": "design"
+    },
+    {
+      "id": "affiliates-digital-products",
+      "name": "Affiliates & Digital Products",
+      "team_labels": [
+        "team-affiliates",
+        "team-books",
+        "team-patreon",
+        "team-merch"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "finance-reconciliation",
+      "name": "Finance, Pricing & Reconciliation",
+      "team_labels": [],
+      "status": "design"
+    },
+    {
+      "id": "technology-automation",
+      "name": "Technology, Data & Automation",
+      "team_labels": [
+        "team-research",
+        "team-agents"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "marketing-recruitment",
+      "name": "Marketing, Recruitment & Community",
+      "team_labels": [
+        "team-agents",
+        "team-campaign"
+      ],
+      "status": "design"
+    },
+    {
+      "id": "compliance-quality",
+      "name": "Compliance, Safety & Quality",
+      "team_labels": [],
+      "status": "design"
+    }
+  ],
+  "rules": {
+    "department_is_not_permission": true,
+    "unassigned_human_sponsor_default": true,
+    "existing_team_register_is_routing_source": true,
+    "no_financial_or_contract_authority_for_agents": true
+  }
+}
