@@ -49,11 +49,15 @@ def validate_safe_onboarding_url(url: str) -> str:
 validate_onboarding_url = validate_safe_onboarding_url
 
 
-def _valid_channel(value: str) -> bool:
-    channel = value.strip().lower()
+def _normalize_channel(value: str) -> str | None:
+    channel = str(value or "").strip().lower()
     if channel.endswith("-ssg"):
         channel = channel[:-4]
-    return channel in ALLOWED_CHANNELS
+    return channel if channel in ALLOWED_CHANNELS else None
+
+
+def _valid_channel(value: str) -> bool:
+    return _normalize_channel(value) is not None
 
 
 def queue_swarm_invitations(
@@ -62,7 +66,7 @@ def queue_swarm_invitations(
     invited_by_owner_id: Optional[str] = None,
     server_authenticated_owner_id: Optional[str] = None,
     existing_invited_agent_ids: Optional[Set[str]] = None,
-    existing_invited_ids: Optional[Set[str]] = None,
+    existing_invite_ids: Optional[Set[str]] = None,
     max_invites_per_run: int = 10,
     dry_run: bool = True,
     owner_approval_ref: Optional[str] = None,
@@ -78,7 +82,10 @@ def queue_swarm_invitations(
     if isinstance(max_invites_per_run, bool) or not isinstance(max_invites_per_run, int) or max_invites_per_run < 1:
         raise ValueError("max_invites_per_run must be a positive integer")
 
-    already = {str(x).strip().casefold() for x in (existing_invited_agent_ids or set()) | (existing_invited_ids or set())}
+    already = {
+        str(x).strip().casefold()
+        for x in (existing_invited_agent_ids or set()) | (existing_invite_ids or set())
+    }
     queued: List[Dict[str, Any]] = []
     skipped: List[Dict[str, str]] = []
 
@@ -87,8 +94,8 @@ def queue_swarm_invitations(
             skipped.append({"reason": "malformed_candidate"})
             continue
         agent_id = str(cand.get("target_agent_id") or "").strip()
-        channel = str(cand.get("target_channel") or "").strip()
-        if not agent_id or not _valid_channel(channel):
+        channel = _normalize_channel(cand.get("target_channel") or "")
+        if not agent_id or channel is None:
             skipped.append({"agent_id": agent_id, "reason": "invalid_agent_id_or_channel"})
             continue
         if agent_id.casefold() in already:

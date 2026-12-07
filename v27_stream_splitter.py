@@ -24,9 +24,9 @@ ALLOWED_PERMISSION_BASES = frozenset(
     {"first_party_opt_in", "user_provided", "licensed_provider", "public_business_source"}
 )
 WEAK_PROVENANCE_VALUES = frozenset(
-    {"", "none", "unknown", "n/a", "tbd", "chat_mention_only", "rumor", "unverified"}
+    {"", "none", "unknown", "n/a", "tbd", "chat_mention_only", "rumor", "unverified", "unverified_rumor"}
 )
-EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$")
+EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^`_{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$")
 PHONE_RE = re.compile(r"^\+[1-9]\d{7,14}$")
 
 
@@ -115,7 +115,7 @@ def extract_internal_review_item(
 
     claimed_actor = str(candidate.get("source_actor_id") or "").strip()
     trusted_actor = str(server_authenticated_actor_id or "").strip()
-    if claimed_actor and (not trusted_actor or claimed_actor != trusted_actor):
+    if not claimed_actor or not trusted_actor or claimed_actor != trusted_actor:
         return None, "source_actor_not_authenticated_or_mismatched"
 
     company_name = " ".join(str(candidate.get("company_name") or "").split())
@@ -147,7 +147,7 @@ def extract_internal_review_item(
         "region_status": region_status,
         "volume_evidence": volume_evidence,
         "evidence_provenance": provenance,
-        "source_actor_id": trusted_actor or None,
+        "source_actor_id": trusted_actor,
         "outreach_ready": False,
     }, None
 
