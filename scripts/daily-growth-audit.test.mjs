@@ -53,3 +53,20 @@ test('snapshot separates discovery, invitation, response and activation counts',
   assert.match(renderGrowthMarkdown(snapshot), /not contacted/)
   assert.match(renderGrowthMarkdown(snapshot), /review/)
 })
+
+test('Hugging Face metrics use public resource listings when profile counts are unavailable', () => {
+  const stats = buildHuggingFaceStats({
+    models: [],
+    datasets: [],
+    spaces: [{ id: 'securesupplies/secure-supplies-agent-network', likes: 0 }],
+    spaceDetails: [{ id: 'securesupplies/secure-supplies-agent-network', likes: 0, runtime: { stage: 'RUNNING' } }],
+  })
+
+  assert.equal(stats.profile.models, 0)
+  assert.equal(stats.profile.datasets, 0)
+  assert.equal(stats.profile.spaces, 1)
+  assert.equal(stats.space.runtime_stage, 'RUNNING')
+  const snapshot = buildGrowthSnapshot({ dateUtc: '2026-12-07', issues: [], candidates: [], ledger: {}, huggingFace: stats })
+  assert.match(renderGrowthMarkdown(snapshot), /Spaces: 1/)
+  assert.match(renderGrowthMarkdown(snapshot), /Space runtime: RUNNING/)
+})

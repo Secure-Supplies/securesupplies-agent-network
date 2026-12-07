@@ -154,28 +154,39 @@ async function discoverHuggingFaceCandidates() {
   }
 }
 
+export function buildHuggingFaceStats({ models = [], datasets = [], spaces = [], spaceDetails = [] } = {}) {
+  const space = spaceDetails[0] || spaces[0] || null
+  return {
+    account: 'securesupplies',
+    profile: {
+      followers: null,
+      spaces: spaces.length,
+      models: models.length,
+      datasets: datasets.length,
+      likes: null,
+    },
+    profile_note: 'Follower total unavailable from the public profile endpoint; resource counts use public Hub listing endpoints.',
+    space: space ? {
+      id: space.id || 'securesupplies/secure-supplies-agent-network',
+      likes: space.likes ?? null,
+      last_modified: space.lastModified ?? null,
+      sdk: space.sdk ?? null,
+      private: space.private ?? null,
+      runtime_stage: space.runtime?.stage ?? null,
+    } : null,
+  }
+}
+
 async function getOwnHuggingFaceStats() {
   try {
-    const [profile, space] = await Promise.all([
-      fetchJson('https://huggingface.co/api/users/securesupplies', { 'User-Agent': 'Secure-Supplies-Daily-Growth-Audit' }),
-      fetchJson('https://huggingface.co/api/spaces/securesupplies/secure-supplies-agent-network', { 'User-Agent': 'Secure-Supplies-Daily-Growth-Audit' }),
+    const headers = { 'User-Agent': 'Secure-Supplies-Daily-Growth-Audit' }
+    const [models, datasets, spaces, spaceDetail] = await Promise.all([
+      fetchJson('https://huggingface.co/api/models?author=securesupplies&limit=100', headers),
+      fetchJson('https://huggingface.co/api/datasets?author=securesupplies&limit=100', headers),
+      fetchJson('https://huggingface.co/api/spaces?author=securesupplies&limit=100', headers),
+      fetchJson('https://huggingface.co/api/spaces/securesupplies/secure-supplies-agent-network', headers),
     ])
-    return {
-      profile: {
-        followers: profile.numFollowers ?? null,
-        spaces: profile.numSpaces ?? null,
-        models: profile.numModels ?? null,
-        datasets: profile.numDatasets ?? null,
-        likes: profile.numLikes ?? null,
-      },
-      space: {
-        id: space.id || 'securesupplies/secure-supplies-agent-network',
-        likes: space.likes ?? null,
-        last_modified: space.lastModified ?? null,
-        sdk: space.sdk ?? null,
-        private: space.private ?? null,
-      },
-    }
+    return buildHuggingFaceStats({ models, datasets, spaces, spaceDetails: [spaceDetail] })
   } catch (error) {
     return { error: error instanceof Error ? error.message : String(error) }
   }
@@ -256,7 +267,7 @@ export function renderGrowthMarkdown(snapshot) {
     '',
     snapshot.hugging_face?.error
       ? `Metrics unavailable: ${snapshot.hugging_face.error}`
-      : `- Followers: ${snapshot.hugging_face?.profile?.followers ?? 'unknown'}\n- Spaces: ${snapshot.hugging_face?.profile?.spaces ?? 'unknown'}\n- Models: ${snapshot.hugging_face?.profile?.models ?? 'unknown'}\n- Datasets: ${snapshot.hugging_face?.profile?.datasets ?? 'unknown'}\n- Space likes: ${snapshot.hugging_face?.space?.likes ?? 'unknown'}`,
+      : `- Account: ${snapshot.hugging_face?.account ?? 'securesupplies'}\n- Followers: ${snapshot.hugging_face?.profile?.followers ?? 'unknown'}\n- Spaces: ${snapshot.hugging_face?.profile?.spaces ?? 'unknown'}\n- Models: ${snapshot.hugging_face?.profile?.models ?? 'unknown'}\n- Datasets: ${snapshot.hugging_face?.profile?.datasets ?? 'unknown'}\n- Space likes: ${snapshot.hugging_face?.space?.likes ?? 'unknown'}\n- Space runtime: ${snapshot.hugging_face?.space?.runtime_stage ?? 'unknown'}\n- Note: ${snapshot.hugging_face?.profile_note ?? 'resource counts unavailable'}`,
     '',
     '## Public candidate discovery (not contacted)',
     '',
