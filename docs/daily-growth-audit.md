@@ -9,7 +9,6 @@ The scheduled workflow `.github/workflows/daily-agent-growth-audit.yml` runs onc
 - Public GitHub and Hugging Face candidate discovery
 - Invitation and response records from `data/growth/invitation-ledger.json`
 - Public Hugging Face profile and Space metrics
-- GitHub repository clones, unique cloners, page views and unique visitors for the Agent Network repository (14-day rolling window)
 
 ## What it does not do
 
@@ -33,3 +32,6 @@ Each run writes `reports/growth/YYYY-MM-DD.json` and `reports/growth/YYYY-MM-DD.
 4. Record actual invitations and responses in the ledger.
 5. Verify ownership before activation.
 6. Assign one bounded task and accept only source-linked deliverables.
+
+
+GitHub's 14-day clone, page-view and referral-source archive is maintained by the separate scheduled SSG Agent Growth Audit automation in the existing operations register. This GitHub Actions workflow does not request privileged repository-traffic access.

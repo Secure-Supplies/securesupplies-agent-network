@@ -99,29 +99,6 @@ async function getRepositoryIssues(owner, repo) {
   return all
 }
 
-async function getRepositoryTraffic(owner, repo) {
-  if (!TOKEN) return { error: 'GITHUB_TOKEN is required for repository traffic metrics' }
-  const headers = {
-    Accept: 'application/vnd.github+json',
-    Authorization: `Bearer ${TOKEN}`,
-    'X-GitHub-Api-Version': API_VERSION,
-    'User-Agent': 'Secure-Supplies-Daily-Growth-Audit',
-  }
-  try {
-    const [clones, views] = await Promise.all([
-      fetchJson(`https://api.github.com/repos/${owner}/${repo}/traffic/clones?per=day`, headers),
-      fetchJson(`https://api.github.com/repos/${owner}/${repo}/traffic/views?per=day`, headers),
-    ])
-    return {
-      period_days: 14,
-      clones: { count: clones.count ?? 0, unique_cloners: clones.uniques ?? 0, daily: clones.clones || [] },
-      views: { count: views.count ?? 0, unique_visitors: views.uniques ?? 0, daily: views.views || [] },
-    }
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : String(error) }
-  }
-}
-
 async function discoverGitHubCandidates() {
   const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
   const q = encodeURIComponent(`agent MCP language:Python stars:>=5 pushed:>=${since}`)
@@ -223,7 +200,7 @@ function loadLedger() {
   }
 }
 
-export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace, traffic = null }) {
+export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace }) {
   const registrations = classifyRegistrationIssues(issues)
   const uniqueCandidates = dedupeCandidates(candidates)
   const invitations = Array.isArray(ledger?.invitations) ? ledger.invitations : []
@@ -245,7 +222,6 @@ export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggi
       candidates: uniqueCandidates,
     },
     hugging_face: huggingFace,
-    repository_traffic: traffic,
     community_channels: {
       slack: 'not queried by this GitHub-only zero-cost audit',
       discord: 'not queried by this GitHub-only zero-cost audit',
@@ -268,7 +244,6 @@ export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggi
 export function renderGrowthMarkdown(snapshot) {
   const r = snapshot.registrations
   const a = snapshot.acquisition
-  const t = snapshot.repository_traffic
   const lines = [
     `# Secure Supplies — Daily Agent Growth Audit (${snapshot.date_utc})`,
     '',
@@ -287,13 +262,7 @@ export function renderGrowthMarkdown(snapshot) {
     `| Public candidates discovered | ${a.public_candidates_discovered} |`,
     `| Invitation records | ${a.invitation_records} |`,
     `| Response records | ${a.response_records} |`,
-    '',
-    '## Repository traffic (last 14 days)',
-    '',
-    t?.error
-      ? `Traffic metrics unavailable: ${t.error}`
-      : `- Git clones: ${t?.clones?.count ?? 'unknown'}\n- Unique cloners: ${t?.clones?.unique_cloners ?? 'unknown'}\n- Page views: ${t?.views?.count ?? 'unknown'}\n- Unique visitors: ${t?.views?.unique_visitors ?? 'unknown'}\n- Clone activity is a discovery signal, not an agent registration or proof of a unique human.`,
-    '',
+ '',
     '## Hugging Face account',
     '',
     snapshot.hugging_face?.error
@@ -327,10 +296,9 @@ async function main() {
   const [owner, repo] = REPOSITORY.split('/')
   if (!owner || !repo) throw new Error('GITHUB_REPOSITORY must be owner/repo')
   const issues = await getRepositoryIssues(owner, repo)
-  const [githubResult, hfResult, traffic] = await Promise.all([
+  const [githubResult, hfResult] = await Promise.all([
     discoverGitHubCandidates(),
     discoverHuggingFaceCandidates(),
-    getRepositoryTraffic(owner, repo),
   ])
   const candidates = [
     ...(Array.isArray(githubResult) ? githubResult : []),
@@ -339,7 +307,7 @@ async function main() {
   const ledger = loadLedger()
   const huggingFace = await getOwnHuggingFaceStats()
   const dateUtc = new Date().toISOString().slice(0, 10)
-  const snapshot = buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace, traffic })
+  const snapshot = buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace })
   snapshot.discovery_errors = {
     github: Array.isArray(githubResult) ? null : githubResult.error,
     huggingface: Array.isArray(hfResult) ? null : hfResult.error,
@@ -362,7 +330,6 @@ async function main() {
     public_candidates_discovered: snapshot.acquisition.public_candidates_discovered,
     invitation_records: snapshot.acquisition.invitation_records,
     response_records: snapshot.acquisition.response_records,
-    repository_traffic: snapshot.repository_traffic,
     report: markdownPath,
   }, null, 2) + '\n')
 }
