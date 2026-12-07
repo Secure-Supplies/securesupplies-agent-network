@@ -36,19 +36,20 @@ def validate_safe_onboarding_url(url: str) -> str:
     if parsed.username is not None or parsed.password is not None:
         raise ValueError("User-info credentials are forbidden")
     try:
-        if parsed.port not in (None, 443):
-            raise ValueError("Only the default HTTPS port is allowed")
-        ipaddress.ip_address(parsed.hostname)
-        raise ValueError("IP-literal hosts are forbidden")
+        port = parsed.port
     except ValueError as exc:
-        if str(exc) == "Only the default HTTPS port is allowed":
-            raise
-        # ValueError from ip_address means it is a DNS name; malformed port errors still fail below.
-        if "port" in str(exc).lower():
-            raise
+        raise ValueError("Malformed URL port") from exc
+    if port not in (None, 443):
+        raise ValueError("Only the default HTTPS port is allowed")
+    host = parsed.hostname.lower().rstrip(".")
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("IP-literal hosts are forbidden")
     if parsed.fragment or parsed.query:
         raise ValueError("URL query strings and fragments are forbidden")
-    host = parsed.hostname.lower().rstrip(".")
     if host not in ALLOWED_INVITE_HOSTS:
         raise ValueError("Host is not allowlisted")
     if not parsed.path or parsed.path == "/":

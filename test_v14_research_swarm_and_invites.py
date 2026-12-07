@@ -47,7 +47,9 @@ def test_invalid_scores_are_rejected(score):
     }])
     assert result["rejected_items_count"] == 1
     assert result["signals"] == []
-\nimport pytest
+
+
+import pytest
 
 from v14_swarm_invite_manager import queue_swarm_invitations, validate_safe_onboarding_url
 
