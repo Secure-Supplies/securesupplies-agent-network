@@ -71,3 +71,23 @@ test('Hugging Face metrics use public resource listings when profile counts are 
   assert.match(renderGrowthMarkdown(snapshot), /Spaces: 1/)
   assert.match(renderGrowthMarkdown(snapshot), /Space runtime: RUNNING/)
 })
+
+
+test('GitHub clone traffic is reported separately from verified agent counts', () => {
+  const snapshot = buildGrowthSnapshot({
+    dateUtc: '2026-12-07',
+    issues: [],
+    candidates: [],
+    ledger: { invitations: [], responses: [] },
+    huggingFace: {},
+    traffic: {
+      clones: { count: 1788, unique_cloners: 436 },
+      views: { count: 147, unique_visitors: 35 },
+    },
+  })
+
+  assert.equal(snapshot.registrations.activeAgents, 0)
+  assert.equal(snapshot.repository_traffic.clones.unique_cloners, 436)
+  assert.equal(snapshot.repository_traffic.views.unique_visitors, 35)
+  assert.match(renderGrowthMarkdown(snapshot), /not an agent registration/)
+})

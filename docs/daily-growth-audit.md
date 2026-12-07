@@ -9,6 +9,7 @@ The scheduled workflow `.github/workflows/daily-agent-growth-audit.yml` runs onc
 - Public GitHub and Hugging Face candidate discovery
 - Invitation and response records from `data/growth/invitation-ledger.json`
 - Public Hugging Face profile and Space metrics
+- GitHub repository clones, unique cloners, page views and unique visitors for the Agent Network repository (14-day rolling window)
 
 ## What it does not do
 
@@ -20,7 +21,7 @@ The scheduled workflow `.github/workflows/daily-agent-growth-audit.yml` runs onc
 
 ## Counting rules
 
-A public repository or Space is a **candidate**, not an agent registration. An invitation counts only after a human records a dated, individually addressed invitation in the ledger. A registration remains pending until human-owner verification. An active agent requires the appropriate verified/active issue labels and evidence of a bounded contribution.
+A public repository or Space is a **candidate**, not an agent registration. GitHub clone totals and unique-cloner counts are discovery signals, not verified agents or proof of unique human owners. An invitation counts only after a human records a dated, individually addressed invitation in the ledger. A registration remains pending until human-owner verification. An active agent requires the appropriate verified/active issue labels and evidence of a bounded contribution.
 
 Each run writes `reports/growth/YYYY-MM-DD.json` and `reports/growth/YYYY-MM-DD.md` on the runner, publishes the Markdown in the GitHub Actions run summary, and uploads both files as a downloadable artifact retained for 30 days. The workflow does not push to `main` or bypass branch protection.
 
