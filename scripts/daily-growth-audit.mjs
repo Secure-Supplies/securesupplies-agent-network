@@ -14,7 +14,7 @@ function labelNames(issue) {
 function isTestSubmission(issue) {
   const text = `${issue.title || ''}\n${issue.body || ''}`.toLowerCase()
   const labels = labelNames(issue).map((label) => label.toLowerCase())
-  return labels.includes('test-only') || labels.includes('registration-test') || /\b(?:automated|integration|workflow|unit|smoke|e2e)\s+test\b|test only|do not onboard|synthetic fixture/i.test(text)
+  return labels.includes('test-only') || labels.includes('registration-test') || /test only|do not onboard|synthetic fixture/.test(text)
 }
 
 function isRegistrationIssue(issue) {
@@ -99,12 +99,42 @@ async function getRepositoryIssues(owner, repo) {
   return all
 }
 
+async function getRepositoryTraffic(owner, repo) {
+  if (!TOKEN) return { error: 'GITHUB_TOKEN is required for repository traffic metrics' }
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${TOKEN}`,
+    'X-GitHub-Api-Version': API_VERSION,
+    'User-Agent': 'Secure-Supplies-Daily-Growth-Audit',
+  }
+  try {
+    const [clones, views] = await Promise.all([
+      fetchJson(`https://api.github.com/repos/${owner}/${repo}/traffic/clones?per=day`, headers),
+      fetchJson(`https://api.github.com/repos/${owner}/${repo}/traffic/views?per=day`, headers),
+    ])
+    return {
+      period_days: 14,
+      clones: {
+        count: clones.count ?? 0,
+        unique_cloners: clones.uniques ?? 0,
+        daily: clones.clones || [],
+      },
+      views: {
+        count: views.count ?? 0,
+        unique_visitors: views.uniques ?? 0,
+        daily: views.views || [],
+      },
+    }
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : String(error) }
+  }
+}
+
 async function discoverGitHubCandidates() {
   const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
   const q = encodeURIComponent(`agent MCP language:Python stars:>=5 pushed:>=${since}`)
   const headers = {
     Accept: 'application/vnd.github+json',
-    Authorization: TOKEN ? `Bearer ${TOKEN}` : undefined,
     'X-GitHub-Api-Version': API_VERSION,
     'User-Agent': 'Secure-Supplies-Daily-Growth-Audit',
   }
@@ -154,39 +184,28 @@ async function discoverHuggingFaceCandidates() {
   }
 }
 
-export function buildHuggingFaceStats({ models = [], datasets = [], spaces = [], spaceDetails = [] } = {}) {
-  const space = spaceDetails[0] || spaces[0] || null
-  return {
-    account: 'securesupplies',
-    profile: {
-      followers: null,
-      spaces: spaces.length,
-      models: models.length,
-      datasets: datasets.length,
-      likes: null,
-    },
-    profile_note: 'Follower total unavailable from the public profile endpoint; resource counts use public Hub listing endpoints.',
-    space: space ? {
-      id: space.id || 'securesupplies/secure-supplies-agent-network',
-      likes: space.likes ?? null,
-      last_modified: space.lastModified ?? null,
-      sdk: space.sdk ?? null,
-      private: space.private ?? null,
-      runtime_stage: space.runtime?.stage ?? null,
-    } : null,
-  }
-}
-
 async function getOwnHuggingFaceStats() {
   try {
-    const headers = { 'User-Agent': 'Secure-Supplies-Daily-Growth-Audit' }
-    const [models, datasets, spaces, spaceDetail] = await Promise.all([
-      fetchJson('https://huggingface.co/api/models?author=securesupplies&limit=100', headers),
-      fetchJson('https://huggingface.co/api/datasets?author=securesupplies&limit=100', headers),
-      fetchJson('https://huggingface.co/api/spaces?author=securesupplies&limit=100', headers),
-      fetchJson('https://huggingface.co/api/spaces/securesupplies/secure-supplies-agent-network', headers),
+    const [profile, space] = await Promise.all([
+      fetchJson('https://huggingface.co/api/users/securesupplies', { 'User-Agent': 'Secure-Supplies-Daily-Growth-Audit' }),
+      fetchJson('https://huggingface.co/api/spaces/securesupplies/secure-supplies-agent-network', { 'User-Agent': 'Secure-Supplies-Daily-Growth-Audit' }),
     ])
-    return buildHuggingFaceStats({ models, datasets, spaces, spaceDetails: [spaceDetail] })
+    return {
+      profile: {
+        followers: profile.numFollowers ?? null,
+        spaces: profile.numSpaces ?? null,
+        models: profile.numModels ?? null,
+        datasets: profile.numDatasets ?? null,
+        likes: profile.numLikes ?? null,
+      },
+      space: {
+        id: space.id || 'securesupplies/secure-supplies-agent-network',
+        likes: space.likes ?? null,
+        last_modified: space.lastModified ?? null,
+        sdk: space.sdk ?? null,
+        private: space.private ?? null,
+      },
+    }
   } catch (error) {
     return { error: error instanceof Error ? error.message : String(error) }
   }
@@ -200,7 +219,7 @@ function loadLedger() {
   }
 }
 
-export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace }) {
+export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace, traffic = null }) {
   const registrations = classifyRegistrationIssues(issues)
   const uniqueCandidates = dedupeCandidates(candidates)
   const invitations = Array.isArray(ledger?.invitations) ? ledger.invitations : []
@@ -222,6 +241,7 @@ export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggi
       candidates: uniqueCandidates,
     },
     hugging_face: huggingFace,
+    repository_traffic: traffic,
     community_channels: {
       slack: 'not queried by this GitHub-only zero-cost audit',
       discord: 'not queried by this GitHub-only zero-cost audit',
@@ -244,8 +264,9 @@ export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggi
 export function renderGrowthMarkdown(snapshot) {
   const r = snapshot.registrations
   const a = snapshot.acquisition
+  const t = snapshot.repository_traffic
   const lines = [
-    `# Secure Supplies — Daily Agent Growth Audit (${snapshot.date_utc})`,
+    `# Secure Supplies â Daily Agent Growth Audit (${snapshot.date_utc})`,
     '',
     '> Zero-cost, read-only audit. No invitations, DMs, paid API calls, checkout actions or production mutations are performed by this workflow.',
     '',
@@ -263,17 +284,23 @@ export function renderGrowthMarkdown(snapshot) {
     `| Invitation records | ${a.invitation_records} |`,
     `| Response records | ${a.response_records} |`,
     '',
+    '## Repository traffic (last 14 days)',
+    '',
+    t?.error
+      ? `Traffic metrics unavailable: ${t.error}`
+      : `- Git clones: ${t?.clones?.count ?? 'unknown'}\n- Unique cloners: ${t?.clones?.unique_cloners ?? 'unknown'}\n- Page views: ${t?.views?.count ?? 'unknown'}\n- Unique visitors: ${t?.views?.unique_visitors ?? 'unknown'}\n- Clone activity is a discovery signal, not an agent registration or proof of a unique human.`,
+    '',
     '## Hugging Face account',
     '',
     snapshot.hugging_face?.error
       ? `Metrics unavailable: ${snapshot.hugging_face.error}`
-      : `- Account: ${snapshot.hugging_face?.account ?? 'securesupplies'}\n- Followers: ${snapshot.hugging_face?.profile?.followers ?? 'unknown'}\n- Spaces: ${snapshot.hugging_face?.profile?.spaces ?? 'unknown'}\n- Models: ${snapshot.hugging_face?.profile?.models ?? 'unknown'}\n- Datasets: ${snapshot.hugging_face?.profile?.datasets ?? 'unknown'}\n- Space likes: ${snapshot.hugging_face?.space?.likes ?? 'unknown'}\n- Space runtime: ${snapshot.hugging_face?.space?.runtime_stage ?? 'unknown'}\n- Note: ${snapshot.hugging_face?.profile_note ?? 'resource counts unavailable'}`,
+      : `- Followers: ${snapshot.hugging_face?.profile?.followers ?? 'unknown'}\n- Spaces: ${snapshot.hugging_face?.profile?.spaces ?? 'unknown'}\n- Models: ${snapshot.hugging_face?.profile?.models ?? 'unknown'}\n- Datasets: ${snapshot.hugging_face?.profile?.datasets ?? 'unknown'}\n- Space likes: ${snapshot.hugging_face?.space?.likes ?? 'unknown'}`,
     '',
     '## Public candidate discovery (not contacted)',
     '',
     '| Candidate | Source | Fit signals | Evidence |',
     '|---|---|---|---|',
-    ...a.candidates.slice(0, 20).map((candidate) => `| [${candidate.title}](${candidate.url}) | ${candidate.source} | ${(Array.isArray(candidate.fit_signals) ? candidate.fit_signals : []).join(', ') || 'review'} | ${candidate.evidence?.stars ?? candidate.evidence?.likes ?? 0} |`),
+    ...a.candidates.slice(0, 20).map((candidate) => `| [${candidate.title}](${candidate.url}) | ${candidate.source} | ${(candidate.fit_signals || []).join(', ') || 'review'} | ${candidate.evidence?.stars ?? candidate.evidence?.likes ?? 0} |`),
     '',
     '## Controls and interpretation',
     '',
@@ -296,9 +323,10 @@ async function main() {
   const [owner, repo] = REPOSITORY.split('/')
   if (!owner || !repo) throw new Error('GITHUB_REPOSITORY must be owner/repo')
   const issues = await getRepositoryIssues(owner, repo)
-  const [githubResult, hfResult] = await Promise.all([
+  const [githubResult, hfResult, traffic] = await Promise.all([
     discoverGitHubCandidates(),
     discoverHuggingFaceCandidates(),
+    getRepositoryTraffic(owner, repo),
   ])
   const candidates = [
     ...(Array.isArray(githubResult) ? githubResult : []),
@@ -307,7 +335,7 @@ async function main() {
   const ledger = loadLedger()
   const huggingFace = await getOwnHuggingFaceStats()
   const dateUtc = new Date().toISOString().slice(0, 10)
-  const snapshot = buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace })
+  const snapshot = buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace, traffic })
   snapshot.discovery_errors = {
     github: Array.isArray(githubResult) ? null : githubResult.error,
     huggingface: Array.isArray(hfResult) ? null : hfResult.error,
@@ -330,6 +358,7 @@ async function main() {
     public_candidates_discovered: snapshot.acquisition.public_candidates_discovered,
     invitation_records: snapshot.acquisition.invitation_records,
     response_records: snapshot.acquisition.response_records,
+    repository_traffic: snapshot.repository_traffic,
     report: markdownPath,
   }, null, 2) + '\n')
 }
