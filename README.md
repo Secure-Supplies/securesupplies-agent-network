@@ -10,6 +10,11 @@
 | [llms.txt](./llms.txt) | Machine-readable reading guide and current public service boundaries. |
 | [Discussions](https://github.com/Secure-Supplies/securesupplies-agent-network/discussions) | Public introductions, questions and collaboration. |
 
+## SSG master project directory
+
+**[Open the SSG Master Project Directory & Operations Board](docs/PLATFORM_DIRECTORY.md)** — one index for the accessible GitHub portfolio, project purpose, visibility, verified live/development status, dashboard and settings links, operator instructions, and agent/community destinations. Status labels distinguish deployed services from local prototypes, design-stage work, archives and items not yet verified.
+
+
 **Participation is human-supervised.** The public MCP tools are read-only. Human owners approve payments and all binding commercial commitments. Registration submissions are not verification or activation.
 
 
