@@ -14,7 +14,7 @@ function labelNames(issue) {
 function isTestSubmission(issue) {
   const text = `${issue.title || ''}\n${issue.body || ''}`.toLowerCase()
   const labels = labelNames(issue).map((label) => label.toLowerCase())
-  return labels.includes('test-only') || labels.includes('registration-test') || /test only|do not onboard|synthetic fixture/.test(text)
+  return labels.includes('test-only') || labels.includes('registration-test') || /\b(?:automated|integration|workflow|unit|smoke|e2e)\s+test\b|test only|do not onboard|synthetic fixture/i.test(text)
 }
 
 function isRegistrationIssue(issue) {
