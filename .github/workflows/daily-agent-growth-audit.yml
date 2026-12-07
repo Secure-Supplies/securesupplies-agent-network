@@ -3,6 +3,12 @@ name: Daily zero-cost agent growth audit
 on:
   schedule:
     - cron: '0 9 * * *'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/daily-growth-audit.mjs'
+      - 'scripts/daily-growth-audit.test.mjs'
+      - '.github/workflows/daily-agent-growth-audit.yml'
   workflow_dispatch:
 
 permissions:
@@ -30,12 +36,14 @@ jobs:
         run: node --test scripts/daily-growth-audit.test.mjs
 
       - name: Generate daily public growth report
+        if: ${{ github.event_name != 'pull_request' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/daily-growth-audit.mjs
 
       - name: Upload daily report artifact
+        if: ${{ github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
         with:
           name: daily-agent-growth-audit-${{ github.run_number }}
