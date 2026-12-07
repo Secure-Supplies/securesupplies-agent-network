@@ -1,4 +1,4 @@
-"""Dry-run-first agent invitation planning; this module never sends invitations."""
+"""Dry-run-first agent invitation planning; no external dispatch is implemented."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -43,7 +43,6 @@ def validate_safe_onboarding_url(url: str) -> str:
     return cleaned
 
 
-# Compatibility alias used by the V32 test suite.
 validate_onboarding_url = validate_safe_onboarding_url
 
 
@@ -92,10 +91,10 @@ def queue_swarm_invitations(
             target_channel=channel,
             invited_by_owner_id=owner_id,
             onboarding_url=safe_url,
-            status="queued_dry_run" if dry_run else "issued_pending_review",
+            status="queued_dry_run" if dry_run else "queued_pending_review",
         ).__dict__)
     return {
-        "mode": "dry_run" if dry_run else "live_queue",
+        "mode": "dry_run" if dry_run else "review_queue",
         "invited_by_owner_id": owner_id,
         "queued_count": len(queued),
         "skipped_count": len(skipped),
