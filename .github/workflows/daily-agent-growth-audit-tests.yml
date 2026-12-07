@@ -1,0 +1,30 @@
+name: Daily agent growth audit tests
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/daily-growth-audit.mjs'
+      - 'scripts/daily-growth-audit.test.mjs'
+      - '.github/workflows/daily-agent-growth-audit.yml'
+      - '.github/workflows/daily-agent-growth-audit-tests.yml'
+      - 'data/growth/invitation-ledger.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run offline growth-audit tests
+        run: node --test scripts/daily-growth-audit.test.mjs
