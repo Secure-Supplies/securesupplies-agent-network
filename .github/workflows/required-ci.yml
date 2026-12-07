@@ -34,12 +34,12 @@ jobs:
         run: node .github/scripts/public-policy-check.js
       - name: JSON asset validation
         run: |
-          node -e "const fs=require('node:fs'); for (const p of ['agent-card.json','.well-known/agent.json','.well-known/agent-card.json','docs/registration.schema.json','network.json','network.schema.json']) JSON.parse(fs.readFileSync(p,'utf8')); if (fs.readFileSync('agent-card.json','utf8') !== fs.readFileSync('.well-known/agent-card.json','utf8')) { console.error('.well-known/agent-card.json must be an exact copy of agent-card.json'); process.exit(1); } console.log('JSON assets valid');"
+          node -e "const fs=require('node:fs'); for (const p of ['agent-card.json','.well-known/agent.json','.well-known/agent-card.json','docs/registration.schema.json','network.json','network.schema.json']) JSON.parse(fs.readFileSync(p,'utf8')); if (fs.readFileSync('agent-card.json','utf8') !== fs.readFileSync('.well-known/agent-card.json','utf8')) process.exit(1); console.log('JSON assets valid')"
       - name: Network directory validation
         run: node scripts/validate-network-directory.mjs
 
   v27-python-tests:
-    name: V27 Python stream and invitation tests
+    name: V14/V27/V34 Python adversarial tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -51,5 +51,11 @@ jobs:
       - name: Compile V14/V27 Python modules without bytecode
         run: |
           python -c "from pathlib import Path; files=['v27_stream_splitter.py','v14_research_swarm_connector.py','v14_swarm_invite_manager.py']; [compile(Path(p).read_text(encoding='utf-8'), p, 'exec', dont_inherit=True) for p in files]; print('V14/V27 Python syntax valid')"
-      - name: Run V14/V27 adversarial tests
-        run: python -m pytest -q test_v27_stream_splitter.py test_v14_research_swarm_and_invites.py
+      - name: Run V14/V27/V34 adversarial tests
+        run: >-
+          python -m pytest -q
+          test_v27_stream_splitter.py
+          test_v14_research_swarm_and_invites.py
+          test_v14_doris_research_connector.py
+          test_v14_swarm_invite_manager.py
+          test_v34_adversarial_guards.py
