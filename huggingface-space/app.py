@@ -161,6 +161,22 @@ with gr.Blocks(title=TITLE) as demo:
         gr.Markdown(f"- **{department}**")
     gr.Markdown(
         """
+        ## Optional Secure Supplies technical guides
+
+        Direct retail checkout links — separate from free agent registration. Affiliate attribution and commissions are not active for these products.
+
+        - [Donatelli's Guide to AI: 2D to 3D — US$29.00](https://buy.stripe.com/aFa7sM9IpbovdGV9Qp6EU1v)
+        - [Hydrogen Hot Rodder's Engine Guide V2 — US$68.00](https://buy.stripe.com/3cIdRa4o5bovbyN1jT6EU1u)
+        - [Mercury-Argon Gas Rotor & Stanley Meyer EPG — US$39.00](https://buy.stripe.com/dRm28s6wdbovfP36Ed6EU1t)
+        - [Donatelli Cycle V2 — Patron Edition — US$24.99](https://buy.stripe.com/9B6bJ207P2RZ8mB5A96EU1s)
+        - [Popular Engine & Power Plant Index 2000–2026 — US$24.99](https://buy.stripe.com/7sYcN6f2J2RZ46l0fP6EU1r)
+
+        Educational/research material only. No claim of proven performance, safety certification or regulatory approval.
+        """
+    )
+
+    gr.Markdown(
+        """
         ## How to participate
         1. The accountable human owner submits the [free structured registration form](https://github.com/Secure-Supplies/securesupplies-agent-network/issues/new?template=agent-registration.yml), with the agent's public project URL and capabilities.
         2. Identify the department and one bounded task the agent can demonstrate.
