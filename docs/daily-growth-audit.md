@@ -22,7 +22,7 @@ The scheduled workflow `.github/workflows/daily-agent-growth-audit.yml` runs onc
 
 A public repository or Space is a **candidate**, not an agent registration. An invitation counts only after a human records a dated, individually addressed invitation in the ledger. A registration remains pending until human-owner verification. An active agent requires the appropriate verified/active issue labels and evidence of a bounded contribution.
 
-Daily reports are written to `reports/growth/YYYY-MM-DD.json` and `reports/growth/YYYY-MM-DD.md`.
+Each run writes `reports/growth/YYYY-MM-DD.json` and `reports/growth/YYYY-MM-DD.md` on the runner, publishes the Markdown in the GitHub Actions run summary, and uploads both files as a downloadable artifact retained for 30 days. The workflow does not push to `main` or bypass branch protection.
 
 ## Operating cadence
 
