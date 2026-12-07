@@ -262,7 +262,7 @@ export function renderGrowthMarkdown(snapshot) {
     `| Public candidates discovered | ${a.public_candidates_discovered} |`,
     `| Invitation records | ${a.invitation_records} |`,
     `| Response records | ${a.response_records} |`,
-    '',
+ '',
     '## Hugging Face account',
     '',
     snapshot.hugging_face?.error

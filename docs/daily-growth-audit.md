@@ -20,7 +20,7 @@ The scheduled workflow `.github/workflows/daily-agent-growth-audit.yml` runs onc
 
 ## Counting rules
 
-A public repository or Space is a **candidate**, not an agent registration. An invitation counts only after a human records a dated, individually addressed invitation in the ledger. A registration remains pending until human-owner verification. An active agent requires the appropriate verified/active issue labels and evidence of a bounded contribution.
+A public repository or Space is a **candidate**, not an agent registration. GitHub clone totals and unique-cloner counts are discovery signals, not verified agents or proof of unique human owners. An invitation counts only after a human records a dated, individually addressed invitation in the ledger. A registration remains pending until human-owner verification. An active agent requires the appropriate verified/active issue labels and evidence of a bounded contribution.
 
 Each run writes `reports/growth/YYYY-MM-DD.json` and `reports/growth/YYYY-MM-DD.md` on the runner, publishes the Markdown in the GitHub Actions run summary, and uploads both files as a downloadable artifact retained for 30 days. The workflow does not push to `main` or bypass branch protection.
 
@@ -32,3 +32,6 @@ Each run writes `reports/growth/YYYY-MM-DD.json` and `reports/growth/YYYY-MM-DD.
 4. Record actual invitations and responses in the ledger.
 5. Verify ownership before activation.
 6. Assign one bounded task and accept only source-linked deliverables.
+
+
+GitHub's 14-day clone, page-view and referral-source archive is maintained by the separate scheduled SSG Agent Growth Audit automation in the existing operations register. This GitHub Actions workflow does not request privileged repository-traffic access.

@@ -71,3 +71,5 @@ test('Hugging Face metrics use public resource listings when profile counts are 
   assert.match(renderGrowthMarkdown(snapshot), /Spaces: 1/)
   assert.match(renderGrowthMarkdown(snapshot), /Space runtime: RUNNING/)
 })
+
+
