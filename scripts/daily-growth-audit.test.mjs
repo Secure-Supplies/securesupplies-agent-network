@@ -50,4 +50,5 @@ test('snapshot separates discovery, invitation, response and activation counts',
   assert.equal(snapshot.external_actions_performed, false)
   assert.equal(snapshot.read_only_source_audit, true)
   assert.match(renderGrowthMarkdown(snapshot), /not contacted/)
+  assert.match(renderGrowthMarkdown(snapshot), /review/)
 })

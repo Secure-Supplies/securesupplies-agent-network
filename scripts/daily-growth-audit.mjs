@@ -262,7 +262,7 @@ export function renderGrowthMarkdown(snapshot) {
     '',
     '| Candidate | Source | Fit signals | Evidence |',
     '|---|---|---|---|',
-    ...a.candidates.slice(0, 20).map((candidate) => `| [${candidate.title}](${candidate.url}) | ${candidate.source} | ${candidate.fit_signals.join(', ') || 'review'} | ${candidate.evidence?.stars ?? candidate.evidence?.likes ?? 0} |`),
+    ...a.candidates.slice(0, 20).map((candidate) => `| [${candidate.title}](${candidate.url}) | ${candidate.source} | ${(Array.isArray(candidate.fit_signals) ? candidate.fit_signals : []).join(', ') || 'review'} | ${candidate.evidence?.stars ?? candidate.evidence?.likes ?? 0} |`),
     '',
     '## Controls and interpretation',
     '',
