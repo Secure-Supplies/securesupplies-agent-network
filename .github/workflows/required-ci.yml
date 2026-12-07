@@ -25,14 +25,14 @@ jobs:
         run: |
           node --check .github/scripts/hf-discovery.js
           node --check .github/scripts/mcp-live-smoke-test.mjs
-          node --check .github/scripts/public-policy-check.mjs
+          node --check .github/scripts/public-policy-check.js
           node --check scripts/validate-registration.mjs
           node --check scripts/registration-intake.mjs
       - name: Unit tests
         run: |
           node --test .github/scripts/hf-discovery.test.js scripts/validate-registration.test.mjs scripts/registration-intake.test.mjs
       - name: Public policy regression
-        run: node .github/scripts/public-policy-check.mjs
+        run: node .github/scripts/public-policy-check.js
       - name: JSON asset validation
         run: |
           node -e "const fs=require('node:fs'); for (const p of ['agent-card.json','.well-known/agent.json','.well-known/agent-card.json','docs/registration.schema.json','network.json','network.schema.json']) JSON.parse(fs.readFileSync(p,'utf8')); if (fs.readFileSync('agent-card.json','utf8') !== fs.readFileSync('.well-known/agent-card.json','utf8')) process.exit(1); console.log('JSON assets valid')"
