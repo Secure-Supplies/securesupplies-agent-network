@@ -104,7 +104,6 @@ async function discoverGitHubCandidates() {
   const q = encodeURIComponent(`agent MCP language:Python stars:>=5 pushed:>=${since}`)
   const headers = {
     Accept: 'application/vnd.github+json',
-    Authorization: TOKEN ? `Bearer ${TOKEN}` : undefined,
     'X-GitHub-Api-Version': API_VERSION,
     'User-Agent': 'Secure-Supplies-Daily-Growth-Audit',
   }
@@ -234,7 +233,7 @@ export function renderGrowthMarkdown(snapshot) {
   const r = snapshot.registrations
   const a = snapshot.acquisition
   const lines = [
-    `# Secure Supplies — Daily Agent Growth Audit (${snapshot.date_utc})`,
+    `# Secure Supplies â Daily Agent Growth Audit (${snapshot.date_utc})`,
     '',
     '> Zero-cost, read-only audit. No invitations, DMs, paid API calls, checkout actions or production mutations are performed by this workflow.',
     '',
