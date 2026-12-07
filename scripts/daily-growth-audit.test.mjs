@@ -10,13 +10,14 @@ import {
 test('test-only registration issues are excluded from genuine agent counts', () => {
   const result = classifyRegistrationIssues([
     { title: 'Registration: TEST ONLY — duplicate detection', body: 'Do not onboard', labels: [{ name: 'join-request' }] },
+    { title: 'Join request: workflow test', body: 'Automated test of the join acknowledgement workflow — safe to close.', labels: [{ name: 'join-request' }] },
     { title: 'Registration: Agent Example', body: 'Public project URL', labels: [{ name: 'join-request' }, { name: 'registration-submitted' }] },
     { title: 'Join request: Owner verified agent', body: 'Capability proof', labels: [{ name: 'join-request' }, { name: 'registration-verified' }, { name: 'registration-active' }] },
     { title: 'A pull request', pull_request: {}, labels: [{ name: 'join-request' }] },
   ])
 
-  assert.equal(result.totalRegistrationIssues, 3)
-  assert.equal(result.testSubmissionsExcluded, 1)
+  assert.equal(result.totalRegistrationIssues, 4)
+  assert.equal(result.testSubmissionsExcluded, 2)
   assert.equal(result.realSubmissions, 2)
   assert.equal(result.submitted, 1)
   assert.equal(result.ownerVerified, 1)
