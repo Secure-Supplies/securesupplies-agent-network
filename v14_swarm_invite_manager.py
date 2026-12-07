@@ -66,6 +66,7 @@ def queue_swarm_invitations(
     invited_by_owner_id: Optional[str] = None,
     server_authenticated_owner_id: Optional[str] = None,
     existing_invited_agent_ids: Optional[Set[str]] = None,
+    existing_invited_ids: Optional[Set[str]] = None,
     existing_invite_ids: Optional[Set[str]] = None,
     max_invites_per_run: int = 10,
     dry_run: bool = True,
@@ -84,7 +85,11 @@ def queue_swarm_invitations(
 
     already = {
         str(x).strip().casefold()
-        for x in (existing_invited_agent_ids or set()) | (existing_invite_ids or set())
+        for x in (
+            (existing_invited_agent_ids or set())
+            | (existing_invited_ids or set())
+            | (existing_invite_ids or set())
+        )
     }
     queued: List[Dict[str, Any]] = []
     skipped: List[Dict[str, str]] = []
