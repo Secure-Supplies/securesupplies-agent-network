@@ -5,9 +5,11 @@ import hashlib
 import re
 from typing import Any
 
-ALLOWED_SIGNAL_KINDS = frozenset(
-    {"discussion", "referral_share", "published_research", "potential_opportunity", "collaboration"}
-)
+ALLOWED_SIGNAL_KINDS = frozenset({
+    "discussion", "referral_share", "published_research",
+    "potential_opportunity", "collaboration",
+})
+ALLOWED_PLATFORMS = frozenset({"telegram", "discord", "slack", "moltbook", "github", "a2a"})
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"\+?\d[\d\s\-().]{6,}\d")
 
@@ -26,13 +28,18 @@ def connect_research_swarm_signals(
     platform: str = "a2a",
     channel_ref: str = "research-swarm-feed",
 ) -> dict[str, Any]:
-    """Return deduplicated internal signal candidates; no persistence or lead promotion.
+    """Normalize research into in-memory signal records.
 
-    Verification is derived only from the trusted registry set supplied by the
-    server-side integration. An incoming is_verified_agent flag is ignored.
-    The returned summaries are internal-only and must never be used as public copy.
+    verified_agent_ids must come from a trusted server-side registry. Incoming
+    is_verified_agent flags and channel_ref values are never copied to output.
+    The generic public_summary is safe for public display; internal_summary is
+    contact-scrubbed but remains internal-only.
     """
-    trusted_ids = {str(value).strip() for value in verified_agent_ids if str(value).strip()}
+    trusted_ids = {str(v).strip() for v in verified_agent_ids if str(v).strip()}
+    safe_platform = str(platform or "").strip().lower()
+    if safe_platform not in ALLOWED_PLATFORMS:
+        safe_platform = "other"
+
     seen: set[str] = set()
     signals: list[dict[str, Any]] = []
     rejected = 0
@@ -57,22 +64,26 @@ def connect_research_swarm_signals(
             rejected += 1
             continue
 
-        topic = " ".join(str(item.get("research_topic") or item.get("topic") or "general").split())
-        # Channel/platform intentionally excluded so identical actor/content is deduped cross-channel.
         fingerprint = hashlib.sha256(
-            f"{actor_id.lower()}:{kind}:{' '.join(summary.casefold().split())}".encode("utf-8")
+            f"{actor_id.lower()}:{kind}:{summary.casefold()}".encode("utf-8")
         ).hexdigest()
         if fingerprint in seen:
             continue
         seen.add(fingerprint)
 
+        topic = " ".join(str(item.get("research_topic") or item.get("topic") or "general").split())
+        public_summary = (
+            "A commercial supply discussion was identified."
+            if kind == "potential_opportunity"
+            else "A community research or coordination signal was recorded."
+        )
         signals.append({
-            "platform": str(platform).strip().lower(),
-            "channel_ref": str(channel_ref).strip(),
+            "platform": safe_platform,
             "actor_id": actor_id,
             "is_verified_agent": actor_id in trusted_ids,
             "signal_kind": kind,
             "internal_summary": summary,
+            "public_summary": public_summary,
             "preliminary_score": score,
             "content_fingerprint": fingerprint,
             "research_topic": topic,
@@ -85,7 +96,7 @@ def connect_research_swarm_signals(
         "signals": signals,
         "unique_signals_count": len(signals),
         "distinct_verified_agents_count": len({
-            signal["actor_id"] for signal in signals if signal["is_verified_agent"]
+            s["actor_id"] for s in signals if s["is_verified_agent"]
         }),
         "rejected_items_count": rejected,
         "persisted": False,

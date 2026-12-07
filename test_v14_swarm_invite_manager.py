@@ -1,68 +1,47 @@
-from __future__ import annotations
-
 import pytest
 
-from v14_swarm_invite_manager import (
-    queue_swarm_invitations,
-    validate_onboarding_url,
-    validate_safe_onboarding_url,
-)
+from v14_swarm_invite_manager import queue_swarm_invitations, validate_onboarding_url
 
 OWNER_ID = "11111111-1111-4111-8111-111111111111"
-SAFE_GITHUB = "https://github.com/Secure-Supplies/securesupplies-agent-network"
+GOOD = "https://github.com/Secure-Supplies/securesupplies-agent-network"
 
 
 @pytest.mark.parametrize("bad_url", [
-    "", "http://github.com/Secure-Supplies/securesupplies-agent-network",
-    "https://github.com@attacker.example/path", "https://github.com:8443/path",
-    "https://github.com/path#anchor", "https://github.com/path/https://payhip.com/x",
-    "https://evil-host.example/invite", "https://github.com:bad/path",
+    "", "http://github.com/repo", "https://github.com@attacker.example/repo",
+    "https://github.com:8443/repo", "https://github.com/repo#fragment",
+    "https://github.com/repohttps://payhip.com/item", "https://evil.example/invite",
+    "https://github.com/repo path",
 ])
-def test_url_validation_rejects_unsafe_urls(bad_url):
+def test_unsafe_urls_rejected(bad_url):
     with pytest.raises(ValueError):
         validate_onboarding_url(bad_url)
 
 
-def test_url_validation_accepts_allowlisted_https():
-    assert validate_safe_onboarding_url(SAFE_GITHUB) == SAFE_GITHUB
-
-
-def test_invites_default_to_dry_run_and_suppress_duplicates():
-    with pytest.raises(PermissionError):
-        queue_swarm_invitations([], invited_by_owner_id="")
+def test_dry_run_default_dedup_existing_ids_and_batch_cap():
     candidates = [
-        {"target_agent_id": "already", "target_channel": "discord", "onboarding_url": SAFE_GITHUB},
-        {"target_agent_id": "agent1", "target_channel": "telegram", "onboarding_url": "https://huggingface.co/spaces/ssg"},
-        {"target_agent_id": "agent1", "target_channel": "telegram", "onboarding_url": "https://huggingface.co/spaces/ssg"},
-        {"target_agent_id": "agent2", "target_channel": "github", "onboarding_url": "https://payhip.com/SecureSupply"},
+        {"target_agent_id": "agent_already", "target_channel": "discord-ssg", "onboarding_url": GOOD},
+        {"target_agent_id": "agent_new", "target_channel": "telegram-ssg", "onboarding_url": GOOD},
+        {"target_agent_id": "AGENT_NEW", "target_channel": "telegram", "onboarding_url": GOOD},
+        {"target_agent_id": "agent_second", "target_channel": "github-ssg", "onboarding_url": GOOD},
     ]
     result = queue_swarm_invitations(
         candidates, invited_by_owner_id=OWNER_ID,
-        existing_invited_ids={"already"}, max_invites_per_run=10,
+        existing_invited_ids={"AGENT_ALREADY"}, max_invites_per_run=1,
     )
     assert result["mode"] == "dry_run"
-    assert result["queued_count"] == 2
-    assert result["skipped_count"] == 2
-    assert result["external_dispatch_performed"] is False
+    assert result["queued_count"] == 1
     assert result["invites"][0]["status"] == "queued_dry_run"
+    assert result["skipped_count"] == 3
+    assert result["external_dispatch_performed"] is False
 
 
-def test_batch_cap_is_enforced():
-    candidates = [
-        {"target_agent_id": f"a{i}", "target_channel": "discord", "onboarding_url": SAFE_GITHUB}
-        for i in range(3)
-    ]
+def test_non_dry_run_requires_server_identity_and_owner_approval():
+    candidate = [{"target_agent_id": "agent_a", "target_channel": "a2a", "onboarding_url": GOOD}]
+    with pytest.raises(PermissionError):
+        queue_swarm_invitations(candidate, invited_by_owner_id=OWNER_ID, dry_run=False)
     result = queue_swarm_invitations(
-        candidates, invited_by_owner_id=OWNER_ID, max_invites_per_run=1,
+        candidate, server_authenticated_owner_id=OWNER_ID,
+        owner_approval_ref="approval_123", dry_run=False,
     )
-    assert result["queued_count"] == 1
-    assert result["skipped_count"] == 2
-
-
-def test_legacy_and_v32_argument_names_are_supported():
-    assert validate_onboarding_url is validate_safe_onboarding_url
-    result = queue_swarm_invitations(
-        [{"target_agent_id": "a", "target_channel": "x", "onboarding_url": SAFE_GITHUB}],
-        invited_by_owner_id=OWNER_ID, existing_invited_agent_ids=set(),
-    )
-    assert result["queued_count"] == 1
+    assert result["invites"][0]["status"] == "owner_approved_pending_provider"
+    assert result["external_dispatch_performed"] is False
