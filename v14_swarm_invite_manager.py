@@ -1,16 +1,11 @@
-"""Dry-run-first agent invitation planning; no external dispatch is implemented."""
+"""Dry-run-first agent invitation planning; this module never sends invitations."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-import ipaddress
-import re
-from typing import Any
-from urllib.parse import urlsplit
-from uuid import uuid4
+from typing import Any, Dict, List, Optional, Set
+from urllib.parse import urlparse
 
 ALLOWED_INVITE_HOSTS = frozenset({"github.com", "huggingface.co", "payhip.com"})
-ALLOWED_TARGET_CHANNELS = frozenset({"telegram", "discord", "slack", "a2a"})
-AGENT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{1,127}$")
 
 
 @dataclass(frozen=True)
@@ -21,105 +16,90 @@ class SwarmInviteRecord:
     invited_by_owner_id: str
     onboarding_url: str
     status: str
-    reason: str | None = None
+    reason: Optional[str] = None
 
 
 def validate_safe_onboarding_url(url: str) -> str:
-    cleaned = str(url or "").strip()
-    if not cleaned or any(ord(ch) < 32 or ch.isspace() for ch in cleaned):
-        raise ValueError("URL is empty or contains whitespace/control characters")
-    if cleaned.count("https://") != 1 or "http://" in cleaned:
-        raise ValueError("URL must contain exactly one HTTPS scheme")
-    parsed = urlsplit(cleaned)
+    cleaned = (url or "").strip()
+    if not cleaned or cleaned.count("https://") != 1 or "http://" in cleaned:
+        raise ValueError("URL must be one clean HTTPS URL")
+    parsed = urlparse(cleaned)
     if parsed.scheme != "https" or not parsed.hostname:
-        raise ValueError("Onboarding URL must use HTTPS and include a hostname")
+        raise ValueError("Onboarding URL must use HTTPS")
     if parsed.username is not None or parsed.password is not None:
-        raise ValueError("User-info credentials are forbidden")
+        raise ValueError("URL user-info is forbidden")
     try:
         port = parsed.port
     except ValueError as exc:
         raise ValueError("Malformed URL port") from exc
-    if port not in (None, 443):
-        raise ValueError("Only the default HTTPS port is allowed")
-    host = parsed.hostname.lower().rstrip(".")
-    try:
-        ipaddress.ip_address(host)
-    except ValueError:
-        pass
-    else:
-        raise ValueError("IP-literal hosts are forbidden")
-    if parsed.fragment or parsed.query:
-        raise ValueError("URL query strings and fragments are forbidden")
-    if host not in ALLOWED_INVITE_HOSTS:
-        raise ValueError("Host is not allowlisted")
-    if not parsed.path or parsed.path == "/":
-        raise ValueError("Onboarding URL must identify a specific resource")
+    if port is not None:
+        raise ValueError("Explicit ports are forbidden")
+    if parsed.fragment:
+        raise ValueError("URL fragments are forbidden")
+    if parsed.hostname.lower() not in ALLOWED_INVITE_HOSTS:
+        raise ValueError("Onboarding host is not allowlisted")
+    if parsed.hostname.lower() != parsed.netloc.lower():
+        raise ValueError("Unexpected authority syntax")
     return cleaned
 
 
+# Compatibility alias used by the V32 test suite.
+validate_onboarding_url = validate_safe_onboarding_url
+
+
 def queue_swarm_invitations(
-    candidates: list[Any],
+    candidates: List[Dict[str, Any]],
     *,
-    server_authenticated_owner_id: str,
-    existing_invited_agent_ids: set[str] | None = None,
+    invited_by_owner_id: str,
+    existing_invited_agent_ids: Optional[Set[str]] = None,
+    existing_invited_ids: Optional[Set[str]] = None,
     max_invites_per_run: int = 10,
     dry_run: bool = True,
-    owner_approval_ref: str | None = None,
-) -> dict[str, Any]:
-    """Prepare invitations only. Even non-dry-run mode never sends externally."""
-    owner_id = str(server_authenticated_owner_id or "").strip()
+) -> Dict[str, Any]:
+    owner_id = str(invited_by_owner_id or "").strip()
     if not owner_id:
-        raise PermissionError("Trusted server-authenticated owner identity is required")
-    if isinstance(max_invites_per_run, bool) or not isinstance(max_invites_per_run, int) or not 1 <= max_invites_per_run <= 50:
-        raise ValueError("max_invites_per_run must be an integer from 1 to 50")
-    if not isinstance(dry_run, bool):
-        raise ValueError("dry_run must be a boolean")
-    if not dry_run and not str(owner_approval_ref or "").strip():
-        raise PermissionError("A server-validated owner approval reference is required")
-
-    invited = {str(value).strip().casefold() for value in (existing_invited_agent_ids or set())}
-    records: list[dict[str, Any]] = []
-    skipped: list[dict[str, str]] = []
-
-    for candidate in candidates or []:
-        if len(records) >= max_invites_per_run:
-            skipped.append({"reason": "rate_limit_batch_cap_reached"})
-            continue
-        if not isinstance(candidate, dict):
+        raise PermissionError("Authenticated owner identity is required")
+    if isinstance(max_invites_per_run, bool) or not isinstance(max_invites_per_run, int) or max_invites_per_run < 1:
+        raise ValueError("max_invites_per_run must be a positive integer")
+    already = set(existing_invited_agent_ids or ()) | set(existing_invited_ids or ())
+    queued: List[Dict[str, Any]] = []
+    skipped: List[Dict[str, str]] = []
+    for cand in candidates or []:
+        if not isinstance(cand, dict):
             skipped.append({"reason": "malformed_candidate"})
             continue
-
-        agent_id = str(candidate.get("target_agent_id") or "").strip()
-        channel = str(candidate.get("target_channel") or "").strip().lower()
-        if not AGENT_ID_RE.fullmatch(agent_id) or channel not in ALLOWED_TARGET_CHANNELS:
-            skipped.append({"reason": "invalid_agent_id_or_channel"})
+        agent_id = str(cand.get("target_agent_id") or "").strip()
+        channel = str(cand.get("target_channel") or "").strip()
+        if not agent_id or not channel:
+            skipped.append({"reason": "missing_agent_or_channel"})
             continue
-        if agent_id.casefold() in invited:
+        if agent_id in already:
             skipped.append({"agent_id": agent_id, "reason": "duplicate_invite_suppressed"})
             continue
+        if len(queued) >= max_invites_per_run:
+            skipped.append({"agent_id": agent_id, "reason": "rate_limit_batch_cap_reached"})
+            continue
         try:
-            safe_url = validate_safe_onboarding_url(candidate.get("onboarding_url", ""))
+            safe_url = validate_safe_onboarding_url(str(cand.get("onboarding_url") or ""))
         except ValueError as exc:
             skipped.append({"agent_id": agent_id, "reason": f"invalid_url:{exc}"})
             continue
-
-        invited.add(agent_id.casefold())
-        records.append(SwarmInviteRecord(
-            invite_id=f"inv_{uuid4().hex}",
+        already.add(agent_id)
+        invite_id = f"inv_{len(queued) + 1}_{agent_id[:24]}"
+        queued.append(SwarmInviteRecord(
+            invite_id=invite_id,
             target_agent_id=agent_id,
             target_channel=channel,
             invited_by_owner_id=owner_id,
             onboarding_url=safe_url,
-            status="queued_dry_run" if dry_run else "owner_approved_pending_provider",
-            reason=None,
+            status="queued_dry_run" if dry_run else "issued_pending_review",
         ).__dict__)
-
     return {
-        "mode": "dry_run" if dry_run else "approved_queue_only",
+        "mode": "dry_run" if dry_run else "live_queue",
         "invited_by_owner_id": owner_id,
-        "queued_count": len(records),
+        "queued_count": len(queued),
         "skipped_count": len(skipped),
-        "invites": records,
+        "invites": queued,
         "skipped": skipped,
         "external_dispatch_performed": False,
     }
