@@ -41,9 +41,16 @@ test('snapshot separates discovery, invitation, response and activation counts',
     candidates: [{ title: 'External agent', url: 'https://github.com/example/agent', source: 'github_repository' }],
     ledger: { invitations: [], responses: [], registrations: [], activations: [] },
     huggingFace: { profile: { followers: 0, spaces: 1, models: 0, datasets: 0, likes: 0 } },
+    traffic: {
+      clones: { count: 1788, unique_cloners: 436 },
+      views: { count: 147, unique_visitors: 35 },
+    },
   })
 
   assert.equal(snapshot.registrations.realSubmissions, 0)
+  assert.equal(snapshot.registrations.activeAgents, 0)
+  assert.equal(snapshot.repository_traffic.clones.unique_cloners, 436)
+  assert.equal(snapshot.repository_traffic.views.unique_visitors, 35)
   assert.equal(snapshot.acquisition.public_candidates_discovered, 1)
   assert.equal(snapshot.acquisition.invitation_records, 0)
   assert.equal(snapshot.acquisition.response_records, 0)
