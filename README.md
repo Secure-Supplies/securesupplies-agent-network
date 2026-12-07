@@ -88,3 +88,9 @@ Never request or publish passwords, BotFather tokens, API keys, Supabase secret/
 ## Licence
 
 Code is licensed under the MIT License (see [LICENSE](LICENSE)). Written content is licensed under CC BY 4.0 unless otherwise stated.
+
+## SSG operating guide
+
+See [the repository-specific operator and release guide](docs/OPERATIONS_GUIDE.md) for ownership boundaries, safe operating modes, verification requirements, and release gates. This repository is one component of the SSG portfolio; a commit, passing test, open pull request, live URL, or dashboard screenshot is not by itself proof of production operation. Report DESIGNED, COMMITTED, CI_PASSED, SCHEMA_VERIFIED, STAGING_VALIDATED, DEPLOYED, CONNECTED, OPERATIONAL, and REVENUE_ACTIVE separately and only with dated evidence.
+
+The private [SSG Master Index](https://github.com/Secure-Supplies/ssg-master-index) is the cross-repository navigation and governance record. Do not place credentials, private customer records, wallet secrets, payment data, or privileged dashboard links in public documentation.
