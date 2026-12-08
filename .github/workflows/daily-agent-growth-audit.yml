@@ -1,8 +1,9 @@
-name: Daily zero-cost agent growth audit
+name: 6-hourly zero-cost agent growth audit
 
 on:
+  # Four bounded runs per UTC day. This is scheduled automation, not a continuous process.
   schedule:
-    - cron: '0 9 * * *'
+    - cron: '0 */6 * * *'
   pull_request:
     branches: [main]
     paths:
@@ -38,14 +39,14 @@ jobs:
       - name: Compile Hugging Face Space entrypoint
         run: python3 -m py_compile huggingface-space/app.py
 
-      - name: Generate daily public growth report
+      - name: Generate public growth report
         if: ${{ github.event_name != 'pull_request' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/daily-growth-audit.mjs
 
-      - name: Upload daily report artifact
+      - name: Upload growth report artifact
         if: ${{ github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
         with:
