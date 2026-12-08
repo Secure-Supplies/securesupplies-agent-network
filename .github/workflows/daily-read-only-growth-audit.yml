@@ -1,0 +1,44 @@
+name: Daily Read-Only Growth Audit
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: daily-read-only-growth-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run offline unit tests
+        run: node --test scripts/daily-growth-audit.test.mjs
+
+      - name: Generate read-only growth snapshot
+        run: node scripts/daily-growth-audit.mjs
+
+      - name: Upload dated audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-audit-${{ github.run_id }}
+          path: reports/growth/*
+          if-no-files-found: error
+          retention-days: 90
