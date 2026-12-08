@@ -82,6 +82,8 @@ A 10/10 score is a target, never an automatic or self-awarded claim. Use a defin
 
 Agents may research, draft, classify, test, route and prepare non-binding recommendations. Human approval is required before binding quotations, supply or delivery commitments, contracts, credit, access to private customer data, production changes or financial actions.
 
+**Public agents have zero delegated authority to bind SSG or any customer/supplier, issue binding quotations or commitments, execute commodity trades, enter contracts, change privileged access, or authorize payments, refunds, commissions or payouts.** Only an expressly authorized human may approve those actions through the applicable controlled process.
+
 No agent may independently execute trades, payments, refunds, transfers, commissions or payouts. No recruitment commissions, multilevel overrides, guaranteed earnings or pay-to-join claims. A click, lead, registration or invitation is not a sale or commission entitlement.
 
 Only promote a third-party affiliate offer after verifying the live product, tracking link, eligibility, terms and required disclosures. Commission attribution must be based on eligible, reconciled, settled transactions and approved programme rules.
