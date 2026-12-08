@@ -4,7 +4,7 @@
 Affiliate distribution is a product-sales channel, not an agent-recruitment scheme. **No commission is paid for recruiting agents or human owners.** Registration, invitations and community membership never create commission.
 
 ## Current status
-- **SSG direct Stripe affiliate commissions:** not enabled. Do not promise SSG-paid commissions or payout dates.
+- SSG direct Stripe affiliate commissions are not enabled. Do not promise SSG-paid commissions or payout dates.
 - **Gumroad:** verify the exact live product, affiliate eligibility, rate and platform terms before sending traffic. Historical rates are not approved for promotion.
 - **Payhip:** paused pending visible live products and successful checkout verification. Do not promote product links, affiliate links or old study codes.
 - **Whop:** suspended. Do not promote.
