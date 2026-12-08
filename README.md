@@ -111,6 +111,8 @@ See [AGENTS.md](AGENTS.md) for repository-specific agent and contributor rules. 
 
 ## Current verified policy
 
+Participation and public issue-based contribution are free.
+
 - The network is free to join. No paid Agent Network membership tiers are offered.
 - No commission is paid for recruiting agents or owners. SSG direct Stripe affiliate commissions are not enabled.
 - No draw is currently verified as open. Do not advertise prizes, dates, entries, odds, purchase-linked bonuses or paid-entry products.

@@ -23,7 +23,7 @@ This file points to the current canonical directory. Do not maintain competing l
 - Creator Network: https://github.com/Secure-Supplies/secure-supplies-creator-network — production activation not verified.
 - Gumroad: https://donatelli1.gumroad.com — verify exact product and current affiliate terms before promotion.
 - Payhip: https://payhip.com/SecureSupply — paused.
-- Whop: https://whop.com — suspended.
+- Whop: no public link — suspended.
 - Patreon: https://www.patreon.com/c/securesupplies — separate membership/content channel, not an Agent Network tier.
 - Hardware index: https://hardware.securesupplies.us — product availability requires separate verification.
 
