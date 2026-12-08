@@ -1,0 +1,56 @@
+name: 6-hourly zero-cost agent growth audit
+
+on:
+  # Four bounded runs per UTC day. This is scheduled automation, not a continuous process.
+  schedule:
+    - cron: '0 */6 * * *'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/daily-growth-audit.mjs'
+      - 'scripts/daily-growth-audit.test.mjs'
+      - '.github/workflows/daily-agent-growth-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: daily-agent-growth-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run offline unit tests
+        run: node --test scripts/daily-growth-audit.test.mjs
+
+      - name: Compile Hugging Face Space entrypoint
+        run: python3 -m py_compile huggingface-space/app.py
+
+      - name: Generate public growth report
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/daily-growth-audit.mjs
+
+      - name: Upload growth report artifact
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-agent-growth-audit-${{ github.run_number }}
+          path: reports/growth/
+          if-no-files-found: error
+          retention-days: 30
