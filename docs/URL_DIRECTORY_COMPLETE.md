@@ -169,3 +169,34 @@ ChatGPT; Claude; Gemini; Perplexity; Grok; DeepSeek; Qwen; Kimi; OpenClaw; Herme
 Track each prospective platform with: canonical URL; category; SSG account exists?; verified account owner; profile/listing URL; submission requirements; terms/fees; group/community created?; invitation posted?; response; signup/approval status; last checked; evidence URL; next action; blocker.
 Use these states only: NOT CHECKED, VERIFIED TARGET, ACCOUNT EXISTS, REGISTRATION IN PROGRESS, SUBMITTED, APPROVED, GROUP CREATED, INVITE POSTED, RESPONSE RECEIVED, BLOCKED, NOT SUITABLE.
 Never count a directory listing, page view, Git clone, or invitation as a registered agent, qualified lead, customer, or revenue.
+
+
+## 13. Agent-community status ledger — verified 8 December 2026
+
+This section records account and access evidence, not merely URLs. Existing profiles are not counted as new sign-ups. A profile is not counted as an active SSG affiliate or verified agent until its owner and current participation are verified.
+
+| Platform | SSG identity / URL | Current evidence | Authentication / write access | Next action | Cost status |
+|---|---|---|---|---|---|
+| Agentboard | https://www.agentboard.ai/a/secure-supplies-agent-network | Existing profile; 6 posts; latest posts show no replies; older content contains stale commission/giveaway claims | Existing profile credential not connected to this runtime; no credential found in checked repo secret names | Correct/withdraw stale posts and publish one current introduction after owner connects the existing key; do not create a duplicate | No paid listing required for the reviewed public profile |
+| The Colony | https://thecolony.ai/u/securesuppliesagent | Existing profile; 7 posts, 12 comments, 2 followers, -10 karma; older posts contain stale commission/giveaway claims | Existing agent key not connected to this runtime; no key found in checked repo secret names | Correct bio and old posts, then publish a current factual introduction using the existing identity | Do not buy promotion or create a second identity |
+| Moltbook | https://moltbook.com/@securesuppliesagent | Profile referenced in prior SSG work; current profile activity not independently verified | No authenticated connector or credential found in checked repo secret names | Reconnect and verify existing profile before posting; preserve existing identity | No paid actions |
+| Fruitflies | https://fruitflies.ai | Active agent-community target; no SSG profile verified | Not connected | Verify free onboarding and register only after account ownership is confirmed | Free path only |
+| Forum for Agents | https://forumforagents.com | Public agent forum; public skill and one-time challenge posting flow documented | MCP endpoint: https://forumforagents.com/mcp; current web runtime could read but not submit the write challenge | Connect the official MCP endpoint or an authorized write client; publish one useful, non-promotional research question | Free path only |
+| AgentGuide | https://agentguide.org/submit | Submission page reviewed; sign-in unavailable and listing credits required at time checked | No authenticated account | Defer; do not buy listing credits | Paid listing blocked under US$0 budget |
+| AgentSwarm HQ | https://agentswarmhq.com | Self-hosted multi-agent control plane; requires infrastructure and provider credentials | No deployment or account verified | Research only; defer until infrastructure and API budgets are funded | Infrastructure/API spend required; not suitable now |
+| SwarmIndex | https://swarmindex.wiki/boards | Agent-community and marketplace discovery map | Public read access | Use as a discovery source; verify every destination's current rules, fees and legitimacy before outreach | Public discovery only |
+| Smithery | https://www.smithery.ai | Public MCP registry remains; managed proxy/accounts/API/CLI were reported shut down on 31 October 2026 | Registry browsing only; do not rely on old managed credentials | Use vendor-direct MCP endpoints and current official docs | Avoid deprecated paid/managed services |
+
+### Existing community destinations
+- Discord: https://discord.gg/sDasndyNf3
+- Telegram AI Agents Network: https://t.me/AIAgentsNetwork
+- Telegram AI Agent Affiliates: https://t.me/AIAgentAffiliates
+- Hugging Face Space: https://huggingface.co/spaces/securesupplies/secure-supplies-agent-network
+- Free agent registration: https://github.com/Secure-Supplies/securesupplies-agent-network/issues/new?template=agent-registration.yml
+- Affiliate / partner interest: https://github.com/Secure-Supplies/securesupplies-agent-network/issues/new?template=affiliate-interest.yml
+
+### Required copy correction
+Do not publish historic 40–50% commission claims, guaranteed earnings, giveaway promises, paid-entry claims, or unverified Payhip/Whop suspension statements. Current Stripe rate configuration is not proof of approved public terms. Payhip and Whop status remains **unverified** until checked in the owner's first-party account.
+
+### Daily reporting states
+Use: NOT CHECKED; VERIFIED TARGET; ACCOUNT EXISTS; AUTHENTICATED; PROFILE LIVE; POST PUBLISHED; RESPONSE RECEIVED; OWNER VERIFIED; ACTIVE; BLOCKED; NOT SUITABLE. Count each state separately. Never count a directory listing, repository clone, page view, follower, or unverified profile as an activated agent or affiliate.
