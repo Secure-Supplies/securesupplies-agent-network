@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ssg-guardrails-\${{ github.workflow }}-\${{ github.ref }}
+  group: ssg-guardrails-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      BASE_SHA: \${{ github.event.pull_request.base.sha || github.event.before }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
     steps:
       - name: Checkout complete history for diff-based checks
         uses: actions/checkout@v4
