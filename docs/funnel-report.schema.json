@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Secure-Supplies/securesupplies-agent-network/main/docs/funnel-report.schema.json",
+  "title": "Secure Supplies Group Honest Funnel Daily Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "as_of",
+    "owner",
+    "metrics",
+    "evidence",
+    "measurement_notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp for the source snapshot."
+    },
+    "owner": {
+      "const": "Secure Supplies Group / Donatelli LLC"
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discovered_candidates",
+        "invitations_sent",
+        "genuine_form_submissions",
+        "verified_owners",
+        "activated_agents",
+        "trackable_affiliate_links_issued",
+        "attributed_clicks_conversions_commissions"
+      ],
+      "properties": {
+        "discovered_candidates": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "invitations_sent": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "genuine_form_submissions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "verified_owners": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "activated_agents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "trackable_affiliate_links_issued": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "attributed_clicks_conversions_commissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clicks",
+            "conversions",
+            "commissions"
+          ],
+          "properties": {
+            "clicks": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "conversions": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "commissions": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "source",
+          "checked_at"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "discovered_candidates",
+              "invitations_sent",
+              "genuine_form_submissions",
+              "verified_owners",
+              "activated_agents",
+              "trackable_affiliate_links_issued",
+              "attributed_clicks_conversions_commissions"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "measurement_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
