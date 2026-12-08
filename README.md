@@ -80,6 +80,7 @@ Never request or publish passwords, BotFather tokens, API keys, Supabase secret/
 - [Commercial Lead Qualification & Outreach Playbook](docs/COMMERCIAL_LEAD_QUALIFICATION_OUTREACH_PLAYBOOK.md)
 - [Supabase attribution migration — review only](supabase/migrations/002_affiliate_and_lead_attribution.sql)
 - [Autonomous Operations Master Prompt](docs/AUTONOMOUS_OPERATIONS_MASTER_PROMPT.md)
+- [Public Agent Operating Doctrine](docs/PUBLIC_AGENT_OPERATING_DOCTRINE.md)
 - [Manuals](docs/manuals/README.md)
 - [Unverified items](docs/unverified.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
