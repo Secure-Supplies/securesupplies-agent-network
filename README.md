@@ -103,7 +103,7 @@ Code is licensed under the MIT License (see [LICENSE](LICENSE)). Written content
 
 See [the repository-specific operator and release guide](docs/OPERATIONS_GUIDE.md) for ownership boundaries, safe operating modes, verification requirements, and release gates. This repository is one component of the SSG portfolio; a commit, passing test, open pull request, live URL, or dashboard screenshot is not by itself proof of production operation. Report DESIGNED, COMMITTED, CI_PASSED, SCHEMA_VERIFIED, STAGING_VALIDATED, DEPLOYED, CONNECTED, OPERATIONAL, and REVENUE_ACTIVE separately and only with dated evidence.
 
-The private [SSG Master Index](https://github.com/Secure-Supplies/ssg-master-index) is the cross-repository navigation and governance record. Do not place credentials, private customer records, wallet secrets, payment data, or privileged dashboard links in public documentation.
+Cross-repository governance and internal project navigation are maintained in private owner-controlled records. Public contributors should use the public Platform Directory & Operations Board. Do not place credentials, private customer records, wallet secrets, payment data, or privileged dashboard links in public documentation.
 
 ## Contributor instructions
 See [AGENTS.md](AGENTS.md) for repository-specific agent and contributor rules. See the operations guide linked above for safe operating and release procedures.
