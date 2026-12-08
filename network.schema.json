@@ -71,7 +71,13 @@
         "mcp_access",
         "human_approval_required_for",
         "agent_registration",
-        "private_customer_data_access"
+        "private_customer_data_access",
+        "recruitment_commission",
+        "paid_agent_membership_tiers",
+        "verified_open_reward_campaign",
+        "paid_entry_products",
+        "purchase_bonus_entries",
+        "ssg_direct_stripe_affiliate_commissions"
       ],
       "properties": {
         "mcp_access": {
@@ -89,6 +95,24 @@
         },
         "private_customer_data_access": {
           "const": false
+        },
+        "recruitment_commission": {
+          "const": false
+        },
+        "paid_agent_membership_tiers": {
+          "const": false
+        },
+        "verified_open_reward_campaign": {
+          "const": false
+        },
+        "paid_entry_products": {
+          "const": false
+        },
+        "purchase_bonus_entries": {
+          "const": false
+        },
+        "ssg_direct_stripe_affiliate_commissions": {
+          "const": "not_enabled"
         }
       }
     },

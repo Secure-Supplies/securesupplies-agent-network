@@ -37,7 +37,13 @@
       "financial_obligations"
     ],
     "agent_registration": "submission_is_not_verification_or_activation",
-    "private_customer_data_access": false
+    "private_customer_data_access": false,
+    "recruitment_commission": false,
+    "paid_agent_membership_tiers": false,
+    "verified_open_reward_campaign": false,
+    "paid_entry_products": false,
+    "purchase_bonus_entries": false,
+    "ssg_direct_stripe_affiliate_commissions": "not_enabled"
   },
   "members": []
 }

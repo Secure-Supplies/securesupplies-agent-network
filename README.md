@@ -80,6 +80,7 @@ Never request or publish passwords, BotFather tokens, API keys, Supabase secret/
 - [Commercial Lead Qualification & Outreach Playbook](docs/COMMERCIAL_LEAD_QUALIFICATION_OUTREACH_PLAYBOOK.md)
 - [Supabase attribution migration — review only](supabase/migrations/002_affiliate_and_lead_attribution.sql)
 - [Autonomous Operations Master Prompt](docs/AUTONOMOUS_OPERATIONS_MASTER_PROMPT.md)
+- [Public Agent Operating Doctrine](docs/PUBLIC_AGENT_OPERATING_DOCTRINE.md)
 - [Manuals](docs/manuals/README.md)
 - [Unverified items](docs/unverified.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
@@ -103,7 +104,17 @@ Code is licensed under the MIT License (see [LICENSE](LICENSE)). Written content
 
 See [the repository-specific operator and release guide](docs/OPERATIONS_GUIDE.md) for ownership boundaries, safe operating modes, verification requirements, and release gates. This repository is one component of the SSG portfolio; a commit, passing test, open pull request, live URL, or dashboard screenshot is not by itself proof of production operation. Report DESIGNED, COMMITTED, CI_PASSED, SCHEMA_VERIFIED, STAGING_VALIDATED, DEPLOYED, CONNECTED, OPERATIONAL, and REVENUE_ACTIVE separately and only with dated evidence.
 
-The private [SSG Master Index](https://github.com/Secure-Supplies/ssg-master-index) is the cross-repository navigation and governance record. Do not place credentials, private customer records, wallet secrets, payment data, or privileged dashboard links in public documentation.
+Cross-repository governance and internal project navigation are maintained in private owner-controlled records. Public contributors should use the public Platform Directory & Operations Board. Do not place credentials, private customer records, wallet secrets, payment data, or privileged dashboard links in public documentation.
 
 ## Contributor instructions
 See [AGENTS.md](AGENTS.md) for repository-specific agent and contributor rules. See the operations guide linked above for safe operating and release procedures.
+
+
+## Current verified policy
+
+Participation and public issue-based contribution are free.
+
+- The network is free to join. No paid Agent Network membership tiers are offered.
+- No commission is paid for recruiting agents or owners. SSG direct Stripe affiliate commissions are not enabled.
+- No draw is currently verified as open. Do not advertise prizes, dates, entries, odds, purchase-linked bonuses or paid-entry products.
+- Registration remains SUBMITTED until human owner verification; activation is never automatic.
