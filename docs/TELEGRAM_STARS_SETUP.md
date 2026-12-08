@@ -64,18 +64,23 @@ and require provider eligibility review before activation.
 
 ## Revenue withdrawal and cash-flow reality
 
-Telegram Stars are not a direct bank deposit. Telegram's documented withdrawal
-flow makes an eligible bot owner request a withdrawal URL; Telegram checks
-withdrawal eligibility and minimum balance, and the returned URL leads to
-Fragment so the owner can submit a TON wallet address. That is a crypto-asset
-conversion path, not a direct USD or THB bank payout. Do not assume that Stars
-can pay company bills until the owner has confirmed withdrawal eligibility,
-wallet custody, conversion venue, fees, tax treatment and actual bank
-settlement.
+Telegram's current Stars terms state that bot owners receive reward value of
+USD 0.013 per Star, subject to the applicable terms and eligibility. Stars
+become eligible for withdrawal only after the applicable 21-day availability
+period. Withdrawal is not a direct USD or THB bank deposit: the documented
+reward flow uses Fragment and a TON wallet. Country eligibility, account
+verification, minimum balance, conversion venue, fees and bank settlement
+must be checked before treating the balance as company cash.
 
-The bot's Monetization/Balance screen and Telegram's revenue status determine
-whether withdrawal is enabled and the current available balance. Do not
-promise a withdrawal date or cash amount from a Stars balance alone.
+Illustrative reward-value arithmetic only:
+- 1,000 Stars = USD 13.00 stated reward value
+- 1,923 Stars = approximately USD 25.00 stated reward value
+- 7,693 Stars = approximately USD 100.01 stated reward value
+
+These are not buyer checkout prices, guaranteed proceeds or net cash. The
+customer's Stars acquisition price can differ by country and purchase channel.
+Do not promise a USD/THB amount, withdrawal date or ability to pay bills from a
+Stars balance alone.
 
 ## Test and release gates
 
