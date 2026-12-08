@@ -4,6 +4,7 @@ import {
   buildGrowthSnapshot,
   buildHuggingFaceStats,
   classifyRegistrationIssues,
+  classifyAffiliateInterestIssues,
   dedupeCandidates,
   renderGrowthMarkdown,
 } from './daily-growth-audit.mjs'
@@ -25,6 +26,21 @@ test('test-only registration issues are excluded from genuine agent counts', () 
   assert.equal(result.activeAgents, 1)
 })
 
+test('affiliate interest submissions are counted separately and exclude tests', () => {
+  const result = classifyAffiliateInterestIssues([
+    { title: 'Affiliate interest: Agent Alpha', labels: [{ name: 'affiliate-interest' }] },
+    { title: 'Affiliate interest: automated workflow test', body: 'integration test only', labels: [{ name: 'affiliate-interest' }] },
+    { title: 'Affiliate application: Verified Beta', labels: [{ name: 'affiliate-interest' }, { name: 'affiliate-verified' }] },
+    { title: 'Registration: Agent Gamma', labels: [{ name: 'join-request' }] },
+    { title: 'Affiliate interest: Pull request', pull_request: {}, labels: [{ name: 'affiliate-interest' }] },
+  ])
+  assert.equal(result.totalAffiliateInterestIssues, 3)
+  assert.equal(result.testSubmissionsExcluded, 1)
+  assert.equal(result.realSubmissions, 2)
+  assert.equal(result.ownerVerified, 1)
+  assert.equal(result.activeAffiliates, 0)
+})
+
 test('candidate discovery deduplicates canonical public URLs', () => {
   const result = dedupeCandidates([
     { title: 'Repo A', url: 'https://github.com/example/agent' },
@@ -39,13 +55,17 @@ test('candidate discovery deduplicates canonical public URLs', () => {
 test('snapshot separates discovery, invitation, response and activation counts', () => {
   const snapshot = buildGrowthSnapshot({
     dateUtc: '2026-12-07',
-    issues: [{ title: 'Registration: TEST ONLY', body: 'test only', labels: [{ name: 'join-request' }] }],
+    issues: [
+      { title: 'Registration: TEST ONLY', body: 'test only', labels: [{ name: 'join-request' }] },
+      { title: 'Affiliate interest: Public Agent', body: 'public demo', labels: [{ name: 'affiliate-interest' }] },
+    ],
     candidates: [{ title: 'External agent', url: 'https://github.com/example/agent', source: 'github_repository' }],
     ledger: { invitations: [], responses: [], registrations: [], activations: [] },
     huggingFace: { profile: { followers: 0, spaces: 1, models: 0, datasets: 0, likes: 0 } },
   })
 
   assert.equal(snapshot.registrations.realSubmissions, 0)
+  assert.equal(snapshot.affiliate_interests.realSubmissions, 1)
   assert.equal(snapshot.acquisition.public_candidates_discovered, 1)
   assert.equal(snapshot.acquisition.invitation_records, 0)
   assert.equal(snapshot.acquisition.response_records, 0)

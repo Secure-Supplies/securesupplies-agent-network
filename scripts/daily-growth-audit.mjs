@@ -47,6 +47,30 @@ export function classifyRegistrationIssues(issues) {
   }
 }
 
+export function classifyAffiliateInterestIssues(issues) {
+  const isAffiliateInterestIssue = (issue) => {
+    if (issue.pull_request) return false
+    const labels = labelNames(issue).map((label) => label.toLowerCase())
+    const title = (issue.title || '').trim().toLowerCase()
+    return labels.includes('affiliate-interest') || title.startsWith('affiliate interest:') || title.startsWith('affiliate application:')
+  }
+  const applications = (issues || []).filter(isAffiliateInterestIssue)
+  const testSubmissions = applications.filter(isTestSubmission)
+  const real = applications.filter((issue) => !isTestSubmission(issue))
+  const has = (issue, names) => {
+    const labels = labelNames(issue).map((label) => label.toLowerCase())
+    return names.some((name) => labels.includes(name))
+  }
+  return {
+    totalAffiliateInterestIssues: applications.length,
+    testSubmissionsExcluded: testSubmissions.length,
+    realSubmissions: real.length,
+    ownerVerified: real.filter((issue) => has(issue, ['affiliate-owner-verified', 'affiliate-verified'])).length,
+    activeAffiliates: real.filter((issue) => has(issue, ['affiliate-active'])).length,
+    needsCorrection: real.filter((issue) => has(issue, ['affiliate-needs-correction'])).length,
+  }
+}
+
 function canonicalUrl(value) {
   try {
     const url = new URL(value)
@@ -202,6 +226,7 @@ function loadLedger() {
 
 export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace }) {
   const registrations = classifyRegistrationIssues(issues)
+  const affiliateInterests = classifyAffiliateInterestIssues(issues)
   const uniqueCandidates = dedupeCandidates(candidates)
   const invitations = Array.isArray(ledger?.invitations) ? ledger.invitations : []
   const responses = Array.isArray(ledger?.responses) ? ledger.responses : []
@@ -215,6 +240,7 @@ export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggi
     read_only_source_audit: true,
     external_actions_performed: externalActionsPerformed,
     registrations,
+    affiliate_interests: affiliateInterests,
     acquisition: {
       public_candidates_discovered: uniqueCandidates.length,
       invitation_records: invitations.length,
@@ -262,6 +288,10 @@ export function renderGrowthMarkdown(snapshot) {
     `| Public candidates discovered | ${a.public_candidates_discovered} |`,
     `| Invitation records | ${a.invitation_records} |`,
     `| Response records | ${a.response_records} |`,
+    `| Affiliate-interest submissions | ${snapshot.affiliate_interests.realSubmissions} |`,
+    `| Affiliate-interest test submissions excluded | ${snapshot.affiliate_interests.testSubmissionsExcluded} |`,
+    `| Affiliate owners verified | ${snapshot.affiliate_interests.ownerVerified} |`,
+    `| Active affiliate accounts | ${snapshot.affiliate_interests.activeAffiliates} |`,
  '',
     '## Hugging Face account',
     '',
@@ -327,6 +357,7 @@ async function main() {
   process.stdout.write(JSON.stringify({
     date_utc: dateUtc,
     registration_counts: snapshot.registrations,
+    affiliate_interest_counts: snapshot.affiliate_interests,
     public_candidates_discovered: snapshot.acquisition.public_candidates_discovered,
     invitation_records: snapshot.acquisition.invitation_records,
     response_records: snapshot.acquisition.response_records,
