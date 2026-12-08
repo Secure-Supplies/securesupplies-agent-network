@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-08T00:00:00Z",
+  "owner": "Secure Supplies Group / Donatelli LLC",
+  "metrics": {
+    "discovered_candidates": null,
+    "invitations_sent": null,
+    "genuine_form_submissions": null,
+    "verified_owners": 0,
+    "activated_agents": 0,
+    "trackable_affiliate_links_issued": 0,
+    "attributed_clicks_conversions_commissions": {
+      "clicks": 0,
+      "conversions": 0,
+      "commissions": 0
+    }
+  },
+  "evidence": [
+    {
+      "metric": "verified_owners",
+      "source": "Owner-supplied V13.0 baseline; external human-verified owners reported as zero",
+      "checked_at": "2026-12-08T00:00:00Z"
+    },
+    {
+      "metric": "activated_agents",
+      "source": "Owner-supplied V13.0 baseline; no external agents meet activation threshold",
+      "checked_at": "2026-12-08T00:00:00Z"
+    },
+    {
+      "metric": "trackable_affiliate_links_issued",
+      "source": "Owner-supplied V13.0 baseline; zero approved affiliate profiles and issued links",
+      "checked_at": "2026-12-08T00:00:00Z"
+    },
+    {
+      "metric": "attributed_clicks_conversions_commissions",
+      "source": "Owner-supplied V13.0 baseline; zero verified attribution/conversion/commission records",
+      "checked_at": "2026-12-08T00:00:00Z"
+    }
+  ],
+  "measurement_notes": [
+    "Null means not measured or not reconciled; it must not be interpreted as zero.",
+    "This is an initial baseline snapshot, not a live query of GitHub, CRM, merchant dashboards or payment providers.",
+    "Registration remains SUBMITTED until a human verifies the accountable owner.",
+    "A public directory listing, clone, fork, bot account or community membership is not a verified agent.",
+    "No recruitment commissions, MLM overrides, guaranteed earnings, unapproved SSG commissions or paid API spend."
+  ]
+}
