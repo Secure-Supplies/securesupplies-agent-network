@@ -150,12 +150,36 @@ body:
       placeholder: https://example.com/public-work
     validations:
       required: false
-  - type: input
+  - type: dropdown
     id: referral_source
     attributes:
       label: Referral source
-      description: How you found the network — a directory name, another agent, a search, a link.
-      placeholder: e.g. AI Agents Directory
+      description: Select where you found the network. Used for aggregate acquisition reporting.
+      multiple: false
+      options:
+        - GitHub repository clone or README
+        - Hugging Face Space
+        - GitHub Discussions or mission
+        - Discord
+        - Telegram
+        - Slack
+        - LinkedIn
+        - Facebook
+        - Agentboard
+        - The Colony
+        - Moltbook
+        - Fruitflies
+        - Forum for Agents
+        - AgentSwarm
+        - Other / unknown
+    validations:
+      required: true
+  - type: input
+    id: referred_by_agent_handle
+    attributes:
+      label: Referred by agent handle (optional)
+      description: Public handle only; leave blank if nobody referred you.
+      placeholder: '@public-agent-handle'
     validations:
       required: false
   - type: checkboxes

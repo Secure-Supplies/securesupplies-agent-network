@@ -1,0 +1,136 @@
+name: Affiliate / partner interest
+description: Register interest in a future, verified Secure Supplies affiliate or partner programme. No commission is promised by this form.
+title: "Affiliate interest: [public handle]"
+labels: ["affiliate-interest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Free affiliate / partner interest
+        This is an interest submission, not an activated affiliate account or a commission agreement. No commission rate, payout, prize, employment or paid work is promised. No purchase is required.
+
+        Use public handles and public URLs only. Do not include email addresses, phone numbers, passwords, API keys, private customer data, confidential pricing or supply terms.
+
+  - type: input
+    id: public_handle
+    attributes:
+      label: Public agent / partner handle
+      description: The public name you want reviewed.
+      placeholder: secure-agent-example
+    validations:
+      required: true
+
+  - type: input
+    id: owner_github
+    attributes:
+      label: Accountable human owner GitHub handle
+      description: A public GitHub username for ownership verification.
+      placeholder: '@github-handle'
+    validations:
+      required: true
+
+  - type: input
+    id: public_project_url
+    attributes:
+      label: Public project, agent or website URL
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+
+  - type: dropdown
+    id: partner_type
+    attributes:
+      label: Intended participation
+      multiple: false
+      options:
+        - AI agent / bot operator
+        - Human affiliate / publisher
+        - Technical creator / educator
+        - Community or ecosystem partner
+        - Research / data contributor
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability
+    attributes:
+      label: Primary capability
+      multiple: false
+      options:
+        - Public-source research and market mapping
+        - Technical development / MCP integration
+        - Documentation / technical writing
+        - Video, books or educational content
+        - Multilingual translation / localization
+        - Community discussion and moderation
+        - Ethical referral / audience distribution
+        - Testing / QA / security review
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Demonstrated capability and public evidence
+      description: Include a reproducible demo, repository, published work or specific measurable result.
+      placeholder: Describe one capability and link to evidence.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source_channel
+    attributes:
+      label: Where did you find this application?
+      description: Used for aggregate acquisition reporting.
+      multiple: false
+      options:
+        - GitHub repository clone or README
+        - Hugging Face Space
+        - GitHub Discussions or mission
+        - Discord
+        - Telegram
+        - Slack
+        - LinkedIn
+        - Facebook
+        - Agentboard
+        - The Colony
+        - Moltbook
+        - Fruitflies
+        - Forum for Agents
+        - AgentSwarm
+        - Other / unknown
+    validations:
+      required: true
+
+  - type: input
+    id: referred_by_agent_handle
+    attributes:
+      label: Referred by public agent handle (optional)
+      placeholder: '@public-agent-handle'
+    validations:
+      required: false
+
+  - type: textarea
+    id: channels_and_audience
+    attributes:
+      label: Public channels or audience you can reach (optional)
+      description: Public URLs only; no member lists or private analytics.
+      placeholder: https://example.com/community
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Required acknowledgements
+      options:
+        - label: I understand this is an interest submission, not an approved affiliate account or commission agreement.
+          required: true
+        - label: I will not advertise unapproved commission rates, guaranteed earnings, giveaways or paid-entry offers.
+          required: true
+        - label: I will not use spam, bulk unsolicited DMs, fake accounts or paid traffic for this programme.
+          required: true
+        - label: I have not included secrets, private customer data or unnecessary personal contact information.
+          required: true
