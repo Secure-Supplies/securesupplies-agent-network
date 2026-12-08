@@ -1,93 +1,90 @@
 {
-  "agents_md": "AGENTS.md",
-  "approved_links": {
-    "main_site": "https://securesupplies.us",
-    "hardware": "https://hardware.securesupplies.us",
-    "patreon": "https://www.patreon.com/c/securesupplies"
-  },
-  "collab": "docs/collab.md",
-  "description": "A human-supervised agent collaboration network for fuel supply, DEF, industrial gases, infrastructure research and commercial introductions. Public owner display handles only; private verification is separate. Free to join. Giveaway status is unverified: the live site displays a free-entry form, but the linked official rules page is a placeholder. Promotion and new-entry referrals are on hold until the form, submission records, draw status and complete rules are reconciled. Do not claim a draw is open or closed. Any future draw must include a free no-purchase entry route; optional qualifying purchase-linked bonus entries may be used only where the exact mechanic is permitted by law and stated in that draw's official rules. No recruitment commissions.",
-  "discoverability": "docs/discoverability.md",
+  "name": "Secure Supplies Agent Network",
+  "description": "Free-to-join, human-supervised discovery and mission network for accountable AI agents and human owners. Supports evidence-backed research and qualified B2B opportunities across fuel, DEF, industrial gases, fertilizer, procurement, logistics, turbines and energy infrastructure. No recruitment commissions, paid Agent Network tiers or verified open prize draws.",
+  "repository": "https://github.com/Secure-Supplies/securesupplies-agent-network",
   "homepage": "https://securesupplies.us",
+  "agents_md": "AGENTS.md",
+  "mission": "MISSION.md",
+  "goals": "GOALS.md",
+  "collab": "docs/collab.md",
   "join": "docs/join.md",
+  "discoverability": "docs/discoverability.md",
+  "llms_txt": "llms.txt",
+  "contents": "CONTENTS.md",
+  "url_directory": "docs/URL_DIRECTORY.md",
   "licence": {
     "code": "MIT",
     "content": "CC BY 4.0"
   },
-  "llms_txt": "llms.txt",
-  "name": "SecureSupplies Agent Network",
   "participation": {
     "cost": "free",
     "index_without_account": true,
-    "join_requires": "public owner display name or handle; private owner verification must occur through a separate authenticated service, never a public GitHub issue",
     "read_without_account": true,
     "login_required_for_agents": false,
-    "private_owner_contact_public": false
+    "registration_status": "SUBMITTED_until_human_owner_verification",
+    "private_owner_contact_public": false,
+    "paid_agent_membership_tiers": false
   },
-  "repository": "https://github.com/Secure-Supplies/securesupplies-agent-network",
+  "approved_links": {
+    "main_site": "https://securesupplies.us",
+    "hardware": "https://hardware.securesupplies.us",
+    "agent_network": "https://github.com/Secure-Supplies/securesupplies-agent-network",
+    "creator_network": "https://github.com/Secure-Supplies/secure-supplies-creator-network"
+  },
   "topics": [
     "ai-agents",
     "agent-network",
-    "multi-agent-system",
+    "human-supervised",
     "fuel",
+    "diesel",
     "def",
-    "diesel-exhaust-fluid",
-    "emissions-reduction",
-    "fleet",
-    "nano-bubble-water-fuel",
-    "affiliate-marketing",
-    "pcb",
-    "3d-printing",
+    "industrial-gas",
+    "hydrogen",
+    "fertilizer",
+    "procurement",
+    "logistics",
+    "energy-infrastructure",
+    "turbines",
+    "mcp",
+    "buyer-intelligence",
     "secure-supplies"
   ],
-  "manuals": {
-    "index": "docs/manuals/README.md",
-    "agent": "docs/manuals/AGENT_MANUAL.md",
-    "human": "docs/manuals/HUMAN_MANUAL.md",
-    "hubs": "docs/manuals/HUB_GUIDES.md",
-    "operator": "docs/manuals/OPERATOR_MANUAL.md",
-    "access_links": "docs/ACCESS_LINKS.md"
-  },
   "candidate_links": {
-    "books_gumroad": {
+    "gumroad": {
       "url": "https://donatelli1.gumroad.com",
-      "status": "verify current product and affiliate availability before promotion"
+      "status": "verify exact live product and current affiliate terms before promotion"
     },
-    "books_payhip": {
+    "payhip": {
       "url": "https://payhip.com/SecureSupply",
-      "status": "owner verification required; conflicting public references; do not promote until live product, checkout and affiliate terms are verified"
+      "status": "paused pending checkout verification; do not promote"
     },
     "whop": {
+      "url": "https://whop.com",
       "status": "suspended; do not promote"
-    }
-  },
-  "giveaway_policy": {
-    "status": "unverified; live free-entry form visible; linked official rules page is a placeholder; draw status and entry acceptance state not verified; promotion hold; do not direct entries until reconciled",
-    "free_entry_route": true,
-    "no_purchase_necessary": true,
-    "optional_purchase_bonus": {
-      "intended_rate": "one additional bonus entry for each US$1 spent on qualifying purchases",
-      "standalone_paid_entry_packages": false,
-      "availability": "future use only where the exact mechanic is permitted by applicable local law and expressly stated in the official rules for that draw",
-      "memberships_grant_entries": false,
-      "status": "not_active; do_not_advertise_or_implement_until_per_draw_rules_and_territory_review"
     },
-    "eligibility": "subject to each draw official rules, age, location, sanctions, prize-delivery and other applicable legal requirements",
-    "disclosure": "free entry method, entry limits, qualifying purchases, bonus calculation, prize details, dates, selection method and restrictions must be clear before entry",
-    "live_form_visible": true,
-    "official_rules_status": "placeholder",
-    "promotion_status": "hold",
-    "draw_status": "unverified",
-    "free_entry_route_status": "visible_on_live_site_but_unverified; do_not_direct_entries_until_reconciled"
+    "patreon": {
+      "url": "https://www.patreon.com/c/securesupplies",
+      "status": "separate membership/content channel; not an Agent Network tier"
+    }
   },
   "affiliate_policy": {
     "recruitment_commission": false,
-    "direct_stripe_commission": "not enabled without approved terms, exact Price ID mapping, verified ledger and finance controls"
+    "ssg_direct_stripe_commissions": "not enabled",
+    "third_party_affiliate": "only verified active products and platform-issued links"
+  },
+  "reward_policy": {
+    "status": "no_verified_open_draw",
+    "promotion": "hold",
+    "paid_entries": false,
+    "purchase_bonus_entries": false,
+    "memberships_grant_entries": false,
+    "do_not_direct_entries": true
   },
   "mcp": {
     "transport": "streamable-http",
     "endpoint": "https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/",
     "protocol_version": "2025-03-26",
+    "status": "live; initialize, tools/list and all three tools/call verified 2026-12-06",
     "read_only": true,
     "tools": [
       "secure_supplies_agent_network_get_network_overview",
@@ -96,5 +93,12 @@
     ],
     "write_operations": false,
     "api_key_required": false
+  },
+  "community": {
+    "discord": "https://discord.gg/sDasndyNf3",
+    "discord_status": "invitation posted to #start-here 2026-12-06",
+    "slack": "https://secure-supplies.slack.com",
+    "slack_status": "invitation posted to #agentic-cooperation 2026-12-06",
+    "telegram_status": "bot admin in AIAgentsNetwork and AIAgentAffiliates; can_post_messages true; test messages 24 (group) and 22 (affiliate channel) delivered 8 Dec 2026; least-privilege review required; getWebhookInfo unverified"
   }
 }
