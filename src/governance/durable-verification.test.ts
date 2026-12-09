@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { NodeSqliteAdapter, SqliteDurableLedger, computeCanonicalIdempotencyKey, inspectRuntimeGuardrails, validateCycleReport, evaluatePullRequest } from "./durable-verification.ts";
+
+test("canonical JSON is recursively key-order independent and preserves array order", () => {
+  assert.equal(computeCanonicalIdempotencyKey({a:{x:1,y:2},b:[1,2]}), computeCanonicalIdempotencyKey({b:[1,2],a:{y:2,x:1}}));
+  assert.notEqual(computeCanonicalIdempotencyKey({a:{x:1}}), computeCanonicalIdempotencyKey({a:{x:2}}));
+  assert.notEqual(computeCanonicalIdempotencyKey({a:[1,2]}), computeCanonicalIdempotencyKey({a:[2,1]}));
+  assert.notEqual(computeCanonicalIdempotencyKey({a:null}), computeCanonicalIdempotencyKey({}));
+  assert.throws(() => computeCanonicalIdempotencyKey({a:undefined}));
+  const circular:any={}; circular.self=circular;
+  assert.throws(() => computeCanonicalIdempotencyKey(circular));
+  assert.throws(() => computeCanonicalIdempotencyKey({a:1n}));
+});
+
+test("runtime guardrails require exact values and inspected runner", () => {
+  const env={SSG_CHATGPT_AUTOMATED_WORKER_READY:"false",SSG_IMPLEMENTATION_WORKER_READY:"false",SSG_MAX_SPEND_USD:"0.00"};
+  assert.equal(inspectRuntimeGuardrails(env,true,true).spendUsd,0);
+  assert.throws(() => inspectRuntimeGuardrails(env,true,false));
+  assert.throws(() => inspectRuntimeGuardrails({...env,SSG_MAX_SPEND_USD:"0"},true,true));
+});
+
+test("cycle receipts must exactly cover 1..N", () => {
+  const receipt=(cycleIndex:number)=>({cycleIndex,pairedReviewReceiptId:`r${cycleIndex}`,reviewerId:"reviewer",verifiedAtUtc:"2026-12-09T00:00:00Z",attended:true,evidence:{source:"test"}});
+  validateCycleReport(2,0,0,[receipt(1),receipt(2)]);
+  assert.throws(() => validateCycleReport(2,0,0,[receipt(201),receipt(202)]));
+  assert.throws(() => validateCycleReport(2,0,0,[receipt(1),receipt(1)]));
+  assert.throws(() => validateCycleReport(Number.NaN,0,0,[]));
+  assert.throws(() => validateCycleReport(1.5,0,0,[]));
+});
+
+test("SQLite ledger persists entries, receipts and item status; fixture namespaces isolate", async () => {
+  const db=new DatabaseSync(":memory:");
+  const adapter=new NodeSqliteAdapter(db);
+  const live=new SqliteDurableLedger(adapter);
+  const fixture=SqliteDurableLedger.fixture(adapter,"isolated");
+  live.initialize();
+  fixture.initialize();
+  const now="2026-12-09T00:00:00Z";
+  live.acquireLease("owner",1,"2026-12-10T00:00:00Z",now);
+  const id=live.recordEntry({workstream:"item-7",branch:"feature/test",commitSha:"abc",epoch:1,ownerId:"owner",recordedAtUtc:now,nowUtc:now,summary:"test"});
+  assert.match(id,/^rcpt_[a-f0-9]{64}$/);
+  assert.throws(() => live.recordEntry({workstream:"item-7",branch:"feature/test",commitSha:"def",epoch:0,ownerId:"stale",recordedAtUtc:now,nowUtc:now,summary:"stale"}));
+  assert.equal(live.recordVerificationItem(7,[{id:"e1",verified:true,source:"test"}],now),"PASS");
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM ledger_entries WHERE ns='live'").get().n,1);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM ledger_entries WHERE ns LIKE 'fixture:%'").get().n,0);
+  assert.notEqual(fixture.namespace,live.namespace);
+  db.close();
+});
+
+test("PR readiness is blocked by missing exact-head approval and branch protection", async () => {
+  const sha="a".repeat(40);
+  const pr={number:9,state:"open" as const,merged:false,baseRef:"main",baseSha:sha,headSha:sha,changedFiles:["a.ts"],checks:[{id:"1",name:"verify",headSha:sha,status:"completed" as const,conclusion:"success"}],reviews:[],mergeCommitSha:null};
+  const provider={getMainHeadSha:async()=>sha,getBranchProtection:async()=>({protected:true,requiredApprovingReviews:1,requiredStatusChecks:["verify"],strictUpToDate:true,enforceAdmins:true,allowForcePushes:false,allowDeletions:false,dismissStaleReviews:true}),getPullRequest:async()=>pr,listAllOpenPullRequests:async()=>[pr],isEligibleIndependentReviewer:async()=>true};
+  assert.equal((await evaluatePullRequest(9,provider)).disposition,"HOLD");
+  assert.equal((await evaluatePullRequest(38,provider)).disposition,"NOT_A_PR_ISSUE");
+});
