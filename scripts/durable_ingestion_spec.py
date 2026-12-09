@@ -341,6 +341,12 @@ class DurableLedger:
             raise StaleFenceError("stale, expired, or superseded fencing token")
         return str(row["owner"]), epoch
 
+    def assert_lease_owner(self, owner: str, token: str) -> None:
+        with closing(self._connect()) as conn:
+            actual_owner, _ = self._assert_current_lease(conn, token)
+            if actual_owner != owner:
+                raise StaleFenceError("worker owner does not match the current lease owner")
+
     def begin_event(
         self, event_key: str, payload: dict[str, Any], token: str, now: float | None = None,
     ) -> bool:
@@ -451,6 +457,7 @@ def process_batch(
     events: Iterable[dict[str, Any]], ledger: DurableLedger, sink: FencedIdempotentSinkContract,
     owner: str, token: str,
 ) -> RunSummary:
+    ledger.assert_lease_owner(owner, token)
     prepared: list[tuple[str, dict[str, Any]]] = []
     for event in events:
         payload = validate_event(event)

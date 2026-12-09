@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,6 +18,7 @@ from scripts.durable_ingestion_spec import (
     build_event_key,
     process_batch,
     process_batch_file,
+    inspect_runner_environment,
     strict_json_loads,
 )
 
@@ -65,6 +67,11 @@ class DurableIngestionTests(unittest.TestCase):
         self.assertNotEqual(token1, token2)
         with self.assertRaises(StaleFenceError):
             self.ledger.begin_event(build_event_key(self.event()), self.event(), token1, now=104)
+
+    def test_process_batch_rejects_owner_mismatch(self):
+        token, _ = self.ledger.acquire_or_reclaim("worker-a")
+        with self.assertRaises(StaleFenceError):
+            process_batch([self.event()], self.ledger, MemorySink(), "worker-b", token)
 
     def test_committed_event_replay_is_skipped(self):
         token, _ = self.ledger.acquire_or_reclaim("worker-a")
@@ -169,4 +176,7 @@ class DurableIngestionTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--inspect-runner"]:
+        print(json.dumps(inspect_runner_environment(), sort_keys=True))
+        raise SystemExit(0)
     unittest.main()
