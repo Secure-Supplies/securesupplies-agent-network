@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { NodeSqliteAdapter, SqliteDurableLedger, computeCanonicalIdempotencyKey, inspectRuntimeGuardrails, validateCycleReport, evaluatePullRequest } from "./durable-verification.ts";
 
 test("canonical JSON is recursively key-order independent and preserves array order", () => {
@@ -42,7 +45,7 @@ test("SQLite ledger persists entries, receipts and item status; fixture namespac
   const id=live.recordEntry({workstream:"item-7",branch:"feature/test",commitSha:"abc",epoch:1,ownerId:"owner",recordedAtUtc:now,nowUtc:now,summary:"test"});
   assert.match(id,/^rcpt_[a-f0-9]{64}$/);
   assert.throws(() => live.recordEntry({workstream:"item-7",branch:"feature/test",commitSha:"def",epoch:0,ownerId:"stale",recordedAtUtc:now,nowUtc:now,summary:"stale"}));
-  assert.equal(live.recordVerificationItem(7,[{id:"e1",verified:true,source:"test"}],now),"PASS");
+  assert.equal(await live.recordVerificationItem(7,[{id:"e1",source:"test"}],now,{verifyItem:async()=>true}),"PASS");
   assert.equal(db.prepare("SELECT COUNT(*) n FROM ledger_entries WHERE ns='live'").get().n,1);
   assert.equal(db.prepare("SELECT COUNT(*) n FROM ledger_entries WHERE ns LIKE 'fixture:%'").get().n,0);
   assert.notEqual(fixture.namespace,live.namespace);
@@ -55,4 +58,25 @@ test("PR readiness is blocked by missing exact-head approval and branch protecti
   const provider={getMainHeadSha:async()=>sha,getBranchProtection:async()=>({protected:true,requiredApprovingReviews:1,requiredStatusChecks:["verify"],strictUpToDate:true,enforceAdmins:true,allowForcePushes:false,allowDeletions:false,dismissStaleReviews:true}),getPullRequest:async()=>pr,listAllOpenPullRequests:async()=>[pr],isEligibleIndependentReviewer:async()=>true};
   assert.equal((await evaluatePullRequest(9,provider)).disposition,"HOLD");
   assert.equal((await evaluatePullRequest(38,provider)).disposition,"NOT_A_PR_ISSUE");
+});
+
+
+test("file-backed SQLite survives reopen and immediate transactions roll back atomically", () => {
+  const dir=mkdtempSync(join(tmpdir(),"ssg-ledger-"));
+  const file=join(dir,"ledger.sqlite");
+  try {
+    let db=new DatabaseSync(file);
+    let adapter=new NodeSqliteAdapter(db);
+    let ledger=new SqliteDurableLedger(adapter);
+    ledger.initialize();
+    const now="2026-12-09T00:00:00Z";
+    ledger.acquireLease("owner",1,"2026-12-10T00:00:00Z",now);
+    ledger.recordEntry({workstream:"item-7",branch:"feature/persist",commitSha:"persist-sha",epoch:1,ownerId:"owner",recordedAtUtc:now,nowUtc:now,summary:"persisted"});
+    assert.throws(()=>adapter.transactionImmediate(()=>{adapter.run("INSERT INTO ledger_entries VALUES(?,?,?,?,?,?,?,?,?,0,?)",["rollback-key","rollback-id","live","item-7","b","c",1,"owner",now,"rollback"]); throw new Error("interrupt");}));
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM ledger_entries WHERE idempotency_key='rollback-key'").get().n,0);
+    db.close();
+    db=new DatabaseSync(file);
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM ledger_entries WHERE ns='live'").get().n,1);
+    db.close();
+  } finally { rmSync(dir,{recursive:true,force:true}); }
 });

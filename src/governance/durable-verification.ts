@@ -101,6 +101,8 @@ export interface PairedCycleReceipt {
   evidence: unknown;
 }
 export interface CycleVerifier { verify(receipt: PairedCycleReceipt): Promise<boolean> }
+export interface VerificationEvidenceVerifier { verifyItem(itemNumber:number, evidence:readonly {id:string;source:string}[]):Promise<boolean> }
+export interface DeliveryEvidenceVerifier { verifyDelivery(channel:"telegram"|"smtp", evidence:unknown, providerReceiptId:string, confirmedAtUtc:string):Promise<boolean> }
 export function validateCycleReport(completed: number, failed: number, aborted: number, receipts: readonly PairedCycleReceipt[]): void {
   for (const [name, n] of Object.entries({ completed, failed, aborted })) {
     if (!Number.isSafeInteger(n) || n < 0) throw new Error(`INVALID_COUNTER: ${name}`);
@@ -170,14 +172,14 @@ export class SqliteDurableLedger {
       for (const r of receipts) this.db.run("INSERT INTO paired_cycle_receipts(ns,cycle_index,receipt_id,reviewer_id,verified_at_utc,attended,evidence_json) VALUES(?,?,?,?,?,?,?)", [this.namespace,r.cycleIndex,r.pairedReviewReceiptId,r.reviewerId,r.verifiedAtUtc,r.attended?1:0,canonical(r.evidence)]);
     });
   }
-  recordVerificationItem(itemNumber:number, evidence:readonly {id:string;verified:boolean;source:string}[], updatedAtUtc:string): VerificationOutcome {
-    if (!Number.isSafeInteger(itemNumber) || itemNumber < 1 || evidence.length === 0) throw new Error("INVALID_VERIFICATION_EVIDENCE");
-    const status: VerificationOutcome = evidence.every(e => e.verified && e.id.trim() && e.source.trim()) ? "PASS" : "HOLD";
+  async recordVerificationItem(itemNumber:number, evidence:readonly {id:string;source:string}[], updatedAtUtc:string, verifier:VerificationEvidenceVerifier): Promise<VerificationOutcome> {
+    if (!Number.isSafeInteger(itemNumber) || itemNumber < 1 || evidence.length === 0 || evidence.some(e=>!e.id.trim() || !e.source.trim())) throw new Error("INVALID_VERIFICATION_EVIDENCE");
+    const status: VerificationOutcome = await verifier.verifyItem(itemNumber,evidence) ? "PASS" : "HOLD";
     this.db.transactionImmediate(() => this.db.run("INSERT INTO verification_items(ns,item_number,status,evidence_json,updated_at_utc) VALUES(?,?,?,?,?) ON CONFLICT(ns,item_number) DO UPDATE SET status=excluded.status,evidence_json=excluded.evidence_json,updated_at_utc=excluded.updated_at_utc", [this.namespace,itemNumber,status,canonical(evidence),updatedAtUtc]));
     return status;
   }
-  recordDelivery(channel:"telegram"|"smtp", evidence:unknown, providerReceiptId:string, confirmedAtUtc:string, verify:(e:unknown)=>boolean): void {
-    if (!providerReceiptId.trim() || !Number.isFinite(Date.parse(confirmedAtUtc)) || !verify(evidence)) throw new Error("UNVERIFIED_PROVIDER_DELIVERY");
+  async recordDelivery(channel:"telegram"|"smtp", evidence:unknown, providerReceiptId:string, confirmedAtUtc:string, verifier:DeliveryEvidenceVerifier): Promise<void> {
+    if (!providerReceiptId.trim() || !Number.isFinite(Date.parse(confirmedAtUtc)) || !(await verifier.verifyDelivery(channel,evidence,providerReceiptId,confirmedAtUtc))) throw new Error("UNVERIFIED_PROVIDER_DELIVERY");
     this.db.transactionImmediate(() => this.db.run("INSERT INTO delivery_receipts(ns,channel,provider_receipt_id,confirmed_at_utc,evidence_json) VALUES(?,?,?,?,?)", [this.namespace,channel,providerReceiptId,confirmedAtUtc,canonical(evidence)]));
   }
 }
@@ -205,7 +207,7 @@ export async function evaluatePullRequest(prNumber:number, github:GitHubEvidence
   const reasons:string[]=[];
   if (pr.baseRef!=="main" || !pr.baseSha || !pr.headSha) reasons.push("Invalid target branch or missing base/head SHA");
   if (pr.baseSha!==mainSha) reasons.push("PR base is not current with main");
-  if (!protection.protected || protection.requiredApprovingReviews<1 || !protection.dismissStaleReviews || !protection.strictUpToDate || protection.allowForcePushes || protection.allowDeletions) reasons.push("Branch protection does not meet required review/security policy");
+  if (!protection.protected || !protection.enforceAdmins || protection.requiredApprovingReviews<1 || !protection.dismissStaleReviews || !protection.strictUpToDate || protection.allowForcePushes || protection.allowDeletions) reasons.push("Branch protection does not meet required review/security policy");
   const required=new Set(protection.requiredStatusChecks);
   const exact=pr.checks.filter(c=>c.headSha===pr.headSha);
   if (required.size===0 || exact.length===0) reasons.push("No required status checks or no checks recorded for exact head SHA");
