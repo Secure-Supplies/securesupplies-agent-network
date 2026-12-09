@@ -138,6 +138,7 @@ export class SqliteDurableLedger {
       CREATE TABLE IF NOT EXISTS ledger_leases(ns TEXT PRIMARY KEY, epoch INTEGER NOT NULL, owner_id TEXT NOT NULL, expires_at_utc TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS ledger_entries(idempotency_key TEXT PRIMARY KEY, receipt_id TEXT NOT NULL UNIQUE, ns TEXT NOT NULL, workstream TEXT NOT NULL, branch TEXT NOT NULL, commit_sha TEXT NOT NULL, epoch INTEGER NOT NULL, owner_id TEXT NOT NULL, recorded_at_utc TEXT NOT NULL, spend_usd REAL NOT NULL CHECK(spend_usd=0), summary TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS ledger_entries_ns_idx ON ledger_entries(ns, recorded_at_utc);
+      CREATE TABLE IF NOT EXISTS cycle_reports(ns TEXT NOT NULL, report_id TEXT NOT NULL, completed INTEGER NOT NULL, failed INTEGER NOT NULL, aborted INTEGER NOT NULL, unattended INTEGER NOT NULL, recorded_at_utc TEXT NOT NULL, PRIMARY KEY(ns,report_id));
       CREATE TABLE IF NOT EXISTS paired_cycle_receipts(ns TEXT NOT NULL, cycle_index INTEGER NOT NULL, receipt_id TEXT NOT NULL, reviewer_id TEXT NOT NULL, verified_at_utc TEXT NOT NULL, attended INTEGER NOT NULL CHECK(attended IN (0,1)), evidence_json TEXT NOT NULL, PRIMARY KEY(ns,cycle_index), UNIQUE(ns,receipt_id));
       CREATE TABLE IF NOT EXISTS verification_items(ns TEXT NOT NULL, item_number INTEGER NOT NULL, status TEXT NOT NULL, evidence_json TEXT NOT NULL, updated_at_utc TEXT NOT NULL, PRIMARY KEY(ns,item_number));
       CREATE TABLE IF NOT EXISTS delivery_receipts(ns TEXT NOT NULL, channel TEXT NOT NULL, provider_receipt_id TEXT NOT NULL, confirmed_at_utc TEXT NOT NULL, evidence_json TEXT NOT NULL, PRIMARY KEY(ns,channel,provider_receipt_id));
@@ -165,10 +166,13 @@ export class SqliteDurableLedger {
       return receipt;
     });
   }
-  async recordCycleReport(completed:number, failed:number, aborted:number, receipts:readonly PairedCycleReceipt[], verifier:CycleVerifier): Promise<void> {
+  async recordCycleReport(completed:number, failed:number, aborted:number, recordedAtUtc:string, receipts:readonly PairedCycleReceipt[], verifier:CycleVerifier): Promise<void> {
     validateCycleReport(completed,failed,aborted,receipts);
     for (const r of receipts) if (!(await verifier.verify(r))) throw new Error(`UNVERIFIED_CYCLE_RECEIPT:${r.cycleIndex}`);
+    const unattended=receipts.filter(r=>r.attended===false).length;
+    const reportId=computeCanonicalIdempotencyKey({ns:this.namespace,completed,failed,aborted,recordedAtUtc,receiptIds:receipts.map(r=>r.pairedReviewReceiptId)});
     this.db.transactionImmediate(() => {
+      this.db.run("INSERT INTO cycle_reports(ns,report_id,completed,failed,aborted,unattended,recorded_at_utc) VALUES(?,?,?,?,?,?,?)",[this.namespace,reportId,completed,failed,aborted,unattended,recordedAtUtc]);
       for (const r of receipts) this.db.run("INSERT INTO paired_cycle_receipts(ns,cycle_index,receipt_id,reviewer_id,verified_at_utc,attended,evidence_json) VALUES(?,?,?,?,?,?,?)", [this.namespace,r.cycleIndex,r.pairedReviewReceiptId,r.reviewerId,r.verifiedAtUtc,r.attended?1:0,canonical(r.evidence)]);
     });
   }

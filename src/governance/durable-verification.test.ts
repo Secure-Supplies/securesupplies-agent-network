@@ -80,3 +80,22 @@ test("file-backed SQLite survives reopen and immediate transactions roll back at
     db.close();
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });
+
+
+test("independent SQLite connections enforce active lease ownership and epoch fencing", () => {
+  const dir=mkdtempSync(join(tmpdir(),"ssg-lease-"));
+  const file=join(dir,"lease.sqlite");
+  try {
+    const db1=new DatabaseSync(file); const db2=new DatabaseSync(file);
+    const a=new SqliteDurableLedger(new NodeSqliteAdapter(db1));
+    const b=new SqliteDurableLedger(new NodeSqliteAdapter(db2));
+    a.initialize(); b.initialize();
+    const t0="2026-12-09T00:00:00Z";
+    a.acquireLease("worker-a",1,"2026-12-10T00:00:00Z",t0);
+    assert.throws(()=>b.acquireLease("worker-b",2,"2026-12-12T00:00:00Z",t0),/LEASE_ALREADY_HELD/);
+    const t1="2026-12-11T00:00:00Z";
+    b.acquireLease("worker-b",2,"2026-12-12T00:00:00Z",t1);
+    assert.throws(()=>a.recordEntry({workstream:"item-7",branch:"feature/old",commitSha:"old",epoch:1,ownerId:"worker-a",recordedAtUtc:t1,nowUtc:t1,summary:"stale"}),/LEASE_OWNERSHIP_OR_FENCE_FAILURE/);
+    db1.close(); db2.close();
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});
