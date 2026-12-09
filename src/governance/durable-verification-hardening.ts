@@ -121,6 +121,20 @@ export class RouterSafetyLedger {
       return c.cycle_index;
     });
   }
+  recoverAbandonedAttempts(ownerId: string, epoch: number, cutoffUtc: string, nowUtc: string): number {
+    const cutoff=canonicalUtcMs(cutoffUtc), now=canonicalUtcMs(nowUtc);
+    if (cutoff>now) throw new Error("RECOVERY_CUTOFF_IN_FUTURE");
+    return this.db.transactionImmediate(() => {
+      this.assertFence("ws3_durable_harness",ownerId,epoch,nowUtc);
+      const rows=this.db.all<{attempt_id:string}>("SELECT attempt_id FROM router_safety_attempts WHERE status='ATTEMPTED' AND created_at_utc<=?",[cutoffUtc]);
+      for (const row of rows) this.db.run("UPDATE router_safety_attempts SET status='FAILED' WHERE attempt_id=?",[row.attempt_id]);
+      if (rows.length) {
+        this.db.run("UPDATE router_safety_state SET status='FAILED' WHERE workstream='ws3_durable_harness'");
+        this.audit("ws3_durable_harness","ABANDONED_ATTEMPTS_RECOVERED",nowUtc,{count:rows.length});
+      }
+      return rows.length;
+    });
+  }
   recordHarnessAttempt(ownerId: string, epoch: number, attemptId: string, nowUtc: string): void {
     canonicalUtcMs(nowUtc);
     this.db.transactionImmediate(() => {
