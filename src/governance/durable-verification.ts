@@ -13,7 +13,9 @@ export interface SqliteAdapter {
 }
 
 export class NodeSqliteAdapter implements SqliteAdapter {
-  constructor(readonly db: DatabaseSync) {
+  readonly db: DatabaseSync;
+  constructor(db: DatabaseSync) {
+    this.db = db;
     db.exec("PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;");
   }
   exec(sql: string): void { this.db.exec(sql); }
@@ -119,7 +121,9 @@ export function validateCycleReport(completed: number, failed: number, aborted: 
 export interface Lease { epoch: number; ownerId: string; expiresAtUtc: string }
 export class SqliteDurableLedger {
   readonly namespace: string;
-  constructor(readonly db: SqliteAdapter, namespace = "live") {
+  readonly db: SqliteAdapter;
+  constructor(db: SqliteAdapter, namespace = "live") {
+    this.db = db;
     if (!namespace.trim()) throw new Error("NAMESPACE_REQUIRED");
     this.namespace = namespace;
   }
@@ -155,7 +159,7 @@ export class SqliteDurableLedger {
       const existing = this.db.get<{receipt_id:string}>("SELECT receipt_id FROM ledger_entries WHERE idempotency_key=?", [key]);
       if (existing) return existing.receipt_id;
       const receipt = `rcpt_${key}`;
-      this.db.run("INSERT INTO ledger_entries VALUES(?,?,?,?,?,?,?,?,?,?,0,?)", [key,receipt,this.namespace,p.workstream,p.branch,p.commitSha,p.epoch,p.ownerId,p.recordedAtUtc,0,p.summary]);
+      this.db.run("INSERT INTO ledger_entries VALUES(?,?,?,?,?,?,?,?,?,0,?)", [key,receipt,this.namespace,p.workstream,p.branch,p.commitSha,p.epoch,p.ownerId,p.recordedAtUtc,p.summary]);
       return receipt;
     });
   }
