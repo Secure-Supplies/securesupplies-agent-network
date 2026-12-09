@@ -51,7 +51,7 @@ test("SQLite ledger persists entries, receipts and item status; fixture namespac
 
 test("PR readiness is blocked by missing exact-head approval and branch protection", async () => {
   const sha="a".repeat(40);
-  const pr={number:9,state:"open" as const,merged:false,baseRef:"main",baseSha:sha,headSha:sha,changedFiles:["a.ts"],checks:[{id:"1",name:"verify",headSha:sha,status:"completed" as const,conclusion:"success"}],reviews:[],mergeCommitSha:null};
+  const pr={number:9,authorLogin:"author",state:"open" as const,merged:false,baseRef:"main",baseSha:sha,headSha:sha,changedFiles:["a.ts"],checks:[{id:"1",name:"verify",headSha:sha,status:"completed" as const,conclusion:"success"}],reviews:[],mergeCommitSha:null};
   const provider={getMainHeadSha:async()=>sha,getBranchProtection:async()=>({protected:true,requiredApprovingReviews:1,requiredStatusChecks:["verify"],strictUpToDate:true,enforceAdmins:true,allowForcePushes:false,allowDeletions:false,dismissStaleReviews:true}),getPullRequest:async()=>pr,listAllOpenPullRequests:async()=>[pr],isEligibleIndependentReviewer:async()=>true};
   assert.equal((await evaluatePullRequest(9,provider)).disposition,"HOLD");
   assert.equal((await evaluatePullRequest(38,provider)).disposition,"NOT_A_PR_ISSUE");

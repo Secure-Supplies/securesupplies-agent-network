@@ -89,7 +89,7 @@ export function inspectRuntimeGuardrails(
   return { chatgptAutomatedWorkerReady: false, implementationWorkerReady: false, maxSpendUsd: 0, spendUsd: 0, runnerEnvInspected: true, mainBranchProtected: liveMainProtected };
 }
 export function assertRuntimeGuardrails(g: RuntimeGuardrailSnapshot, branch: string): void {
-  if (!g.runnerEnvInspected || !g.mainBranchProtected || g.spendUsd !== 0 || branch === "main") {
+  if (g.chatgptAutomatedWorkerReady !== false || g.implementationWorkerReady !== false || g.maxSpendUsd !== 0 || !g.runnerEnvInspected || !g.mainBranchProtected || g.spendUsd !== 0 || branch === "main") {
     throw new Error("GUARDRAIL_HOLD: inspected zero-spend runtime and protected non-main branch required");
   }
 }
@@ -184,7 +184,7 @@ export interface BranchProtection {
 }
 export interface CheckRun { id:string; name:string; headSha:string; status:"queued"|"in_progress"|"completed"; conclusion:string|null }
 export interface Review { id:string; reviewer:string; state:"APPROVED"|"CHANGES_REQUESTED"|"COMMENTED"|"DISMISSED"; commitSha:string; submittedAtUtc:string }
-export interface PullRequestSnapshot { number:number; state:"open"|"closed"; merged:boolean; baseRef:string; baseSha:string; headSha:string; changedFiles:readonly string[]; checks:readonly CheckRun[]; reviews:readonly Review[]; mergeCommitSha:string|null }
+export interface PullRequestSnapshot { number:number; authorLogin:string; state:"open"|"closed"; merged:boolean; baseRef:string; baseSha:string; headSha:string; changedFiles:readonly string[]; checks:readonly CheckRun[]; reviews:readonly Review[]; mergeCommitSha:string|null }
 export interface GitHubEvidenceProvider {
   getMainHeadSha():Promise<string>;
   getBranchProtection(branch:string):Promise<BranchProtection>;
@@ -204,10 +204,16 @@ export async function evaluatePullRequest(prNumber:number, github:GitHubEvidence
   if (!protection.protected || protection.requiredApprovingReviews<1 || !protection.dismissStaleReviews || !protection.strictUpToDate || protection.allowForcePushes || protection.allowDeletions) reasons.push("Branch protection does not meet required review/security policy");
   const required=new Set(protection.requiredStatusChecks);
   const exact=pr.checks.filter(c=>c.headSha===pr.headSha);
+  if (required.size===0 || exact.length===0) reasons.push("No required status checks or no checks recorded for exact head SHA");
   for (const name of required) if (!exact.some(c=>c.name===name && c.status==="completed" && c.conclusion==="success")) reasons.push(`Required check missing or unsuccessful: ${name}`);
   if (exact.some(c=>c.status!=="completed" || (c.conclusion!=="success" && c.conclusion!=="neutral"))) reasons.push("Head-SHA check runs incomplete or unsuccessful");
+  const latestByReviewer=new Map<string,Review>();
+  for (const r of pr.reviews) {
+    const previous=latestByReviewer.get(r.reviewer);
+    if (!previous || Date.parse(r.submittedAtUtc)>Date.parse(previous.submittedAtUtc)) latestByReviewer.set(r.reviewer,r);
+  }
   let approval=false;
-  for (const r of pr.reviews) if (r.state==="APPROVED" && r.commitSha===pr.headSha && Number.isFinite(Date.parse(r.submittedAtUtc)) && await github.isEligibleIndependentReviewer(r.reviewer)) approval=true;
+  for (const r of latestByReviewer.values()) if (r.reviewer!==pr.authorLogin && r.state==="APPROVED" && r.commitSha===pr.headSha && Number.isFinite(Date.parse(r.submittedAtUtc)) && await github.isEligibleIndependentReviewer(r.reviewer)) approval=true;
   if (!approval) reasons.push("No eligible independent approval on exact head SHA");
   const overlaps=open.filter(o=>o.number!==pr.number && o.state==="open" && !o.merged && o.changedFiles.some(f=>pr.changedFiles.includes(f))).map(o=>o.number);
   if (overlaps.length) reasons.push(`Open PR file overlap: ${overlaps.join(",")}`);

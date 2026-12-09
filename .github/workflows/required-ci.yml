@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - main
-      - feature/required-ci-main
+      - feature/required-ci-main-protection
   workflow_dispatch: {}
 
 permissions:
@@ -30,5 +30,42 @@ jobs:
           node --check scripts/registration-intake.mjs
       - name: Unit tests
         run: |
-          node --test .github/scripts/hf-discovery.test.js scripts/validate-registration.test.mjs scripts/registration-intake.test.mjs
-          node --experimental-strip-types --test src/governance/durable-verification.test.ts
+          node --test .github/scripts/hf-discovery.test.js scripts/validate-registration.test.mjs scripts/registration-intake.test.mjs\n          node --experimental-strip-types --test src/governance/durable-verification.test.ts
+      - name: Public policy regression
+        run: node .github/scripts/public-policy-check.js
+      - name: JSON asset validation
+        run: |
+          node -e "const fs=require('node:fs'); for (const p of ['agent-card.json','.well-known/agent.json','.well-known/agent-card.json','docs/registration.schema.json','network.json','network.schema.json']) JSON.parse(fs.readFileSync(p,'utf8')); if (fs.readFileSync('agent-card.json','utf8') !== fs.readFileSync('.well-known/agent-card.json','utf8')) process.exit(1); console.log('JSON assets valid')"
+      - name: Network directory validation
+        run: node scripts/validate-network-directory.mjs
+
+  v27-python-tests:
+    name: V14/V27/V34/V41/V44/V47/V49/V51/V52/V53/V56/V57 Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Compile V14/V27 modules without bytecode
+        run: |
+          python -c "from pathlib import Path; files=['v27_stream_splitter.py','v14_research_swarm_connector.py','v14_swarm_invite_manager.py']; [compile(Path(p).read_text(encoding='utf-8'), p, 'exec', dont_inherit=True) for p in files]; print('V14/V27 Python syntax valid')"
+      - name: Run V14/V27/V34/V41/V44/V47/V49/V51/V52/V53/V56/V57 adversarial tests
+        run: |
+          python -m pytest -q \
+            test_v27_stream_splitter.py \
+            test_v14_research_swarm_and_invites.py \
+            test_v14_doris_research_connector.py \
+            test_v14_swarm_invite_manager.py \
+            test_v34_adversarial_guards.py \
+            test_v41_splitter_empty_and_malformed.py \
+            test_v44_swarm_invite_batch_cap.py \
+            test_v47_swarm_invite_channels.py \
+            test_v49_research_connector_deduplication.py \
+            test_v51_splitter_contact_route_guards.py \
+            test_v52_splitter_weak_provenance.py \
+            test_v53_splitter_actor_auth_guards.py \
+            test_v56_splitter_region_normalization.py \
+            test_v57_splitter_non_under_review_exclusion.py
