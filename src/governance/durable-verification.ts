@@ -42,6 +42,17 @@ export class NodeSqliteAdapter implements SqliteAdapter {
   }
 }
 
+export function canonicalUtcMs(value: string): number {
+  const seconds=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value);
+  const millis=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value);
+  if (typeof value !== "string" || (!seconds && !millis)) throw new Error("NON_CANONICAL_UTC");
+  const ms=Date.parse(value);
+  const canonical=new Date(ms).toISOString();
+  const expected=seconds?canonical.replace(".000Z","Z"):canonical;
+  if (!Number.isFinite(ms) || expected!==value) throw new Error("INVALID_UTC_CALENDAR_VALUE");
+  return ms;
+}
+
 function canonical(value: unknown, stack = new Set<object>()): string {
   if (value === null) return "null";
   if (typeof value === "string" || typeof value === "boolean") return JSON.stringify(value);
@@ -103,21 +114,22 @@ export interface PairedCycleReceipt {
 export interface CycleVerifier { verify(receipt: PairedCycleReceipt): Promise<boolean> }
 export interface VerificationEvidenceVerifier { verifyItem(itemNumber:number, evidence:readonly {id:string;source:string}[]):Promise<boolean> }
 export interface DeliveryEvidenceVerifier { verifyDelivery(channel:"telegram"|"smtp", evidence:unknown, providerReceiptId:string, confirmedAtUtc:string):Promise<boolean> }
-export function validateCycleReport(completed: number, failed: number, aborted: number, receipts: readonly PairedCycleReceipt[]): void {
+export function validateCycleReport(completed: number, failed: number, aborted: number, receipts: readonly PairedCycleReceipt[], firstCycleIndex = 1): void {
   for (const [name, n] of Object.entries({ completed, failed, aborted })) {
     if (!Number.isSafeInteger(n) || n < 0) throw new Error(`INVALID_COUNTER: ${name}`);
   }
+  if (!Number.isSafeInteger(firstCycleIndex) || firstCycleIndex < 1) throw new Error("INVALID_FIRST_CYCLE_INDEX");
   if (receipts.length !== completed) throw new Error("CYCLE_RECEIPT_COUNT_MISMATCH");
   const ids = new Set<string>();
   const indices = new Set<number>();
   for (const r of receipts) {
-    if (!Number.isSafeInteger(r.cycleIndex) || r.cycleIndex < 1 || r.cycleIndex > completed) throw new Error("INVALID_CYCLE_INDEX");
+    if (!Number.isSafeInteger(r.cycleIndex) || r.cycleIndex < firstCycleIndex || r.cycleIndex >= firstCycleIndex + completed) throw new Error("INVALID_CYCLE_INDEX");
     if (ids.has(r.pairedReviewReceiptId) || !r.pairedReviewReceiptId.trim()) throw new Error("DUPLICATE_OR_EMPTY_RECEIPT_ID");
     if (indices.has(r.cycleIndex)) throw new Error("DUPLICATE_CYCLE_INDEX");
-    if (!r.reviewerId.trim() || !Number.isFinite(Date.parse(r.verifiedAtUtc))) throw new Error("INVALID_REVIEW_METADATA");
+    if (!r.reviewerId.trim()) throw new Error("INVALID_REVIEW_METADATA"); canonicalUtcMs(r.verifiedAtUtc);
     ids.add(r.pairedReviewReceiptId); indices.add(r.cycleIndex);
   }
-  for (let i = 1; i <= completed; i++) if (!indices.has(i)) throw new Error(`MISSING_CYCLE_RECEIPT:${i}`);
+  for (let i = firstCycleIndex; i < firstCycleIndex + completed; i++) if (!indices.has(i)) throw new Error(`MISSING_CYCLE_RECEIPT:${i}`);
 }
 
 export interface Lease { epoch: number; ownerId: string; expiresAtUtc: string }
@@ -145,7 +157,7 @@ export class SqliteDurableLedger {
     `);
   }
   acquireLease(ownerId: string, epoch: number, expiresAtUtc: string, nowUtc: string): Lease {
-    if (!ownerId.trim() || !Number.isSafeInteger(epoch) || epoch < 1 || Date.parse(expiresAtUtc) <= Date.parse(nowUtc)) throw new Error("INVALID_LEASE");
+    if (!ownerId.trim() || !Number.isSafeInteger(epoch) || epoch < 1 || canonicalUtcMs(expiresAtUtc) <= canonicalUtcMs(nowUtc)) throw new Error("INVALID_LEASE");
     return this.db.transactionImmediate(() => {
       const old = this.db.get<{epoch:number;owner_id:string;expires_at_utc:string}>("SELECT epoch,owner_id,expires_at_utc FROM ledger_leases WHERE ns=?", [this.namespace]);
       if (old && Date.parse(old.expires_at_utc) > Date.parse(nowUtc)) throw new Error("LEASE_ALREADY_HELD");
@@ -154,10 +166,24 @@ export class SqliteDurableLedger {
       return { epoch, ownerId, expiresAtUtc };
     });
   }
+  renewLease(ownerId:string, expectedEpoch:number, newExpiryUtc:string, nowUtc:string): Lease {
+    const now=canonicalUtcMs(nowUtc), next=canonicalUtcMs(newExpiryUtc);
+    return this.db.transactionImmediate(() => {
+      const old=this.db.get<{epoch:number;owner_id:string;expires_at_utc:string}>("SELECT epoch,owner_id,expires_at_utc FROM ledger_leases WHERE ns=?",[this.namespace]);
+      if (!old || old.owner_id!==ownerId || old.epoch!==expectedEpoch) throw new Error("STALE_FENCING_TOKEN");
+      const current=canonicalUtcMs(old.expires_at_utc);
+      if (current<=now) throw new Error("EXPIRED_LEASE_REQUIRES_RECLAIM");
+      if (next<=current) throw new Error("LEASE_RENEWAL_MUST_EXTEND");
+      this.db.run("UPDATE ledger_leases SET expires_at_utc=? WHERE ns=?",[newExpiryUtc,this.namespace]);
+      return {epoch:expectedEpoch,ownerId,expiresAtUtc:newExpiryUtc};
+    });
+  }
   recordEntry(p: {workstream:WorkstreamId;branch:string;commitSha:string;epoch:number;ownerId:string;recordedAtUtc:string;nowUtc:string;summary:string}): string {
+    canonicalUtcMs(p.recordedAtUtc); canonicalUtcMs(p.nowUtc);
+    if (!p.branch.startsWith("feature/") || p.branch==="main" || p.branch==="master") throw new Error("GIT_WRITE_BRANCH_FORBIDDEN");
     return this.db.transactionImmediate(() => {
       const l = this.db.get<{epoch:number;owner_id:string;expires_at_utc:string}>("SELECT epoch,owner_id,expires_at_utc FROM ledger_leases WHERE ns=?", [this.namespace]);
-      if (!l || l.epoch !== p.epoch || l.owner_id !== p.ownerId || Date.parse(l.expires_at_utc) <= Date.parse(p.nowUtc)) throw new Error("LEASE_OWNERSHIP_OR_FENCE_FAILURE");
+      if (!l || l.epoch !== p.epoch || l.owner_id !== p.ownerId || canonicalUtcMs(l.expires_at_utc) <= canonicalUtcMs(p.nowUtc)) throw new Error("LEASE_OWNERSHIP_OR_FENCE_FAILURE");
       const key = computeCanonicalIdempotencyKey({ns:this.namespace,...p});
       const existing = this.db.get<{receipt_id:string}>("SELECT receipt_id FROM ledger_entries WHERE idempotency_key=?", [key]);
       if (existing) return existing.receipt_id;
@@ -166,24 +192,25 @@ export class SqliteDurableLedger {
       return receipt;
     });
   }
-  async recordCycleReport(completed:number, failed:number, aborted:number, recordedAtUtc:string, receipts:readonly PairedCycleReceipt[], verifier:CycleVerifier): Promise<void> {
-    validateCycleReport(completed,failed,aborted,receipts);
+  async recordCycleReport(completed:number, failed:number, aborted:number, recordedAtUtc:string, receipts:readonly PairedCycleReceipt[], verifier:CycleVerifier, firstCycleIndex=1): Promise<void> {
+    canonicalUtcMs(recordedAtUtc); validateCycleReport(completed,failed,aborted,receipts,firstCycleIndex);
     for (const r of receipts) if (!(await verifier.verify(r))) throw new Error(`UNVERIFIED_CYCLE_RECEIPT:${r.cycleIndex}`);
     const unattended=receipts.filter(r=>r.attended===false).length;
-    const reportId=computeCanonicalIdempotencyKey({ns:this.namespace,completed,failed,aborted,recordedAtUtc,receiptIds:receipts.map(r=>r.pairedReviewReceiptId)});
+    const reportId=computeCanonicalIdempotencyKey({ns:this.namespace,completed,failed,aborted,recordedAtUtc,firstCycleIndex,receiptIds:receipts.map(r=>r.pairedReviewReceiptId)});
     this.db.transactionImmediate(() => {
       this.db.run("INSERT INTO cycle_reports(ns,report_id,completed,failed,aborted,unattended,recorded_at_utc) VALUES(?,?,?,?,?,?,?)",[this.namespace,reportId,completed,failed,aborted,unattended,recordedAtUtc]);
       for (const r of receipts) this.db.run("INSERT INTO paired_cycle_receipts(ns,cycle_index,receipt_id,reviewer_id,verified_at_utc,attended,evidence_json) VALUES(?,?,?,?,?,?,?)", [this.namespace,r.cycleIndex,r.pairedReviewReceiptId,r.reviewerId,r.verifiedAtUtc,r.attended?1:0,canonical(r.evidence)]);
     });
   }
   async recordVerificationItem(itemNumber:number, evidence:readonly {id:string;source:string}[], updatedAtUtc:string, verifier:VerificationEvidenceVerifier): Promise<VerificationOutcome> {
+    canonicalUtcMs(updatedAtUtc);
     if (!Number.isSafeInteger(itemNumber) || itemNumber < 1 || evidence.length === 0 || evidence.some(e=>!e.id.trim() || !e.source.trim())) throw new Error("INVALID_VERIFICATION_EVIDENCE");
     const status: VerificationOutcome = await verifier.verifyItem(itemNumber,evidence) ? "PASS" : "HOLD";
     this.db.transactionImmediate(() => this.db.run("INSERT INTO verification_items(ns,item_number,status,evidence_json,updated_at_utc) VALUES(?,?,?,?,?) ON CONFLICT(ns,item_number) DO UPDATE SET status=excluded.status,evidence_json=excluded.evidence_json,updated_at_utc=excluded.updated_at_utc", [this.namespace,itemNumber,status,canonical(evidence),updatedAtUtc]));
     return status;
   }
   async recordDelivery(channel:"telegram"|"smtp", evidence:unknown, providerReceiptId:string, confirmedAtUtc:string, verifier:DeliveryEvidenceVerifier): Promise<void> {
-    if (!providerReceiptId.trim() || !Number.isFinite(Date.parse(confirmedAtUtc)) || !(await verifier.verifyDelivery(channel,evidence,providerReceiptId,confirmedAtUtc))) throw new Error("UNVERIFIED_PROVIDER_DELIVERY");
+    if (!providerReceiptId.trim() || (canonicalUtcMs(confirmedAtUtc)<0) || !(await verifier.verifyDelivery(channel,evidence,providerReceiptId,confirmedAtUtc))) throw new Error("UNVERIFIED_PROVIDER_DELIVERY");
     this.db.transactionImmediate(() => this.db.run("INSERT INTO delivery_receipts(ns,channel,provider_receipt_id,confirmed_at_utc,evidence_json) VALUES(?,?,?,?,?)", [this.namespace,channel,providerReceiptId,confirmedAtUtc,canonical(evidence)]));
   }
 }

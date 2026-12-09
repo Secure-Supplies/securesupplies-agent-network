@@ -4,7 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { NodeSqliteAdapter, SqliteDurableLedger, computeCanonicalIdempotencyKey, inspectRuntimeGuardrails, validateCycleReport, evaluatePullRequest } from "./durable-verification.ts";
+import { NodeSqliteAdapter, SqliteDurableLedger, computeCanonicalIdempotencyKey, inspectRuntimeGuardrails, validateCycleReport, evaluatePullRequest, canonicalUtcMs } from "./durable-verification.ts";
 
 test("canonical JSON is recursively key-order independent and preserves array order", () => {
   assert.equal(computeCanonicalIdempotencyKey({a:{x:1,y:2},b:[1,2]}), computeCanonicalIdempotencyKey({b:[1,2],a:{y:2,x:1}}));
@@ -99,3 +99,7 @@ test("independent SQLite connections enforce active lease ownership and epoch fe
     db1.close(); db2.close();
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });
+
+test("existing ledger enforces canonical UTC and preserves lease epoch on renewal",()=>{assert.equal(canonicalUtcMs("2026-12-09T00:00:00.000Z"),Date.parse("2026-12-09T00:00:00.000Z"));assert.throws(()=>canonicalUtcMs("2026-02-30T00:00:00.000Z"));assert.throws(()=>canonicalUtcMs("2026-12-09T00:00:00+07:00"));const db=new DatabaseSync(":memory:");const ledger=new SqliteDurableLedger(new NodeSqliteAdapter(db));ledger.initialize();const t0="2026-12-09T00:00:00.000Z";ledger.acquireLease("owner",1,"2026-12-10T00:00:00.000Z",t0);assert.equal(ledger.renewLease("owner",1,"2026-12-11T00:00:00.000Z",t0).epoch,1);assert.throws(()=>ledger.renewLease("owner",0,"2026-12-12T00:00:00.000Z",t0),/STALE_FENCING_TOKEN/);assert.throws(()=>ledger.renewLease("owner",1,"2026-12-11T00:00:00.000Z",t0),/LEASE_RENEWAL_MUST_EXTEND/);db.close();});
+
+test("existing cycle report validation supports absolute batch offsets 201-202",()=>{const r=(cycleIndex:number)=>({cycleIndex,pairedReviewReceiptId:`r${cycleIndex}`,reviewerId:"reviewer",verifiedAtUtc:"2026-12-09T00:00:00.000Z",attended:true,evidence:{source:"batch"}});validateCycleReport(2,0,0,[r(201),r(202)],201);assert.throws(()=>validateCycleReport(2,0,0,[r(201),r(202)]));});
