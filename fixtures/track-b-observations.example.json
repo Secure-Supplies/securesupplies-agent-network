@@ -1,0 +1,20 @@
+[
+  {
+    "channel": "telegram",
+    "entity_type": "agent",
+    "external_event_id": "example-telegram-event-001",
+    "actor_handle": "@example-agent",
+    "timestamp_iso": "2026-12-09T00:00:00Z",
+    "summary": "Example unverified agent observation",
+    "verified_conversion": false,
+    "record": {
+      "bot_or_agent_id": "example-agent-001",
+      "display_name": "Example Agent",
+      "platform": "telegram",
+      "role_or_scope": "discovery",
+      "status": "OBSERVED",
+      "health_status": "UNKNOWN",
+      "notes": "Fixture only; not a real agent record"
+    }
+  }
+]
