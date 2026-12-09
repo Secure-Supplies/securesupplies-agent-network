@@ -7,6 +7,7 @@ on:
     branches:
       - main
       - feature/required-ci-main-protection
+      - feat/durable-ingestion-fencing
   workflow_dispatch: {}
 
 permissions:
@@ -69,3 +70,20 @@ jobs:
             test_v53_splitter_actor_auth_guards.py \
             test_v56_splitter_region_normalization.py \
             test_v57_splitter_non_under_review_exclusion.py
+
+
+  durable-ingestion-readonly-tests:
+    name: Durable ingestion read-only unittest suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run durable ingestion and read-only adapter tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          SSG_WORKERS_ENABLED: "false"
+          SSG_LIVE_EXECUTION_ENABLED: "false"
+          SSG_MAX_SPEND_USD: "0.00"
+        run: python -m unittest discover -s tests -v
