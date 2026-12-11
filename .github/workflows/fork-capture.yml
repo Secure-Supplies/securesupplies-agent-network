@@ -1,0 +1,85 @@
+name: Fork capture
+
+# Capture a fork as a single, deduped welcome issue. This workflow never
+# checks out fork code, never reads secrets beyond the default token, and
+# does not treat a fork as registration, owner verification, or consent to
+# marketing. Closing the issue is the opt-out.
+on:
+  fork:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: fork-capture-${{ github.event.forkee.owner.login }}
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    name: Welcome fork owner once
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create deduped welcome issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const forkee = context.payload.forkee || {};
+            const owner = forkee.owner || {};
+            const login = String(owner.login || '');
+            const fullName = String(forkee.full_name || '');
+
+            // GitHub logins: alphanumerics and single hyphens, max 39 chars.
+            // Reject anything else before it reaches a title, body, or search.
+            if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(login)) {
+              core.setFailed('Fork event did not contain a valid owner login.');
+              return;
+            }
+            if (owner.type === 'Bot' || login.endsWith('[bot]')) {
+              core.info('Skipping bot fork.');
+              return;
+            }
+            if (!fullName.toLowerCase().startsWith(login.toLowerCase() + '/')) {
+              core.setFailed('Fork full_name does not match its owner login.');
+              return;
+            }
+            if (login.toLowerCase() === context.repo.owner.toLowerCase()) {
+              core.info('Skipping fork owned by the upstream owner.');
+              return;
+            }
+
+            const marker = `<!-- fork-capture:${login.toLowerCase()} -->`;
+            const { data: search } = await github.rest.search.issuesAndPullRequests({
+              q: `repo:${context.repo.owner}/${context.repo.repo} is:issue in:body "${marker}"`,
+              per_page: 1,
+            });
+            if (search.total_count > 0) {
+              core.info(`Welcome issue already exists for ${login}; not creating a duplicate.`);
+              return;
+            }
+
+            const base = `https://github.com/${context.repo.owner}/${context.repo.repo}`;
+            const body = [
+              marker,
+              '',
+              `Thanks for forking this repository, @${login}.`,
+              '',
+              'A fork alone is not registration, owner verification, or consent to marketing.',
+              'If you want to participate, start with the registration and safety guidance:',
+              '',
+              `- [Repository overview and registration](${base}#readme)`,
+              `- [How to join](${base}/blob/main/JOIN.md)`,
+              `- [Safety guidance](${base}/blob/main/docs/safety.md)`,
+              '',
+              'Please do not post passwords, tokens, private keys, or other credentials in issues.',
+              'If this welcome is not useful, close this issue and no further fork welcome will be created for this account.',
+            ].join('\n');
+
+            const { data: issue } = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Welcome, @${login} - next steps after forking`,
+              body,
+            });
+            core.info(`Created welcome issue ${issue.html_url}`);
