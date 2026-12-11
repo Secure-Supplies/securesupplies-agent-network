@@ -45,7 +45,6 @@ jobs:
             --retry-wait-time 2
             --timeout 20
             --accept 200,206,429
-            --exclude-mail
             "README.md" "JOIN.md" "AGENTS.md" "CONTRIBUTING.md"
             "CONTENTS.md" "skill.md" "llms.txt"
             ".github/PULL_REQUEST_TEMPLATE.md"
