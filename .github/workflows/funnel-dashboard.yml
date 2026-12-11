@@ -1,0 +1,36 @@
+name: Funnel dashboard
+
+# Validates funnel reports and renders the dashboard into the run summary.
+# Read-only: nothing is committed, published, or sent anywhere.
+on:
+  pull_request:
+    paths:
+      - "reports/funnel-*.json"
+      - "docs/funnel-report.schema.json"
+      - "scripts/funnel_dashboard.py"
+      - "tests/test_funnel_dashboard.py"
+      - ".github/workflows/funnel-dashboard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: funnel-dashboard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dashboard:
+    name: Validate and render funnel dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run funnel dashboard tests
+        run: python -m unittest tests.test_funnel_dashboard -v
+      - name: Render dashboard to run summary
+        run: |
+          python scripts/funnel_dashboard.py reports/funnel-*.json >> "$GITHUB_STEP_SUMMARY"
