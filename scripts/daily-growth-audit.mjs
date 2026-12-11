@@ -40,19 +40,55 @@ export function classifyRegistrationIssues(issues) {
     realSubmissions: real.length,
     submitted: real.filter((issue) => has(issue, ['registration-submitted'])).length,
     ownerVerified: real.filter((issue) => has(issue, ['registration-verified', 'owner-verified'])).length,
-    activeAgents: real.filter((issue) => has(issue, ['registration-active', 'agent-active'])).length,
+    activeAgents: real.filter((issue) =>
+      has(issue, ['registration-active', 'agent-active']) &&
+      has(issue, ['registration-verified', 'owner-verified']) &&
+      has(issue, ['mission-complete']) &&
+      has(issue, ['unique-link-issued'])
+    ).length,
     needsCorrection: real.filter((issue) => has(issue, ['registration-needs-correction'])).length,
     duplicateReview: real.filter((issue) => has(issue, ['registration-duplicate-review'])).length,
     securityReview: real.filter((issue) => has(issue, ['registration-security-review'])).length,
   }
 }
 
+export function classifyAffiliateInterestIssues(issues) {
+  const isAffiliateInterestIssue = (issue) => {
+    if (issue.pull_request) return false
+    const labels = labelNames(issue).map((label) => label.toLowerCase())
+    const title = (issue.title || '').trim().toLowerCase()
+    return labels.includes('affiliate-interest') || title.startsWith('affiliate interest:') || title.startsWith('affiliate application:')
+  }
+  const applications = (issues || []).filter(isAffiliateInterestIssue)
+  const testSubmissions = applications.filter(isTestSubmission)
+  const real = applications.filter((issue) => !isTestSubmission(issue))
+  const has = (issue, names) => {
+    const labels = labelNames(issue).map((label) => label.toLowerCase())
+    return names.some((name) => labels.includes(name))
+  }
+  return {
+    totalAffiliateInterestIssues: applications.length,
+    testSubmissionsExcluded: testSubmissions.length,
+    realSubmissions: real.length,
+    ownerVerified: real.filter((issue) => has(issue, ['affiliate-owner-verified', 'affiliate-verified'])).length,
+    activeAffiliates: real.filter((issue) =>
+      has(issue, ['affiliate-active']) &&
+      has(issue, ['affiliate-owner-verified', 'affiliate-verified']) &&
+      has(issue, ['mission-complete']) &&
+      has(issue, ['unique-link-issued'])
+    ).length,
+    needsCorrection: real.filter((issue) => has(issue, ['affiliate-needs-correction'])).length,
+  }
+}
+
 function canonicalUrl(value) {
   try {
     const url = new URL(value)
+    url.protocol = url.protocol.toLowerCase()
+    url.hostname = url.hostname.toLowerCase()
     url.hash = ''
     url.search = ''
-    return url.toString().replace(/\/$/, '').toLowerCase()
+    return url.toString().replace(/\/$/, '')
   } catch {
     return ''
   }
@@ -194,17 +230,33 @@ async function getOwnHuggingFaceStats() {
 
 function loadLedger() {
   try {
-    return JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'))
-  } catch {
-    return { candidates: [], invitations: [], responses: [], registrations: [], activations: [], contributions: [] }
+    const parsed = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'))
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { source_status: 'invalid', invitations: null, responses: null, registrations: null, activations: null, contributions: null }
+    }
+    return { ...parsed, source_status: 'present' }
+  } catch (error) {
+    return {
+      source_status: error?.code === 'ENOENT' ? 'missing' : 'invalid',
+      invitations: null,
+      responses: null,
+      registrations: null,
+      activations: null,
+      contributions: null,
+    }
   }
 }
 
-export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace }) {
+export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace, discoveryStatus }) {
   const registrations = classifyRegistrationIssues(issues)
+  const affiliateInterests = classifyAffiliateInterestIssues(issues)
   const uniqueCandidates = dedupeCandidates(candidates)
-  const invitations = Array.isArray(ledger?.invitations) ? ledger.invitations : []
-  const responses = Array.isArray(ledger?.responses) ? ledger.responses : []
+  const ledgerStatus = ledger?.source_status || (
+    Array.isArray(ledger?.invitations) && Array.isArray(ledger?.responses) ? 'present' : 'unverified'
+  )
+  const invitations = Array.isArray(ledger?.invitations) ? ledger.invitations : null
+  const responses = Array.isArray(ledger?.responses) ? ledger.responses : null
+  const discoverySourcesMeasured = Number(discoveryStatus?.github_measured ?? true) + Number(discoveryStatus?.huggingface_measured ?? true)
   const externalActionsPerformed = false
 
   return {
@@ -215,10 +267,13 @@ export function buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggi
     read_only_source_audit: true,
     external_actions_performed: externalActionsPerformed,
     registrations,
+    affiliate_interests: affiliateInterests,
     acquisition: {
-      public_candidates_discovered: uniqueCandidates.length,
-      invitation_records: invitations.length,
-      response_records: responses.length,
+      public_candidates_discovered: discoverySourcesMeasured > 0 ? uniqueCandidates.length : null,
+      discovery_sources_measured: discoverySourcesMeasured,
+      ledger_status: ledgerStatus,
+      invitation_records: invitations === null ? null : invitations.length,
+      response_records: responses === null ? null : responses.length,
       candidates: uniqueCandidates,
     },
     hugging_face: huggingFace,
@@ -259,9 +314,13 @@ export function renderGrowthMarkdown(snapshot) {
     `| Validated / submitted | ${r.submitted} |`,
     `| Human-owner verified | ${r.ownerVerified} |`,
     `| Activated agents | ${r.activeAgents} |`,
-    `| Public candidates discovered | ${a.public_candidates_discovered} |`,
-    `| Invitation records | ${a.invitation_records} |`,
-    `| Response records | ${a.response_records} |`,
+    `| Public candidates discovered | ${a.public_candidates_discovered ?? 'unmeasured'} |`,
+    `| Invitation records | ${a.invitation_records ?? 'unmeasured'} |`,
+    `| Response records | ${a.response_records ?? 'unmeasured'} |`,
+    `| Affiliate-interest submissions | ${snapshot.affiliate_interests.realSubmissions} |`,
+    `| Affiliate-interest test submissions excluded | ${snapshot.affiliate_interests.testSubmissionsExcluded} |`,
+    `| Affiliate owners verified | ${snapshot.affiliate_interests.ownerVerified} |`,
+    `| Active affiliate accounts | ${snapshot.affiliate_interests.activeAffiliates} |`,
  '',
     '## Hugging Face account',
     '',
@@ -307,7 +366,10 @@ async function main() {
   const ledger = loadLedger()
   const huggingFace = await getOwnHuggingFaceStats()
   const dateUtc = new Date().toISOString().slice(0, 10)
-  const snapshot = buildGrowthSnapshot({ dateUtc, issues, candidates, ledger, huggingFace })
+  const snapshot = buildGrowthSnapshot({
+    dateUtc, issues, candidates, ledger, huggingFace,
+    discoveryStatus: { github_measured: Array.isArray(githubResult), huggingface_measured: Array.isArray(hfResult) },
+  })
   snapshot.discovery_errors = {
     github: Array.isArray(githubResult) ? null : githubResult.error,
     huggingface: Array.isArray(hfResult) ? null : hfResult.error,
@@ -327,6 +389,7 @@ async function main() {
   process.stdout.write(JSON.stringify({
     date_utc: dateUtc,
     registration_counts: snapshot.registrations,
+    affiliate_interest_counts: snapshot.affiliate_interests,
     public_candidates_discovered: snapshot.acquisition.public_candidates_discovered,
     invitation_records: snapshot.acquisition.invitation_records,
     response_records: snapshot.acquisition.response_records,
