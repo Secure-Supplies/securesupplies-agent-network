@@ -1,0 +1,61 @@
+name: Clone snapshot
+
+# Best-effort daily snapshot of GitHub's 14-day traffic-clones window,
+# which otherwise rolls off. The snapshot is uploaded as a build artifact;
+# nothing is committed back and no credentials are added or changed. If
+# the default token cannot read traffic data, the run reports that in its
+# summary instead of failing or inventing numbers.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/clone_snapshot.py"
+      - "tests/test_clone_snapshot.py"
+      - ".github/workflows/clone-snapshot.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clone-snapshot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    name: Validate and snapshot clone traffic
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run clone snapshot tests
+        run: python -m unittest tests.test_clone_snapshot -v
+      - name: Capture traffic clones (scheduled and manual runs only)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p reports/clone-snapshots
+          stamp="$(date -u +%Y-%m-%d)"
+          if gh api "repos/${{ github.repository }}/traffic/clones" > /tmp/clones.json; then
+            python scripts/clone_snapshot.py \
+              --input /tmp/clones.json \
+              --repository "${{ github.repository }}" \
+              --output "reports/clone-snapshots/${stamp}.json"
+            echo "Clone snapshot captured for ${stamp}." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Traffic API was not readable with the default token; no snapshot was fabricated and no credentials were changed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload snapshot artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: clone-snapshot-${{ github.run_id }}
+          path: reports/clone-snapshots/*.json
+          if-no-files-found: ignore
+          retention-days: 90
