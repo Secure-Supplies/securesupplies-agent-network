@@ -19,14 +19,24 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v5
+
       - name: Set up Node.js
+        id: setup_node
         uses: actions/setup-node@v5
         with:
           node-version: 24
+
       - name: Verify public network entry points
+        id: public_endpoints
         run: node .github/scripts/public-endpoint-smoke-test.mjs
+
+      # Keep the MCP protocol test independent from the commercial website's
+      # availability. A website 404 must not prevent initialize/tools/list/tools/call
+      # from running; the failed website step still keeps this job red.
       - name: Verify live MCP initialize, tools/list and tools/call
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.setup_node.outcome == 'success' }}
         run: node .github/scripts/mcp-live-smoke-test.mjs
         env:
           MCP_ENDPOINT: https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/
