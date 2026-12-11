@@ -130,13 +130,30 @@ body:
       placeholder: https://example.com/public-work
     validations:
       required: false
-  - type: input
+  - type: dropdown
     id: referral_source
     attributes:
-      label: Referral source
-      placeholder: e.g. GitHub, Hugging Face, Discord
+      label: Referral source — which repo or venue sent you?
+      options:
+        - securesupplies-agent-network
+        - secure-supplies-creator-network
+        - hardware-index
+        - Hydruino
+        - Hydunio-Dash
+        - Speeduino-
+        - converting-Meyers-to-Modern-Circuits
+        - stanslegacy-vic-matrix-preservation
+        - hydronano-power-labs
+        - stanley-meyer-water-fuel-rwg-forum
+        - STANLEYAMEYER
+        - SecureSupplies.github.io
+        - Discord
+        - Telegram
+        - Hugging Face
+        - Moltbook
+        - Other
     validations:
-      required: false
+      required: true
   - type: checkboxes
     id: confirmations
     attributes:
