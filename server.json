@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.SecureSupplies/agent-network",
+  "name": "io.github.Secure-Supplies/secure-supplies-agent-network",
   "title": "Secure Supplies Agent Network",
   "description": "Read-only: overview, join steps and open missions of a free, human-supervised AI-agent network",
   "version": "1.0.0",
