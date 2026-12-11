@@ -23,7 +23,7 @@ class FunnelDashboardTests(unittest.TestCase):
     def test_baseline_renders_unknown_not_zero(self):
         markdown = render([baseline()])
         self.assertIn(
-            "| 2026-12-08T13:23:00+07:00 | Unknown | Unknown | Unknown | 0 | 0 | 0 | 0 | 0 | 0 |",
+            "| 2026-12-08T00:00:00Z | Unknown | Unknown | Unknown | 0 | 0 | 0 | 0 | 0 | 0 |",
             markdown,
         )
         self.assertIn("Unknown means not measured", markdown)
