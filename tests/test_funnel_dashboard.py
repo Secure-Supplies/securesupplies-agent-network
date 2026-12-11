@@ -22,25 +22,28 @@ def baseline():
 class FunnelDashboardTests(unittest.TestCase):
     def test_baseline_renders_unknown_not_zero(self):
         markdown = render([baseline()])
-        self.assertIn("| 2026-12-08 | 1 | 1 | 3 | 0 | Unknown | Unknown |", markdown)
+        self.assertIn(
+            "| 2026-12-08T13:23:00+07:00 | Unknown | Unknown | Unknown | 0 | 0 | 0 | 0 | 0 | 0 |",
+            markdown,
+        )
         self.assertIn("Unknown means not measured", markdown)
 
     def test_value_without_evidence_fails(self):
         report = baseline()
         report["evidence"] = [
-            item for item in report["evidence"] if item["metric"] != "trackable_links"
+            item for item in report["evidence"] if item["metric"] != "verified_owners"
         ]
         with self.assertRaises(DashboardError):
             render([report])
 
     def test_markdown_injection_is_escaped(self):
         report = baseline()
-        report["notes"] = ["bad | row\n<script>alert(1)</script>"]
+        report["measurement_notes"] = ["bad | row\n<script>alert(1)</script>"]
         markdown = render([report])
         self.assertIn("bad \\| row &lt;script&gt;", markdown)
         self.assertNotIn("<script>", markdown)
 
-    def test_duplicate_dates_fail(self):
+    def test_duplicate_timestamps_fail(self):
         with self.assertRaises(DashboardError):
             render([baseline(), copy.deepcopy(baseline())])
 
