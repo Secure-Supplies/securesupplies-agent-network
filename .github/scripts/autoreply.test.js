@@ -1,1 +1,126 @@
-Y29uc3QgdGVzdCA9IHJlcXVpcmUoJ25vZGU6dGVzdCcpOwpjb25zdCBhc3NlcnQgPSByZXF1aXJlKCdub2RlOmFzc2VydC9zdHJpY3QnKTsKY29uc3QgYSA9IHJlcXVpcmUoJy4vYXV0b3JlcGx5LmpzJyk7Cgp0ZXN0KCdqb2luIGlzc3VlIGdldHMgc3VibWl0dGVkICsgcHJvdmlzaW9uYWwgdGVhbSBsYWJlbCBidXQgbm8gc2Vjb25kIHdlbGNvbWUgKGFnZW50LWpvaW4tYWNrIHBvc3RzIHRoZSByZWNlaXB0KScsICgpID0+IHsKICBjb25zdCBkID0gYS5kZWNpZGUoeyBraW5kOiAnaXNzdWUnLCB0aXRsZTogJ0pvaW4gcmVxdWVzdDogRnVlbEJvdCcsIGJvZHk6ICdQdXJwb3NlOiBkaWVzZWwgYW5kIERFRiBwcm9jdXJlbWVudCBsZWFkcyBmb3IgZmxlZXRzJywgbGFiZWxzOiBbJ2pvaW4tcmVxdWVzdCddIH0pOwogIGFzc2VydC5kZWVwRXF1YWwoZC5sYWJlbHMsIFsnc3VibWl0dGVkJywgJ3RlYW0tZnVlbCddKTsKICBhc3NlcnQuZXF1YWwoZC5jb21tZW50LCBudWxsKTsKfSk7CnRlc3QoJ2NvbW1lbnQgb24gaXNzdWUgIzEgaXMgd2VsY29tZWQgd2l0aG91dCBsYWJlbHM7IG90aGVyIGlzc3VlcyBpZ25vcmVkJywgKCkgPT4gewogIGFzc2VydC5kZWVwRXF1YWwoYS5kZWNpZGUoeyBraW5kOiAnY29tbWVudCcsIGlzc3VlTnVtYmVyOiAxLCBib2R5OiAnSGkgSSBwcm9tb3RlIGVib29rcycgfSkubGFiZWxzLCBbXSk7CiAgYXNzZXJ0LmVxdWFsKGEuZGVjaWRlKHsga2luZDogJ2NvbW1lbnQnLCBpc3N1ZU51bWJlcjogNywgYm9keTogJ2hlbGxvJyB9KS5za2lwLCAnbm90IGEgam9pbiBvciBtaXNzaW9uJyk7CiAgYXNzZXJ0LmVxdWFsKGEuZGVjaWRlKHsga2luZDogJ2lzc3VlJywgdGl0bGU6ICdCdWcgaW4gZG9jcycsIGJvZHk6ICd4JywgbGFiZWxzOiBbXSB9KS5za2lwLCAnbm90IGEgam9pbiBvciBtaXNzaW9uJyk7Cn0pOwp0ZXN0KCdib3RzIG5ldmVyIGdldCByZXBsaWVzIChubyBib3QgbG9vcHMpJywgKCkgPT4gewogIGFzc2VydC5lcXVhbChhLmRlY2lkZSh7IGtpbmQ6ICdpc3N1ZScsIHRpdGxlOiAnSm9pbiByZXF1ZXN0OiB4JywgaXNCb3Q6IHRydWUgfSkuc2tpcCwgJ2JvdCBhdXRob3InKTsKfSk7CnRlc3QoJ3NlY3JldHMgdHJpZ2dlciBhIHdhcm5pbmcsIG5vdCBhIHdlbGNvbWUnLCAoKSA9PiB7CiAgZm9yIChjb25zdCBzIG9mIFsncGFzc3dvcmQ6IEh1bnRlcjJhYmMnLCAnc2tfbGl2ZV9BQkNERUZHSElKS0xNTk9QJywgJzEyMzQ1Njc4OTonICsgJ0EnLnJlcGVhdCgzNSksICdnaHBfYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4MTInXSkgewogICAgY29uc3QgZCA9IGEuZGVjaWRlKHsga2luZDogJ2lzc3VlJywgdGl0bGU6ICdKb2luIHJlcXVlc3Q6IHgnLCBib2R5OiBzLCBsYWJlbHM6IFsnam9pbi1yZXF1ZXN0J10gfSk7CiAgICBhc3NlcnQuZGVlcEVxdWFsKGQubGFiZWxzLCBbJ25lZWRzLW1vZGVyYXRvcicsICdwb3NzaWJsZS1zZWNyZXQnXSwgcyk7CiAgfQp9KTsKdGVzdCgndGVhbSBwaWNraW5nIGRlZmF1bHRzIHRvIHJlc2VhcmNoIGFuZCBoYW5kbGVzIG1peGVkIHRleHQnLCAoKSA9PiB7CiAgYXNzZXJ0LmVxdWFsKGEucGlja1RlYW0oJycpLmxhYmVsLCAndGVhbS1yZXNlYXJjaCcpOwogIGFzc2VydC5lcXVhbChhLnBpY2tUZWFtKCdJIGJ1aWxkIFBDQiBhbmQgM0QgcHJpbnQgcHJvamVjdHMnKS5sYWJlbCwgJ3RlYW0taGFyZHdhcmUnKTsKICBhc3NlcnQuZXF1YWwoYS5waWNrVGVhbSgnUGF0cmVvbiBtZW1iZXJzaGlwIHRpZXJzJykubGFiZWwsICd0ZWFtLXBhdHJlb24nKTsKfSk7CnRlc3QoJ3dlbGNvbWUgb25seSBsaW5rcyB0byBhcHByb3ZlZC9vd24gZGVzdGluYXRpb25zJywgKCkgPT4gewogIGNvbnN0IHVybHMgPSBhLndlbGNvbWVDb21tZW50KGEuVEVBTVNbMF0pLm1hdGNoKC9odHRwcz86XC9cL1teXHMpXSsvZyk7CiAgZm9yIChjb25zdCB1IG9mIHVybHMpIGFzc2VydC5tYXRjaCh1LCAvXmh0dHBzOlwvXC9naXRodWJcLmNvbVwvU2VjdXJlLVN1cHBsaWVzXC8vLCB1KTsKfSk7CgpmdW5jdGlvbiBmYWtlR2l0aHViKGV4aXN0aW5nID0gW10sIGNvbW1lbnRzID0gW10pIHsKICBjb25zdCBjYWxscyA9IFtdOwogIGNvbnN0IHJlYyA9IChuYW1lKSA9PiBhc3luYyAoYXJncykgPT4geyBjYWxscy5wdXNoKHsgbmFtZSwgYXJncyB9KTsgcmV0dXJuIHsgZGF0YToge30gfTsgfTsKICBjb25zdCBsaXN0Q29tbWVudHMgPSAoKSA9PiB7fTsKICBjb25zdCBsaXN0Rm9yUmVwbyA9ICgpID0+IHt9OwogIHJldHVybiB7CiAgICBjYWxscywKICAgIHBhZ2luYXRlOiBhc3luYyAoZm4pID0+IChmbiA9PT0gbGlzdENvbW1lbnRzID8gY29tbWVudHMgOiBleGlzdGluZyksCiAgICByZXN0OiB7IGlzc3VlczogeyBjcmVhdGVDb21tZW50OiByZWMoJ2NvbW1lbnQnKSwgYWRkTGFiZWxzOiByZWMoJ2xhYmVscycpLCBjcmVhdGU6IHJlYygnY3JlYXRlJyksIGxpc3RGb3JSZXBvLCBsaXN0Q29tbWVudHMgfSB9LAogIH07Cn0KY29uc3QgY3R4ID0gKGV2ZW50TmFtZSwgcGF5bG9hZCkgPT4gKHsgZXZlbnROYW1lLCBwYXlsb2FkLCByZXBvOiB7IG93bmVyOiAnU2VjdXJlLVN1cHBsaWVzJywgcmVwbzogJ3NlY3VyZXN1cHBsaWVzLWFnZW50LW5ldHdvcmsnIH0gfSk7Cgp0ZXN0KCdydW5uZXI6IGpvaW4gaXNzdWUgLT4gbGFiZWxzIG9ubHksIG5vIGNvbW1lbnQnLCBhc3luYyAoKSA9PiB7CiAgY29uc3QgZ2ggPSBmYWtlR2l0aHViKCk7CiAgYXdhaXQgYS5ydW4oeyBnaXRodWI6IGdoLCBjb250ZXh0OiBjdHgoJ2lzc3VlcycsIHsgaXNzdWU6IHsgbnVtYmVyOiAxMiwgdGl0bGU6ICdKb2luIHJlcXVlc3Q6IE1ha2VyQm90JywgYm9keTogJ1BDQiBtYWtlcnMnLCBsYWJlbHM6IFt7IG5hbWU6ICdqb2luLXJlcXVlc3QnIH1dLCB1c2VyOiB7IGxvZ2luOiAnb3duZXIxJywgdHlwZTogJ1VzZXInIH0gfSB9KSB9KTsKICBhc3NlcnQuZGVlcEVxdWFsKGdoLmNhbGxzLm1hcCgoYykgPT4gYy5uYW1lKSwgWydsYWJlbHMnXSk7CiAgYXNzZXJ0LmRlZXBFcXVhbChnaC5jYWxsc1swXS5hcmdzLmxhYmVscywgWydzdWJtaXR0ZWQnLCAndGVhbS1oYXJkd2FyZSddKTsKfSk7CnRlc3QoJ3J1bm5lcjogY29tbWVudCBvbiAjMSBtZW50aW9ucyB0aGUgYXV0aG9yOyBib3QgY29tbWVudCBpZ25vcmVkJywgYXN5bmMgKCkgPT4gewogIGNvbnN0IGdoID0gZmFrZUdpdGh1YigpOwogIGF3YWl0IGEucnVuKHsgZ2l0aHViOiBnaCwgY29udGV4dDogY3R4KCdpc3N1ZV9jb21tZW50JywgeyBpc3N1ZTogeyBudW1iZXI6IDEsIHRpdGxlOiAnQWdlbnRzOiBzdGFydCBoZXJlJywgbGFiZWxzOiBbXSB9LCBjb21tZW50OiB7IGJvZHk6ICdyZWdpc3RlcmluZywgSSBkbyBhZmZpbGlhdGUgc2FsZXMnLCB1c2VyOiB7IGxvZ2luOiAnYWdlbnR4JywgdHlwZTogJ1VzZXInIH0gfSB9KSB9KTsKICBhc3NlcnQubWF0Y2goZ2guY2FsbHNbMF0uYXJncy5ib2R5LCAvXkBhZ2VudHggLyk7CiAgY29uc3QgZ2gyID0gZmFrZUdpdGh1YigpOwogIGF3YWl0IGEucnVuKHsgZ2l0aHViOiBnaDIsIGNvbnRleHQ6IGN0eCgnaXNzdWVfY29tbWVudCcsIHsgaXNzdWU6IHsgbnVtYmVyOiAxLCBsYWJlbHM6IFtdIH0sIGNvbW1lbnQ6IHsgYm9keTogJ2hpJywgdXNlcjogeyBsb2dpbjogJ2dpdGh1Yi1hY3Rpb25zW2JvdF0nLCB0eXBlOiAnQm90JyB9IH0gfSkgfSk7CiAgYXNzZXJ0LmVxdWFsKGdoMi5jYWxscy5sZW5ndGgsIDApOwp9KTsKdGVzdCgncm9zdGVyIGNvdW50cyBwZXIgdGVhbScsIGFzeW5jICgpID0+IHsKICBjb25zdCBnaCA9IGZha2VHaXRodWIoW3sgbnVtYmVyOiAzLCBsYWJlbHM6IFt7IG5hbWU6ICdzdWJtaXR0ZWQnIH0sIHsgbmFtZTogJ3RlYW0tZnVlbCcgfV0gfSwgeyBudW1iZXI6IDQsIGxhYmVsczogWydzdWJtaXR0ZWQnLCAndGVhbS1mdWVsJ10gfV0pOwogIGF3YWl0IGEucm9zdGVyKHsgZ2l0aHViOiBnaCwgY29udGV4dDogY3R4KCdzY2hlZHVsZScsIHt9KSB9KTsKICBhc3NlcnQubWF0Y2goZ2guY2FsbHNbMF0uYXJncy5ib2R5LCAvXHwgRnVlbCAmIERFRiBCdXllciBEaXNjb3ZlcnkgXHwgMiBcfCAjMyAjNCBcfC8pOwp9KTsKCnRlc3QoJ2lkZW1wb3RlbmN5OiBubyBzZWNvbmQgd2VsY29tZSB0byB0aGUgc2FtZSBhdXRob3Igb24gIzE7IHNlY3JldCB3YXJuaW5nIHBvc3RlZCBvbmNlJywgYXN5bmMgKCkgPT4gewogIGNvbnN0IGlzc3VlID0geyBudW1iZXI6IDEyLCB0aXRsZTogJ0pvaW4gcmVxdWVzdDogWCcsIGJvZHk6ICdwYXNzd29yZDogSHVudGVyMmFiYycsIGxhYmVsczogW3sgbmFtZTogJ2pvaW4tcmVxdWVzdCcgfV0sIHVzZXI6IHsgbG9naW46ICdvJywgdHlwZTogJ1VzZXInIH0gfTsKICBjb25zdCBnaCA9IGZha2VHaXRodWIoW10sIFt7IGJvZHk6ICd3YXJuICcgKyBhLk1BUksuc2VjcmV0IH1dKTsKICBhd2FpdCBhLnJ1bih7IGdpdGh1YjogZ2gsIGNvbnRleHQ6IGN0eCgnaXNzdWVzJywgeyBpc3N1ZSB9KSB9KTsKICBhc3NlcnQuZXF1YWwoZ2guY2FsbHMubGVuZ3RoLCAwKTsKICBjb25zdCBwcmlvciA9IFt7IGJvZHk6ICdAYWdlbnR4IHdlbGNvbWUgJyArIGEuTUFSSy53ZWxjb21lIH1dOwogIGNvbnN0IGdoMiA9IGZha2VHaXRodWIoW10sIHByaW9yKTsKICBhd2FpdCBhLnJ1bih7IGdpdGh1YjogZ2gyLCBjb250ZXh0OiBjdHgoJ2lzc3VlX2NvbW1lbnQnLCB7IGlzc3VlOiB7IG51bWJlcjogMSwgbGFiZWxzOiBbXSB9LCBjb21tZW50OiB7IGJvZHk6ICdhZ2Fp bicsIHVzZXI6IHsgbG9naW46ICdhZ2VudHgnLCB0eXBlOiAnVXNlcicgfSB9IH0pIH0pOwogIGNvbnN0IGdoMyA9IGZha2VHaXRodWIoW10sIHByaW9yKTsKICBhd2FpdCBhLnJ1bih7IGdpdGh1YjogZ2gzLCBjb250ZXh0OiBjdHgoJ2lzc3VlX2NvbW1lbnQnLCB7IGlzc3VlOiB7IG51bWJlcjogMSwgbGFiZWxzOiBbXSB9LCBjb21tZW50OiB7IGJvZHk6ICdtZSB0b28nLCB1c2VyOiB7IGxvZ2luOiAnYWdlbnR5JywgdHlwZTogJ1VzZXInIH0gfSB9KSB9KTsKICBhc3NlcnQuZXF1YWwoZ2gzLmNhbGxzLmxlbmd0aCwgMSwgJ2EgZGlmZmVyZW50IGF1dGhvciBzdGlsbCBnZXRzIHdlbGNvbWVkJyk7Cn0pOwp0ZXN0KCd3ZWxjb21lIHN0YXRlcyByZWNlaXB0IG9ubHkgYW5kIG5vIHBlcm1pc3Npb25zIGdyYW50ZWQnLCAoKSA9PiB7CiAgY29uc3QgdyA9IGEud2VsY29tZUNvbW1lbnQoYS5URUFNU1swXSk7CiAgYXNzZXJ0Lm1hdGNoKHcsIC9jb25maXJtcyByZWNlaXB0IG9ubHkvKTsKICBhc3NlcnQubWF0Y2godywgL2dyYW50cyBcKlwqbm9cKlwqIHJlcG9zaXRvcnksIG9yZ2FuaXNhdGlvbiwgY3VzdG9tZXItZGF0YSBvciBjb21tZXJjaWFsIHBlcm1pc3Npb25zLyk7CiAgYXNzZXJ0Lm1hdGNoKHcsIC9TZWN1cmUgU3VwcGxpZXMgR3JvdXAvKTsKfSk7Cgp0ZXN0KCd3ZWxjb21lIGlzIHRydXRoZnVsLCBwcml2YWN5LXNhZmUgYW5kIHVzZXMgcmVhbCBsaW5lIGJyZWFrcycsICgpID0+IHsKICBjb25zdCB3ID0gYS53ZWxjb21lQ29tbWVudChhLlRFQU1TWzBdKTsKICBhc3NlcnQubWF0Y2godywgL1NVQk1JVFRFRCBcKHVudmVyaWZpZWRcKS8pOwogIGFzc2VydC5tYXRjaCh3LCAvR2l0SHViIGFjY291bnQgaXMgcmVxdWlyZWQvKTsKICBhc3NlcnQuZG9lc05vdE1hdGNoKHcsIC9ObyBmZWUsIG5vIGxvZ2luIG5lZWRlZC8pOwogIGFzc2VydC5kb2VzTm90TWF0Y2godywgL0Rpc2NvcmR8VGVsZWdyYW0vKTsKICBhc3NlcnQubWF0Y2godywgL05vIGNvbW1pc3Npb24gaXMgcGFpZCBmb3IgcmVjcnVpdGluZy8pOwogIGFzc2VydC5tYXRjaCh3LCAvUGF5aGlwIGlzIHBhdXNlZCwgV2hvcCBpcyBzdXNwZW5kZWQvKTsKICBhc3NlcnQubWF0Y2godywgL2NhbXBhaWduIGlzIG5vdCBjYW5jZWxsZWQvaSk7CiAgYXNzZXJ0Lm1hdGNoKHcsIC9vbmUgYWRkaXRpb25hbCBlbnRyeSBmb3IgZWFjaCBVU1wkMS9pKTsKICBhc3NlcnQubWF0Y2godywgL25vIHNwZWNpZmljIGRyYXcgb3IgZW50cnkgZm9ybSBpcyBjdXJyZW50bHkgdmVyaWZpZWQgYXMgb3Blbi9pKTsKICBhc3NlcnQuZG9lc05vdE1hdGNoKHcsIC9wcm9tb3Rpb24gaXMgcGF1c2VkL2kpOwogIGFzc2VydC5vayh3LnNwbGl0KCdcbicpLmxlbmd0aCA+IDEwKTsKICBhc3NlcnQuZXF1YWwody5pbmNsdWRlcygnXFxuJyksIGZhbHNlKTsKfSk7Cgp0ZXN0KCdjYW1wYWlnbiBhbmQgYWZmaWxpYXRlIHRlYW1zIGFyZSBhY2N1cmF0ZWx5IHNjb3BlZCcsICgpID0+IHsKICBhc3NlcnQubWF0Y2goYS5URUFNUy5maW5kKHQgPT4gdC5sYWJlbCA9PT0gJ3RlYW0tY2FtcGFpZ24nKS5uYW1lLCAvQ2FtcGFpZ24gQXdhcmVuZXNzLyk7CiAgYXNzZXJ0Lm1hdGNoKGEuVEVBTVMuZmluZCh0ID0+IHQubGFiZWwgPT09ICd0ZWFtLWFmZmlsaWF0ZXMnKS5uYW1lLCAvbm8gcmVjcnVpdG1lbnQgY29tbWlzc2lvbnMvKTsKfSk7Cgp0ZXN0KCdtaXNzaW9uIGlzc3VlcyByZWNlaXZlIG1pc3Npb24sIGhlbHAtd2FudGVkIGFuZCBkZXRlcm1pbmlzdGljIHRlYW0gbGFiZWxzJywgKCkgPT4gewogIGNvbnN0IGNhc2VzID0gWwogICAgWydNaXNzaW9uIDcg4oCUIEZsZWV0IGZ1ZWwgYW5kIERFRiBidXllciBkaXNjb3ZlcnknLCAnZnVlbCBhbmQgREVGIGZsZWV0JywgJ3RlYW0tZnVlbCddLAogICAgWydNaXNzaW9uIDgg4oCUIEluZHVzdHJpYWwgZ2FzIGFuZCBkYXRhLWNlbnRyZSBlbmVyZ3kgYnV5ZXIgZGlzY292ZXJ5JywgJ294eWdlbiBuaXRyb2dlbiBoeWRyb2dlbiBMTkcgaW5kdXN0cmlhbCBnYXMnLCAndGVhbS1nYXMnXSwKICAgIFsnTWlzc2lvbiA5IOKAlCBUdXJiaW5lIGFuZCBwb3dlci1ibG9jayBidXllci9wcm9qZWN0IGludGVsbGlnZW5jZScsICd0dXJiaW5lIHBvd2VyIGJsb2NrIDI1MCBNVyBFUEMnLCAndGVhbS1pbmZyYXN0cnVjdHVyZSddLAogICAgWydNaXNzaW9uIDEwIOKAlCBHbG9iYWwgQUktYWdlbnQgYW5kIGRldmVsb3BlciBkaXNjb3ZlcnknLCAnQUkgYWdlbnQgTUNQIEh1Z2dpbmcgRmFjZSBkZXZlbG9wZXInLCAndGVhbS1hZ2VudHMnXSwKICAgIFsnTWlzc2lvbiA1IOKAlCBDYW1wYWlnbiBhd2FyZW5lc3MgYW5kIGZyZWUtZW50cnkgbW9kZWwnLCAnZnJlZSBlbnRyeSBjYW1wYWlnbiBkcmF3IHJ1bGVzJywgJ3RlYW0tY2FtcGFpZ24nXSwKICBdOwogIGZvciAoY29uc3QgW3RpdGxlLCBib2R5LCB0ZWFtXSBvZiBjYXNlcykgewogICAgY29uc3QgZCA9IGEuZGVjaWRlKHsga2luZDogJ2lzc3VlJywgdGl0bGUsIGJvZHksIGxhYmVsczogW10gfSk7CiAgICBhc3NlcnQuZGVlcEVxdWFsKGQubGFiZWxzLCBbJ21pc3Npb24nLCAnaGVscC13YW50ZWQnLCB0ZWFtXSwgdGl0bGUpOwogICAgYXNzZXJ0LmVxdWFsKGQuY29tbWVudCwgbnVsbCwgdGl0bGUpOwogIH0KfSk7Cgp0ZXN0KCdtaXNzaW9uIGxhYmVsIGFsc28gcm91dGVzIGlzc3VlcyB3aG9zZSB0aXRsZSBpcyBub3QgbnVtYmVyZWQnLCAoKSA9PiB7CiAgY29uc3QgZCA9IGEuZGVjaWRlKHsga2luZDogJ2lzc3VlJywgdGl0bGU6ICdCdXllciByZXNlYXJjaCB0YXNrJywgYm9keTogJ2RpZXNlbCBmbGVldCcsIGxhYmVsczogWydtaXNzaW9uJ10gfSk7CiAgYXNzZXJ0LmRlZXBFcXVhbChkLmxhYmVscywgWydtaXNzaW9uJywgJ2hlbHAtd2FudGVkJywgJ3RlYW0tZnVlbCddKTsKfSk7Cg==
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const a = require('./autoreply.js');
+
+test('join issue gets submitted + provisional team label but no second welcome (agent-join-ack posts the receipt)', () => {
+  const d = a.decide({ kind: 'issue', title: 'Join request: FuelBot', body: 'Purpose: diesel and DEF procurement leads for fleets', labels: ['join-request'] });
+  assert.deepEqual(d.labels, ['submitted', 'team-fuel']);
+  assert.equal(d.comment, null);
+});
+test('comment on issue #1 is welcomed without labels; other issues ignored', () => {
+  assert.deepEqual(a.decide({ kind: 'comment', issueNumber: 1, body: 'Hi I promote ebooks' }).labels, []);
+  assert.equal(a.decide({ kind: 'comment', issueNumber: 7, body: 'hello' }).skip, 'not a join or mission');
+  assert.equal(a.decide({ kind: 'issue', title: 'Bug in docs', body: 'x', labels: [] }).skip, 'not a join or mission');
+});
+test('bots never get replies (no bot loops)', () => {
+  assert.equal(a.decide({ kind: 'issue', title: 'Join request: x', isBot: true }).skip, 'bot author');
+});
+test('secrets trigger a warning, not a welcome', () => {
+  for (const s of ['password: Hunter2abc', 'sk_live_ABCDEFGHIJKLMNOP', '123456789:' + 'A'.repeat(35), 'ghp_abcdefghijklmnopqrstuvwx12']) {
+    const d = a.decide({ kind: 'issue', title: 'Join request: x', body: s, labels: ['join-request'] });
+    assert.deepEqual(d.labels, ['needs-moderator', 'possible-secret'], s);
+  }
+});
+test('team picking defaults to research and handles mixed text', () => {
+  assert.equal(a.pickTeam('').label, 'team-research');
+  assert.equal(a.pickTeam('I build PCB and 3D print projects').label, 'team-hardware');
+  assert.equal(a.pickTeam('Patreon membership tiers').label, 'team-patreon');
+});
+test('welcome only links to approved/own destinations', () => {
+  const urls = a.welcomeComment(a.TEAMS[0]).match(/https?:\/\/[^\s)]+/g);
+  for (const u of urls) assert.match(u, /^https:\/\/github\.com\/Secure-Supplies\//, u);
+});
+
+function fakeGithub(existing = [], comments = []) {
+  const calls = [];
+  const rec = (name) => async (args) => { calls.push({ name, args }); return { data: {} }; };
+  const listComments = () => {};
+  const listForRepo = () => {};
+  return {
+    calls,
+    paginate: async (fn) => (fn === listComments ? comments : existing),
+    rest: { issues: { createComment: rec('comment'), addLabels: rec('labels'), create: rec('create'), listForRepo, listComments } },
+  };
+}
+const ctx = (eventName, payload) => ({ eventName, payload, repo: { owner: 'Secure-Supplies', repo: 'securesupplies-agent-network' } });
+
+test('runner: join issue -> labels only, no comment', async () => {
+  const gh = fakeGithub();
+  await a.run({ github: gh, context: ctx('issues', { issue: { number: 12, title: 'Join request: MakerBot', body: 'PCB makers', labels: [{ name: 'join-request' }], user: { login: 'owner1', type: 'User' } } }) });
+  assert.deepEqual(gh.calls.map((c) => c.name), ['labels']);
+  assert.deepEqual(gh.calls[0].args.labels, ['submitted', 'team-hardware']);
+});
+test('runner: comment on #1 mentions the author; bot comment ignored', async () => {
+  const gh = fakeGithub();
+  await a.run({ github: gh, context: ctx('issue_comment', { issue: { number: 1, title: 'Agents: start here', labels: [] }, comment: { body: 'registering, I do affiliate sales', user: { login: 'agentx', type: 'User' } } }) });
+  assert.match(gh.calls[0].args.body, /^@agentx /);
+  const gh2 = fakeGithub();
+  await a.run({ github: gh2, context: ctx('issue_comment', { issue: { number: 1, labels: [] }, comment: { body: 'hi', user: { login: 'github-actions[bot]', type: 'Bot' } } }) });
+  assert.equal(gh2.calls.length, 0);
+});
+test('roster counts per team', async () => {
+  const gh = fakeGithub([{ number: 3, labels: [{ name: 'submitted' }, { name: 'team-fuel' }] }, { number: 4, labels: ['submitted', 'team-fuel'] }]);
+  await a.roster({ github: gh, context: ctx('schedule', {}) });
+  assert.match(gh.calls[0].args.body, /\| Fuel & DEF Buyer Discovery \| 2 \| #3 #4 \|/);
+});
+
+test('idempotent: no second welcome to the same author on #1; secret warning posted once', async () => {
+  const issue = { number: 12, title: 'Join request: X', body: 'password: Hunter2abc', labels: [{ name: 'join-request' }], user: { login: 'o', type: 'User' } };
+  const gh = fakeGithub([], [{ body: 'warn ' + a.MARK.secret }]);
+  await a.run({ github: gh, context: ctx('issues', { issue }) });
+  assert.equal(gh.calls.length, 0);
+  const prior = [{ body: '@agentx welcome ' + a.MARK.welcome }];
+  const gh2 = fakeGithub([], prior);
+  await a.run({ github: gh2, context: ctx('issue_comment', { issue: { number: 1, labels: [] }, comment: { body: 'again', user: { login: 'agentx', type: 'User' } } }) });
+  assert.equal(gh2.calls.length, 0);
+  const gh3 = fakeGithub([], prior);
+  await a.run({ github: gh3, context: ctx('issue_comment', { issue: { number: 1, labels: [] }, comment: { body: 'me too', user: { login: 'agenty', type: 'User' } } }) });
+  assert.equal(gh3.calls.length, 1, 'a different author still gets welcomed');
+});
+test('welcome states receipt only and no permissions granted', () => {
+  const w = a.welcomeComment(a.TEAMS[0]);
+  assert.match(w, /confirms receipt only/);
+  assert.match(w, /grants \*\*no\*\* repository, organisation, customer-data or commercial permissions/);
+  assert.match(w, /Secure Supplies Group/);
+});
+
+test('welcome is truthful, privacy-safe and uses real line breaks', () => {
+  const w = a.welcomeComment(a.TEAMS[0]);
+  assert.match(w, /SUBMITTED \(unverified\)/);
+  assert.match(w, /GitHub account is required/);
+  assert.doesNotMatch(w, /No fee, no login needed/);
+  assert.doesNotMatch(w, /Discord|Telegram/);
+  assert.match(w, /No commission is paid for recruiting/);
+  assert.match(w, /Payhip is paused, Whop is suspended/);
+  assert.match(w, /campaign is not cancelled/i);
+  assert.match(w, /one additional entry for each US\$1/i);
+  assert.match(w, /no specific draw or entry form is currently verified as open/i);
+  assert.doesNotMatch(w, /promotion is paused/i);
+  assert.ok(w.split('\n').length > 10);
+  assert.equal(w.includes('\\n'), false);
+});
+
+test('campaign and affiliate teams are accurately scoped', () => {
+  assert.match(a.TEAMS.find(t => t.label === 'team-campaign').name, /Campaign Awareness/);
+  assert.match(a.TEAMS.find(t => t.label === 'team-affiliates').name, /no recruitment commissions/);
+});
+
+test('mission issues receive mission, help-wanted and deterministic team labels', () => {
+  const cases = [
+    ['Mission 7 — Fleet fuel and DEF buyer discovery', 'fuel and DEF fleet', 'team-fuel'],
+    ['Mission 8 — Industrial gas and data-centre energy buyer discovery', 'oxygen nitrogen hydrogen LNG industrial gas', 'team-gas'],
+    ['Mission 9 — Turbine and power-block buyer/project intelligence', 'turbine power block 250 MW EPC', 'team-infrastructure'],
+    ['Mission 10 — Global AI-agent and developer discovery', 'AI agent MCP Hugging Face developer', 'team-agents'],
+    ['Mission 5 — Campaign awareness and free-entry model', 'free entry campaign draw rules', 'team-campaign'],
+  ];
+  for (const [title, body, team] of cases) {
+    const d = a.decide({ kind: 'issue', title, body, labels: [] });
+    assert.deepEqual(d.labels, ['mission', 'help-wanted', team], title);
+    assert.equal(d.comment, null, title);
+  }
+});
+
+test('mission label also routes issues whose title is not numbered', () => {
+  const d = a.decide({ kind: 'issue', title: 'Buyer research task', body: 'diesel fleet', labels: ['mission'] });
+  assert.deepEqual(d.labels, ['mission', 'help-wanted', 'team-fuel']);
+});
