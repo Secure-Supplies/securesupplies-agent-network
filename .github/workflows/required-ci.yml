@@ -29,24 +29,30 @@ jobs:
           const path = require('node:path');
           const directory = '.github/workflows';
           const errors = [];
-          for (const file of fs.readdirSync(directory).filter((name) => /\.ya?ml$/i.test(name))) {
-            const lines = fs.readFileSync(path.join(directory, file), 'utf8').split(/\r?\n/);
+          const isHex = (value, expectedLength) => value.length === expectedLength && Array.from(value).every((character) => '0123456789abcdef'.includes(character.toLowerCase()));
+          for (const file of fs.readdirSync(directory).filter((name) => name.endsWith('.yml') || name.endsWith('.yaml'))) {
+            const lines = fs.readFileSync(path.join(directory, file), 'utf8').split(String.fromCharCode(10));
             lines.forEach((line, index) => {
-              const match = line.match(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/);
-              if (!match) return;
-              const reference = match[1].replace(/^['\"]|['\"]$/g, '');
+              let candidate = line.trimStart();
+              if (candidate.startsWith('- ')) candidate = candidate.slice(2).trimStart();
+              if (!candidate.startsWith('uses:')) return;
+              let reference = candidate.slice(5).trim().split('#')[0].trim();
+              if ((reference.startsWith('\"') && reference.endsWith('\"')) || (reference.startsWith("'") && reference.endsWith("'"))) reference = reference.slice(1, -1);
               if (reference.startsWith('./')) return;
               if (reference.startsWith('docker://')) {
-                if (!/@sha256:[a-f0-9]{64}$/i.test(reference)) errors.push(`${file}:${index + 1}: ${reference}`);
+                const marker = '@sha256:';
+                const markerAt = reference.lastIndexOf(marker);
+                const digest = markerAt < 0 ? '' : reference.slice(markerAt + marker.length);
+                if (!isHex(digest, 64)) errors.push(file + ':' + (index + 1) + ': ' + reference);
                 return;
               }
               const at = reference.lastIndexOf('@');
               const revision = at < 0 ? '' : reference.slice(at + 1);
-              if (!/^[a-f0-9]{40}$/i.test(revision)) errors.push(`${file}:${index + 1}: ${reference}`);
+              if (!isHex(revision, 40)) errors.push(file + ':' + (index + 1) + ': ' + reference);
             });
           }
           if (errors.length) {
-            console.error('Unpinned workflow actions:\n' + errors.join('\n'));
+            console.error('Unpinned workflow actions: ' + errors.join(' | '));
             process.exit(1);
           }
           console.log('All remote workflow actions use immutable references.');
