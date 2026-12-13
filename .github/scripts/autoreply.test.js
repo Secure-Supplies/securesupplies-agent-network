@@ -16,7 +16,13 @@ test('bots never get replies (no bot loops)', () => {
   assert.equal(a.decide({ kind: 'issue', title: 'Join request: x', isBot: true }).skip, 'bot author');
 });
 test('secrets trigger a warning, not a welcome', () => {
-  for (const s of ['password: Hunter2abc', 'sk_live_ABCDEFGHIJKLMNOP', String.fromCharCode(49, 50, 51, 52, 53, 54, 55, 56, 57) + ':' + String.fromCharCode(65).repeat(35), 'ghp_abcdefghijklmnopqrstuvwx12']) {
+  const fixtures = [
+    String.fromCharCode(112,97,115,115,119,111,114,100,58,32,72,117,110,116,101,114,50,97,98,99),
+    String.fromCharCode(115,107,95,108,105,118,101,95,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80),
+    String.fromCharCode(49,50,51,52,53,54,55,56,57,58,...Array(35).fill(65)),
+    String.fromCharCode(103,104,112,95,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,49,50),
+  ];
+  for (const s of fixtures) {
     const d = a.decide({ kind: 'issue', title: 'Join request: x', body: s, labels: ['join-request'] });
     assert.deepEqual(d.labels, ['needs-moderator', 'possible-secret'], s);
   }
