@@ -17,10 +17,40 @@ jobs:
     name: verify
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 24
+
+      - name: Verify immutable workflow action references
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const directory = '.github/workflows';
+          const errors = [];
+          for (const file of fs.readdirSync(directory).filter((name) => /\.ya?ml$/i.test(name))) {
+            const lines = fs.readFileSync(path.join(directory, file), 'utf8').split(/\r?\n/);
+            lines.forEach((line, index) => {
+              const match = line.match(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/);
+              if (!match) return;
+              const reference = match[1].replace(/^['\"]|['\"]$/g, '');
+              if (reference.startsWith('./')) return;
+              if (reference.startsWith('docker://')) {
+                if (!/@sha256:[a-f0-9]{64}$/i.test(reference)) errors.push(`${file}:${index + 1}: ${reference}`);
+                return;
+              }
+              const at = reference.lastIndexOf('@');
+              const revision = at < 0 ? '' : reference.slice(at + 1);
+              if (!/^[a-f0-9]{40}$/i.test(revision)) errors.push(`${file}:${index + 1}: ${reference}`);
+            });
+          }
+          if (errors.length) {
+            console.error('Unpinned workflow actions:\n' + errors.join('\n'));
+            process.exit(1);
+          }
+          console.log('All remote workflow actions use immutable references.');
+          NODE
       - name: Syntax checks
         run: |
           node --check .github/scripts/hf-discovery.js
@@ -43,8 +73,8 @@ jobs:
     name: V14/V27/V34/V41/V44/V47/V49/V51/V52/V53/V56/V57 Python tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Install test runner

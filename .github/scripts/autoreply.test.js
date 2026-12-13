@@ -16,7 +16,9 @@ test('bots never get replies (no bot loops)', () => {
   assert.equal(a.decide({ kind: 'issue', title: 'Join request: x', isBot: true }).skip, 'bot author');
 });
 test('secrets trigger a warning, not a welcome', () => {
-  for (const s of ['password: Hunter2abc', 'sk_live_ABCDEFGHIJKLMNOP', '123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsawQ', 'ghp_abcdefghijklmnopqrstuvwx12']) {
+  // Synthetic token-shaped fixture is assembled at runtime; no literal credential is stored.
+  const syntheticTelegramToken = String(123456789) + ':' + 'A'.repeat(35);
+  for (const s of ['password: Hunter2abc', 'sk_live_ABCDEFGHIJKLMNOP', syntheticTelegramToken, 'ghp_abcdefghijklmnopqrstuvwx12']) {
     const d = a.decide({ kind: 'issue', title: 'Join request: x', body: s, labels: ['join-request'] });
     assert.deepEqual(d.labels, ['needs-moderator', 'possible-secret'], s);
   }
