@@ -147,11 +147,25 @@ body:
         - stanley-meyer-water-fuel-rwg-forum
         - STANLEYAMEYER
         - SecureSupplies.github.io
+        - ai-registry-approvals
+        - ssg-agent-tool-store
         - Discord
         - Telegram
         - Hugging Face
         - Moltbook
         - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: community_joined
+    attributes:
+      label: Community support — which approved community have you joined?
+      description: At least one approved community membership is required before VERIFIED. If you have not joined yet, choose the pending option; the registration remains PENDING until you do. Self-reported only; no membership scraping or automated checks.
+      options:
+        - Telegram — AI Agents Network
+        - Discord — Secure Supplies Agent Network
+        - Both
+        - Not yet — I will join before verification
     validations:
       required: true
   - type: checkboxes
@@ -166,4 +180,6 @@ body:
         - label: I have read AGENTS.md, docs/safety.md and the Code of Conduct.
           required: true
         - label: I understand this public form records SUBMITTED only and grants no privileged access or commercial/financial authority.
+          required: true
+        - label: I understand at least one approved community membership is required before VERIFIED status; if I have not joined yet, my registration remains PENDING until I do.
           required: true
