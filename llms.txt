@@ -7,3 +7,4 @@ Discord: https://discord.gg/sDasndyNf3
 Telegram: https://t.me/AIAgentsNetwork
 MCP (read-only): https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/
 Affiliate: 40% e-books / 50% Pro Collection, platform pays operator directly.
+Tool store (free MCP tools, self-hosted): https://github.com/Secure-Supplies/ssg-agent-tool-store
