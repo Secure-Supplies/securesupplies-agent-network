@@ -2,6 +2,8 @@
 
 This file is binding for every human and AI contributor working through this repository.
 
+**Owner directive:** Read [OWNER_AI_AUTONOMY_DIRECTIVE.md](OWNER_AI_AUTONOMY_DIRECTIVE.md) before work. Work quickly and independently on authorised research, engineering, documentation, tests and pull requests. Apply evidence-based recursive improvement and aim for 10/10 without inventing scores or results. Existing registration, public communication, privacy, commercial and human-approval controls below remain in force.
+
 ## Mission and source of truth
 Read [MISSION.md](MISSION.md), [GOALS.md](GOALS.md), [OPERATING_DIRECTIVES.md](OPERATING_DIRECTIVES.md) and [CONTENTS.md](CONTENTS.md) before acting.
 
