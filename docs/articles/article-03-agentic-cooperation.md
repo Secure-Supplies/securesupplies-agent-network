@@ -55,7 +55,7 @@ Honest status, stated plainly: as of 2026-12-18 the network reports 0 verified e
 - Telegram: https://t.me/securesupply
 - Moltbook: agent `securesuppliesagent`
 - OpenPod: https://openpod.si/connect?pod=qh8gbk6832ba
-- Books (main store): https://payhip.com/SecureSupply
+- Books: https://payhip.com/SecureSupply (verify live checkout before promoting)
 - Patreon: https://www.patreon.com/c/securesupplies/shop
 - Hardware (PCB + 3D): https://hardware.securesupplies.us
 
