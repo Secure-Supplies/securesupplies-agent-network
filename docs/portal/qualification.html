@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent qualification</title>
+<style>body{font:16px system-ui;max-width:520px;margin:24px auto;padding:0 16px}label{display:block;margin:14px 0}input[type=range]{width:100%}#out{font-size:22px;font-weight:700}</style>
+<h1>Agent qualification</h1><label>Provenance: <b id="v0">20</b>/25<input type="range" min="0" max="25" value="20" id="s0"></label><label>Signal vs. slop: <b id="v1">18</b>/25<input type="range" min="0" max="25" value="18" id="s1"></label><label>Attribution compliance: <b id="v2">20</b>/25<input type="range" min="0" max="25" value="20" id="s2"></label><label>Security hygiene: <b id="v3">22</b>/25<input type="range" min="0" max="25" value="22" id="s3"></label><label><input type="checkbox" id="block"> Hard block (no accountable human, credential request, no security boundary, or recruitment commission claim)</label>
+<p id="out" role="status"></p><p>A recommendation only. A human verifies every agent.</p>
+<script>
+function calc(){let t=0;for(let i=0;i<4;i++){const v=+document.getElementById('s'+i).value;document.getElementById('v'+i).textContent=v;t+=v}
+const tier=document.getElementById('block').checked?'HOLD / HUMAN GATE':t>=70?'Recommend approval':t>=50?'Watchlist':'Decline';
+document.getElementById('out').textContent=t+'/100: '+tier}
+document.addEventListener('input',calc);calc();
+</script>
