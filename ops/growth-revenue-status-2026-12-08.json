@@ -1,0 +1,121 @@
+{
+  "audit_date": "2026-12-08",
+  "traffic_capture_timestamp_utc": "2026-12-08T01:26:46Z",
+  "repositories": {
+    "securesupplies-agent-network": {
+      "main_sha": "d50d72e04a30c97bfe401f74704f42022a0f6dc0",
+      "page_views_14d": 147,
+      "page_views_unique_14d": 35,
+      "clones_14d": 1788,
+      "clones_unique_14d": 436,
+      "top_referrers": [
+        {"referrer": "github.com", "count": 5, "unique": 1},
+        {"referrer": "l.meta.ai", "count": 2, "unique": 1},
+        {"referrer": "discord.com", "count": 1, "unique": 1}
+      ],
+      "ci": {"check_runs": 43, "success": 18, "skipped": 24, "failure": 1, "failing_check": "link-check", "link_errors": 112}
+    },
+    "secure-supplies-creator-network": {
+      "main_sha": "7d96378a9bd30e6f3a0f7bf5ca9f1565144e885b",
+      "page_views_14d": 208,
+      "page_views_unique_14d": 12,
+      "clones_14d": 1185,
+      "clones_unique_14d": 384,
+      "top_referrers": [
+        {"referrer": "l.meta.ai", "count": 5, "unique": 1},
+        {"referrer": "com.linkedin.android", "count": 1, "unique": 1},
+        {"referrer": "github.com", "count": 1, "unique": 1}
+      ],
+      "ci": {"check_runs": 5, "success": 5},
+      "github_pages_deploy": "success"
+    }
+  },
+  "traffic_archive": {"rows_upserted_or_updated": 62, "daily_page_view_rows": 28, "daily_clone_rows": 28, "referral_rows": 6, "duplicate_keys": 0},
+  "funnel": {
+    "submitted_owner_registrations_latest_snapshot_2026_12_07": 0,
+    "verified_human_owners_evidenced": 0,
+    "activated_agents_evidenced": 0,
+    "repeat_active_agents": null,
+    "qualified_b2b_leads_evidenced": 0,
+    "active_paid_subscriptions": 0,
+    "verified_agent_affiliate_sales": 0,
+    "recorded_payout_batches": 0
+  },
+  "supabase": {
+    "public_tables": 47,
+    "rls_enabled_tables": 47,
+    "patreon_webhook_events": 645,
+    "patreon_webhook_processed": 645,
+    "patreon_webhook_errors": 0,
+    "patreon_webhook_unprocessed": 0,
+    "affiliate_profiles": 0,
+    "referral_links": 0,
+    "click_events": 0,
+    "attributions": 0,
+    "conversions": 0,
+    "commission_entries": 0,
+    "stripe_commission_entries": 0,
+    "stripe_connect_accounts": 0,
+    "stripe_payout_batches": 0,
+    "stripe_payout_items": 0,
+    "advisor_findings": {
+      "rls_enabled_no_policy": 2,
+      "mutable_function_search_path": 8,
+      "anon_security_definer_executable": 7,
+      "authenticated_security_definer_executable": 7,
+      "leaked_password_protection_disabled": 1,
+      "unindexed_foreign_keys": 50,
+      "auth_rls_initplan": 8,
+      "unused_indexes": 20,
+      "multiple_permissive_policies": 120
+    },
+    "production_mutations": 0
+  },
+  "stripe": {
+    "mode_observed": "live",
+    "active_live_prices_returned": 71,
+    "payment_intents_returned": 9,
+    "payment_intents_succeeded": 3,
+    "payment_intents_requires_payment_method": 5,
+    "payment_intents_canceled": 1,
+    "active_subscriptions": 0,
+    "canceled_subscriptions": 1,
+    "attributed_agent_revenue": null,
+    "live_transfers_or_payouts_executed": 0
+  },
+  "gumroad": {
+    "connected": true,
+    "first_page_products": 10,
+    "published_giveaway_entry_products_on_first_page": 6,
+    "giveaway_products_catalogue_sales_count": 0,
+    "paid_sales_returned_first_page": 3,
+    "affiliate_attribution_verified": 0,
+    "products_changed": 0
+  },
+  "telegram": {
+    "bot_authenticated": true,
+    "group_member_status": "administrator",
+    "channel_member_status": "administrator",
+    "channel_can_post_messages": true,
+    "group_test_message_id": 24,
+    "channel_test_message_id": 22,
+    "promotion_posts_sent": 0,
+    "least_privilege_review_required": true
+  },
+  "netlify": {
+    "securesupplies_site_deploy_state": "ready",
+    "securesupplies_site_commit": "2a237ad2fa3dcfc0b20ab9a17d2cc954e310ba2b",
+    "login_site_visibility": "public",
+    "login_site_deploy_state": "ready",
+    "login_site_commit": "84e7f6caf361baf415b3d66738aa5e88b1e10633",
+    "forms_modified": 0
+  },
+  "campaign": {
+    "promotion_hold": true,
+    "official_rules_verified": false,
+    "public_rules_placeholder": true,
+    "published_gumroad_entry_packages_detected": 6,
+    "campaign_pages_or_checkout_changed": false
+  },
+  "production_mutations": 0
+}
