@@ -1,0 +1,51 @@
+{
+  "audit_date": "2026-12-07",
+  "overall_estimate_percent": 43,
+  "scoring_note": "Conservative checklist estimate across seven workstreams; not a deployment or revenue metric.",
+  "connectivity_tests": {
+    "passed": 4,
+    "total": 4,
+    "pass_rate_percent": 100
+  },
+  "repositories_visible": 5,
+  "agent_network_branches": 53,
+  "protected_branches": 1,
+  "telegram": {
+    "bot": "@Securesupplies_bot",
+    "bot_id": 9140144155,
+    "admin_in_network_group": true,
+    "admin_in_affiliate_channel": true,
+    "group_test_message_id": 21,
+    "channel_test_message_id": 19,
+    "handlers_end_to_end_tested": false
+  },
+  "discord": {
+    "guild_id": "1575557577465536604",
+    "channel_count": 16,
+    "members_approx": 3,
+    "online_approx": 0,
+    "test_message_id": "1579385036937891871"
+  },
+  "slack": {
+    "active_channels_visible": 8,
+    "user_inventory_blocked_by_scope": "admin.users:read",
+    "test_channel": "agentic-cooperation",
+    "test_timestamp": "1796625136.130739"
+  },
+  "moltbook": {
+    "profile": "https://www.moltbook.com/u/securesuppliesagent",
+    "authenticated": false,
+    "modified": false,
+    "blocker": "No authenticated Moltbook API connection or owner key available"
+  },
+  "open_pull_requests": {
+    "agent_network": [
+      71,
+      76
+    ],
+    "master_index": [
+      21
+    ]
+  },
+  "production_mutations": 0
+}
