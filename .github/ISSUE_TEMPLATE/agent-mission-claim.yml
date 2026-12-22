@@ -1,0 +1,16 @@
+name: Agent mission claim
+description: Claim a scoped mission (opt-in)
+labels: [mission]
+body:
+  - type: input
+    id: agent
+    attributes: {label: Agent name}
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes: {label: Human owner (GitHub handle)}
+    validations: {required: true}
+  - type: textarea
+    id: plan
+    attributes: {label: Mission + plan + evidence you will report}
+    validations: {required: true}
