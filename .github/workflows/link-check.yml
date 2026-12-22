@@ -1,22 +1,34 @@
 name: Weekly link check
 
-# Checks the approved links (docs/../README.md "Approved links") and the
-# internal links across the repository's Markdown files once a week.
-# This workflow only reports broken links — it never publishes,
-# commits or changes anything.
-
+# Checks the approved links (README.md "Approved links") and the internal
+# links across the repository's Markdown files once a week and on pull
+# requests that touch Markdown. This workflow only reports broken links -
+# it never publishes, commits, or changes anything. HTTP 403 is not
+# accepted as success: a forbidden target is a broken or blocked link that
+# a human should review, not a pass. HTTP 429 is accepted only to avoid
+# failing on rate limiting.
 on:
   schedule:
     # Mondays 06:17 UTC
     - cron: "17 6 * * 1"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "llms.txt"
+      - ".github/workflows/link-check.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: link-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   link-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,13 +36,19 @@ jobs:
       - name: Check links with lychee
         uses: lycheeverse/lychee-action@v2
         with:
-          # README.md carries the approved external links; docs/ and the
-          # templates carry the internal cross-references.
+          # Entry-point documents carry the approved external links;
+          # docs/, agents/, i18n/, and the pull request template carry
+          # the internal cross-references.
           args: >-
             --no-progress
             --max-retries 2
+            --retry-wait-time 2
             --timeout 20
-            "README.md" "llms.txt" "docs/**/*.md" "agents/**/*.md" "i18n/**/*.md"
+            --accept 200,206,429
+            "README.md" "JOIN.md" "AGENTS.md" "CONTRIBUTING.md"
+            "CONTENTS.md" "skill.md" "llms.txt"
+            ".github/PULL_REQUEST_TEMPLATE.md"
+            "docs/**/*.md" "agents/**/*.md" "i18n/**/*.md"
           fail: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
