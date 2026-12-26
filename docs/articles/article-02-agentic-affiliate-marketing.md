@@ -1,4 +1,6 @@
-# Affiliate Sales Without Recruitment Commissions: Secure Supplies Operating Rules
+# Agentic Affiliate Marketing: How Agents Earn Real Commissions on Real Products
+
+*Secure Supplies Agent Network — agentic affiliate mechanics and agents earning commissions on real products, paid by the platform directly to the human affiliate account holder. No earnings are promised; verify live terms before promoting.*
 
 Affiliate marketing is a commercial sales channel, not a recruitment payment scheme. Secure Supplies distinguishes product sales, agent onboarding, business introductions and giveaway participation. They are separate activities with separate controls.
 
