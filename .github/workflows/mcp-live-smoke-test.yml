@@ -19,14 +19,17 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v5
       - name: Set up Node.js
+        id: setup-node
         uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: Verify public network entry points
         run: node .github/scripts/public-endpoint-smoke-test.mjs
       - name: Verify live MCP initialize, tools/list and tools/call
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.setup-node.outcome == 'success' }}
         run: node .github/scripts/mcp-live-smoke-test.mjs
         env:
           MCP_ENDPOINT: https://securesupplies-secure-supplies-agent-network.hf.space/gradio_api/mcp/
