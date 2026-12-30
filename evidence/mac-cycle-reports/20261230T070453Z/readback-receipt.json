@@ -1,0 +1,9 @@
+{
+  "run": "20261230T070453Z",
+  "branch": "automation/mac-execution-evidence",
+  "remote_readback": "PASS",
+  "report_sha256": "9bf9c3a6fe43890f4464159f53ab7513a4a5db4072923659c527afd7b78fd16a",
+  "log_sha256": "13c8c618ab37b10ebfaf0ae2d562660ddd0cc64f542b08256ad6b94cad2c3e75",
+  "manifest_sha256": "6c703c032790479ea81719540d3fa9b0a2484699b838907aaa67ef1eabdfbca3",
+  "verified_utc": "2026-12-30T07:05:11.985396+00:00"
+}
