@@ -1,0 +1,8 @@
+{
+ "run":"20261230T075041Z",
+ "repository":"Secure-Supplies/securesupplies-agent-network",
+ "branch":"automation/mac-execution-evidence",
+ "remote_readback":"FAIL",
+ "files":["report.json","execution.log","SHA256SUMS"],
+ "verified_at_utc":"2026-12-30T08:20:36Z"
+}
