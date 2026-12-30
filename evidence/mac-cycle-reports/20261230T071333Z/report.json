@@ -1,0 +1,51 @@
+{
+  "run": "20261230T071333Z",
+  "previous_run": "20261230T070723Z",
+  "started_utc": "2026-12-30T07:13:33.879489+00:00",
+  "repair_target": "scripts/run_local_jarvis_mac.sh",
+  "source_changes": [
+    {
+      "file": "scripts/run_local_jarvis_mac.sh",
+      "before_sha256": "8f8ed2d324382c4267733dc199e2b958a317d0257246960d2c61fee6f7824fac",
+      "after_sha256": "1ce88f8ec6b40a099dfaeb0d06ba5a2df9cfa8932a65e0dd050f8ca5fc322083",
+      "change": "Normalize escaped line endings if needed and add opt-in worker/scheduler gate"
+    }
+  ],
+  "modified_user_tests_preserved": true,
+  "worker_default": "DISABLED_UNLESS_EXPLICITLY_APPROVED",
+  "scheduler_default": "DISABLED_UNLESS_EXPLICITLY_APPROVED",
+  "tests": "FAIL",
+  "blockers": [
+    "Regression failures remain. Modified user tests were preserved."
+  ],
+  "readiness_before": "4/10 provisional",
+  "previous_evidence": "CHECKSUMS_AND_RECEIPT_VERIFIED",
+  "previous_test_results": {
+    "passed": 140,
+    "failed": 3,
+    "collection": "PASS",
+    "exit_code": 1
+  },
+  "local_repository": "/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW",
+  "local_head_before": "9830bd82fdb2cb4a5c2124cf2681c740a49b78e8",
+  "local_branch": "main",
+  "working_tree_before": "M src/trade/policy.py\n M tests/test_engineering_patch_executor.py\n M tests/test_trade_policy_scope.py\n?? .venv\n?? GitHub\n?? data/jarvis-diagnostics/\n?? data/jarvis_local_coding_bridge_state.json\n?? data/web_ai_accounts_state.json\n?? evidence/mac-executions/\n?? targeted\n?? trial-data/",
+  "launcher_original_sha256": "8f8ed2d324382c4267733dc199e2b958a317d0257246960d2c61fee6f7824fac",
+  "launcher_encoding_repair": "NOT_REQUIRED",
+  "launcher_gate": "ADDED_EXPLICIT_APPROVAL_GATE",
+  "shell_syntax": "PASS",
+  "launcher_gate_self_check": "PASS",
+  "test_files": [
+    "tests/test_agent_task_worker.py",
+    "tests/test_agent_workers_default_off.py",
+    "tests/test_engineering_patch_executor.py",
+    "tests/test_web_ai_dispatcher.py"
+  ],
+  "test_exit": 1,
+  "working_tree_after": "M scripts/run_local_jarvis_mac.sh\n M src/trade/policy.py\n M tests/test_engineering_patch_executor.py\n M tests/test_trade_policy_scope.py\n?? .venv\n?? GitHub\n?? data/jarvis-diagnostics/\n?? data/jarvis_local_coding_bridge_state.json\n?? data/web_ai_accounts_state.json\n?? evidence/mac-executions/\n?? targeted\n?? trial-data/",
+  "launcher_diff": "diff --git a/scripts/run_local_jarvis_mac.sh b/scripts/run_local_jarvis_mac.sh\nindex 8043a675..f427ca64 100644\n--- a/scripts/run_local_jarvis_mac.sh\n+++ b/scripts/run_local_jarvis_mac.sh\n@@ -103,4 +103,15 @@ if [[ \"${JARVIS_PREFLIGHT_ONLY:-0}\" == \"1\" ]]; then\n   exit 0\n fi\n \n+\n+# Explicit approval gate for autonomous task execution.\n+# Workers remain disabled unless the operator opts in locally.\n+if [[ \"${JARVIS_AUTONOMOUS_EXECUTION_APPROVED:-false}\" == \"true\" ]]; then\n+  export JARVIS_AGENT_WORKERS_ENABLED=true\n+  export JARVIS_SCHEDULER_ENABLED=true\n+else\n+  export JARVIS_AGENT_WORKERS_ENABLED=false\n+  export JARVIS_SCHEDULER_ENABLED=false\n+fi\n+\n exec \"$PYTHON\" -m uvicorn src.api.server:app --host 127.0.0.1 --port \"${JARVIS_LOCAL_PORT:-8000}\" --proxy-headers",
+  "no_other_files_changed_by_runner": true,
+  "deployment": "NOT_DEPLOYED \u2014 no service restart or LaunchAgent reload performed",
+  "next_action": "Resolve the two malformed assertions in the already-modified test file only after reviewing its diff; then qualify worker lifecycle, approval enforcement and filesystem sandbox behavior.",
+  "finished_utc": "2026-12-30T07:13:39.522386+00:00"
+}
