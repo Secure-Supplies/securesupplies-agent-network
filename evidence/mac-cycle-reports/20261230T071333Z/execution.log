@@ -1,0 +1,202 @@
+STAGE 1 — PREVIOUS GITHUB EVIDENCE
+$ gh auth status
+STDOUT:
+github.com
+  ✓ Logged in to github.com account SecureSupplies (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+EXIT=0
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/LATEST?ref=automation/mac-execution-evidence
+STDOUT:
+{"name":"LATEST","path":"evidence/mac-cycle-reports/LATEST","sha":"b3df56c557d0cf111eed6546d0d2a62705c0a1d6","size":17,"url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/LATEST?ref=automation/mac-execution-evidence","html_url":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/LATEST","git_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/b3df56c557d0cf111eed6546d0d2a62705c0a1d6","download_url":"https://raw.githubusercontent.com/Secure-Supplies/securesupplies-agent-network/automation/mac-execution-evidence/evidence/mac-cycle-reports/LATEST","type":"file","content":"MjAyNjEyMzBUMDcwNzIzWgo=\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/LATEST?ref=automation/mac-execution-evidence","git":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/b3df56c557d0cf111eed6546d0d2a62705c0a1d6","html":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/LATEST"}}
+EXIT=0
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/report.json?ref=automation/mac-execution-evidence
+STDOUT:
+{"name":"report.json","path":"evidence/mac-cycle-reports/20261230T070723Z/report.json","sha":"9fe73e7e0a9e5dd7a1f62fa0ece46237864ce1ab","size":1801,"url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/report.json?ref=automation/mac-execution-evidence","html_url":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/report.json","git_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/9fe73e7e0a9e5dd7a1f62fa0ece46237864ce1ab","download_url":"https://raw.githubusercontent.com/Secure-Supplies/securesupplies-agent-network/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/report.json","type":"file","content":"ewogICJydW4iOiAiMjAyNjEyMzBUMDcwNzIzWiIsCiAgInByZXZpb3VzX3J1\nbiI6ICIyMDI2MTIzMFQwNzA0NTNaIiwKICAic3RhcnRlZF91dGMiOiAiMjAy\nNi0xMi0zMFQwNzowNzoyMy40OTQ0MDgrMDA6MDAiLAogICJyZXBhaXIiOiAi\nRXhwbGljaXQgcmVwb3NpdG9yeS1yb290IFBZVEhPTlBBVEggZm9yIHB5dGVz\ndCIsCiAgInNvdXJjZV9jaGFuZ2VzIjogW10sCiAgInVzZXJfY2hhbmdlc19w\ncmVzZXJ2ZWQiOiB0cnVlLAogICJ0ZXN0cyI6ICJGQUlMIiwKICAiY29sbGVj\ndGlvbiI6ICJQQVNTIiwKICAiYmxvY2tlcnMiOiBbCiAgICAiQ29sbGVjdGVk\nIHJlZ3Jlc3Npb24gdGVzdHMgZmFpbGVkIGR1cmluZyBleGVjdXRpb24uIgog\nIF0sCiAgInJlYWRpbmVzcyI6ICI0LzEwIHByb3Zpc2lvbmFsOyBub3QgeWV0\nIHJlLXJhdGVkIiwKICAicHJldmlvdXNfZXZpZGVuY2UiOiAiQ0hFQ0tTVU1T\nX0FORF9SRUNFSVBUX1ZFUklGSUVEIiwKICAicHJldmlvdXNfdGVzdF9leGl0\nIjogMiwKICAicHJldmlvdXNfdGVzdF9zdGF0dXMiOiAiRkFJTCIsCiAgImxv\nY2FsX3JlcG9zaXRvcnkiOiAiL1VzZXJzL2RhbmllbGRvbmF0ZWxsaS9TRUNV\nUkUtU1VQUExJRVMtSkFSVklTLU5FVyIsCiAgImxvY2FsX2hlYWQiOiAiOTgz\nMGJkODJmZGIyY2I0YTVjMjEyNGNmMjY4MWM3NDBhNDliNzhlOCIsCiAgImxv\nY2FsX2JyYW5jaCI6ICJtYWluIiwKICAidW5jb21taXR0ZWRfY2hhbmdlcyI6\nICJNIHNyYy90cmFkZS9wb2xpY3kucHlcbiBNIHRlc3RzL3Rlc3RfZW5naW5l\nZXJpbmdfcGF0Y2hfZXhlY3V0b3IucHlcbiBNIHRlc3RzL3Rlc3RfdHJhZGVf\ncG9saWN5X3Njb3BlLnB5XG4/PyAudmVudlxuPz8gR2l0SHViXG4/PyBkYXRh\nL2phcnZpcy1kaWFnbm9zdGljcy9cbj8/IGRhdGEvamFydmlzX2xvY2FsX2Nv\nZGluZ19icmlkZ2Vfc3RhdGUuanNvblxuPz8gZGF0YS93ZWJfYWlfYWNjb3Vu\ndHNfc3RhdGUuanNvblxuPz8gZXZpZGVuY2UvbWFjLWV4ZWN1dGlvbnMvXG4/\nPyB0YXJnZXRlZFxuPz8gdHJpYWwtZGF0YS8iLAogICJwYWNrYWdlX3BhdGhf\nY2hlY2tzIjogewogICAgInNyYyI6IHRydWUsCiAgICAic3JjL2FnZW50cyI6\nIHRydWUsCiAgICAic3JjL2NvcmUiOiB0cnVlLAogICAgInNyYy9hZ2VudHMv\nZW5naW5lZXJpbmdfcGF0Y2hfZXhlY3V0b3IucHkiOiB0cnVlLAogICAgInNy\nYy9hZ2VudHMvZW5naW5lZXJpbmdfdGFza19jb250cmFjdC5weSI6IHRydWUs\nCiAgICAic3JjL2FnZW50cy9lbmdpbmVlcmluZ19wYXRjaF93b3JrZXIucHki\nOiB0cnVlLAogICAgInNyYy9jb3JlL3dlYl9haV9hY2NvdW50cy5weSI6IHRy\ndWUsCiAgICAic3JjL2NvcmUvY29uZmlnX2ZsYWdzLnB5IjogdHJ1ZQogIH0s\nCiAgInB5dGVzdF9leGVjdXRhYmxlIjogIi9Vc2Vycy9kYW5pZWxkb25hdGVs\nbGkvU0VDVVJFLVNVUFBMSUVTLUpBUlZJUy1ORVcvLnZlbnYvYmluL3B5dGVz\ndCIsCiAgInB5dGhvbnBhdGhfcmVwb3NpdG9yeV9yb290IjogIi9Vc2Vycy9k\nYW5pZWxkb25hdGVsbGkvU0VDVVJFLVNVUFBMSUVTLUpBUlZJUy1ORVciLAog\nICJweXRob25wYXRoX3JlcGFpciI6ICJBUFBMSUVEX1RPX1RFU1RfUFJPQ0VT\nU19PTkxZIiwKICAicGFja2FnZV9yZXNvbHV0aW9uIjogIlBBU1MiLAogICJj\nb2xsZWN0aW9uX2V4aXQiOiAwLAogICJ0ZXN0X2V4aXQiOiAxLAogICJuZXh0\nX2FjdGlvbiI6ICJGaXggdGhlIGZpcnN0IGZhaWxpbmcgY29sbGVjdGVkIHJl\nZ3Jlc3Npb24gYW5kIGFkZCBhIHRhcmdldGVkIHRlc3QuIiwKICAiZmluaXNo\nZWRfdXRjIjogIjIwMjYtMTItMzBUMDc6MDc6MzAuNTI4OTE2KzAwOjAwIgp9\nCg==\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/report.json?ref=automation/mac-execution-evidence","git":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/9fe73e7e0a9e5dd7a1f62fa0ece46237864ce1ab","html":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/report.json"}}
+EXIT=0
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/execution.log?ref=automation/mac-execution-evidence
+STDOUT:
+AuMjdzCgpTVERFUlI6Ci9Vc2Vycy9kYW5pZWxkb25hdGVsbGkv\nU0VDVVJFLVNVUFBMSUVTLUpBUlZJUy8udmVudi9saWIvcHl0aG9uMy4xMy9z\naXRlLXBhY2thZ2VzL3B5dGVzdF9hc3luY2lvL3BsdWdpbi5weTozMDY6IFB5\ndGVzdERlcHJlY2F0aW9uV2FybmluZzogVGhlIGNvbmZpZ3VyYXRpb24gb3B0\naW9uICJhc3luY2lvX2RlZmF1bHRfZml4dHVyZV9sb29wX3Njb3BlIiBpcyB1\nbnNldC4KVGhlIGV2ZW50IGxvb3Agc2NvcGUgZm9yIGFzeW5jaHJvbm91cyBm\naXh0dXJlcyB3aWxsIGRlZmF1bHQgdG8gdGhlIGZpeHR1cmUgc2NvcGUuIEZ1\ndHVyZSB2ZXJzaW9ucyBvZiBweXRlc3QtYXN5bmNpbyB3aWxsIGRlZmF1bHQg\ndGhlIGxvb3Agc2NvcGUgZm9yIGFzeW5jaHJvbm91cyBmaXh0dXJlcyB0byAi\nZnVuY3Rpb24iIHNjb3BlLiBTZXQgdGhlIGRlZmF1bHQgZml4dHVyZSBsb29w\nIHNjb3BlIGV4cGxpY2l0bHkgaW4gb3JkZXIgdG8gYXZvaWQgdW5leHBlY3Rl\nZCBiZWhhdmlvciBpbiB0aGUgZnV0dXJlLiBWYWxpZCBmaXh0dXJlIGxvb3Ag\nc2NvcGVzIGFyZTogImZ1bmN0aW9uIiwgImNsYXNzIiwgIm1vZHVsZSIsICJw\nYWNrYWdlIiwgInNlc3Npb24iLiBTZXQgaXQgdG8gImZpeHR1cmUtc2NvcGUi\nIHRvIGtlZXAgdGhlIGN1cnJlbnQgYmVoYXZpb3IuCgogIHdhcm5pbmdzLndh\ncm4oUHl0ZXN0RGVwcmVjYXRpb25XYXJuaW5nKF9ERUZBVUxUX0ZJWFRVUkVf\nTE9PUF9TQ09QRV9VTlNFVCkpCgpFWElUX0NPREU9MApTVEFHRSA2IOKAlCBG\nT0NVU0VEIFJFR1JFU1NJT04gRVhFQ1VUSU9OCiQgL1VzZXJzL2RhbmllbGRv\nbmF0ZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFSVklTLU5FVy8udmVudi9iaW4v\ncHl0ZXN0IC1xIC9Vc2Vycy9kYW5pZWxkb25hdGVsbGkvU0VDVVJFLVNVUFBM\nSUVTLUpBUlZJUy1ORVcvdGVzdHMvdGVzdF9hZ2VudF90YXNrX3dvcmtlci5w\neSAvVXNlcnMvZGFuaWVsZG9uYXRlbGxpL1NFQ1VSRS1TVVBQTElFUy1KQVJW\nSVMtTkVXL3Rlc3RzL3Rlc3RfZW5naW5lZXJpbmdfcGF0Y2hfZXhlY3V0b3Iu\ncHkgL1VzZXJzL2RhbmllbGRvbmF0ZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFS\nVklTLU5FVy90ZXN0cy90ZXN0X2VuZ2luZWVyaW5nX3Rhc2tfY29udHJhY3Qu\ncHkgL1VzZXJzL2RhbmllbGRvbmF0ZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFS\nVklTLU5FVy90ZXN0cy90ZXN0X2VuZ2luZWVyaW5nX3BhdGNoX3dvcmtlci5w\neSAvVXNlcnMvZGFuaWVsZG9uYXRlbGxpL1NFQ1VSRS1TVVBQTElFUy1KQVJW\nSVMtTkVXL3Rlc3RzL3Rlc3Rfd2ViX2FpX2Rpc3BhdGNoZXIucHkgL1VzZXJz\nL2RhbmllbGRvbmF0ZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFSVklTLU5FVy90\nZXN0cy90ZXN0X3RlbGVncmFtX2JyaWRnZV93b3JrZXIucHkgL1VzZXJzL2Rh\nbmllbGRvbmF0ZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFSVklTLU5FVy90ZXN0\ncy90ZXN0X2Rpc2NvdmVyeV93b3JrZXIucHkgL1VzZXJzL2RhbmllbGRvbmF0\nZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFSVklTLU5FVy90ZXN0cy90ZXN0X2Rp\nc3BhdGNoX3JlY2VpcHRfdmVyaWZpZXIucHkgL1VzZXJzL2RhbmllbGRvbmF0\nZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFSVklTLU5FVy90ZXN0cy90ZXN0X2Rp\nc3BhdGNoX3JlY2VpcHRfZXZpZGVuY2UucHkgL1VzZXJzL2RhbmllbGRvbmF0\nZWxsaS9TRUNVUkUtU1VQUExJRVMtSkFSVklTLU5FVy90ZXN0cy90ZXN0X3Rh\nc2tfd29ya2VyX3NxbGl0ZV9kaWFnbm9zdGljcy5weSAvVXNlcnMvZGFuaWVs\nZG9uYXRlbGxpL1NFQ1VSRS1TVVBQTElFUy1KQVJWSVMtTkVXL3Rlc3RzL3Rl\nc3RfdGFza193b3JrZXJfaGVhcnRiZWF0X3NodXRkb3duLnB5IC9Vc2Vycy9k\nYW5pZWxkb25hdGVsbGkvU0VDVVJFLVNVUFBMSUVTLUpBUlZJUy1ORVcvdGVz\ndHMvdGVzdF9hZ2VudF93b3JrZXJzX2RlZmF1bHRfb2ZmLnB5ClNURE9VVDoK\nLi4uLi4uLi4uLi4uLi4uLi5GLi5GLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4u\nLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uIFsgNTAlXQouLi4uLi4uLi4u\nLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4u\nLi4uLi4uLi4uLi4uLi4uRiAgWzEwMCVdCj09PT09PT09PT09PT09PT09PT09\nPT09PT09PT09PT09PT09IEZBSUxVUkVTID09PT09PT09PT09PT09PT09PT09\nPT09PT09PT09PT09PT09Cl9fX19fX18gdGVzdF9zZWF0YmVsdF9wcm9fX19m\naWxlX19fX2lzX2RlZmF1bHRfZGVueV9hbmRfd29ya3NwYWNlX3Njb3BlZCBf\nX19fX19fCgp0bXBfcGF0aCA9IFBvc2l4UGF0aCgnL3ByaXZhdGUvdmFyL2Zv\nbGRlcnMvOTQvanh4MmRqaGo3ZzM4c2hmdm40MzUwc2s0MDAwMGduL1QvcHl0\nZXN0LW9mLWRhbmllbGRvbmF0ZWxsaS9weXRlc3QtMC90ZXN0X3NlYXRiZWx0\nX3Byb19fX2ZpbGVfX19faXMwJykKCiAgICBkZWYgdGVzdF9zZWF0YmVsdF9w\ncm9fX19maWxlX19fX2lzX2RlZmF1bHRfZGVueV9hbmRfd29ya3NwYWNlX3Nj\nb3BlZCh0bXBfcGF0aCk6CiAgICAgICAgZXhlY3V0b3IgPSBNYWNPU0lzb2xh\ndGVkRW5naW5lZXJpbmdFeGVjdXRvci5fX25ld19fKE1hY09TSXNvbGF0ZWRF\nbmdpbmVlcmluZ0V4ZWN1dG9yKQogICAgICAgIGV4ZWN1dG9yLmdpdCA9ICIv\ndXNyL2Jpbi9naXQiCiAgICAgICAgZXhlY3V0b3IucHl0aG9uID0gIi91c3Iv\nYmluL3B5dGhvbjMiCj4gICAgICAgcHJvX19fZmlsZV9fXyA9IGV4ZWN1dG9y\nLl9wcm9fX19maWxlX19fKHRtcF9wYXRoIC8gInN0YWdlIikKICAgICAgICAg\nICAgICAgICAgICAgICAgXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl4KRSAgICAg\nICBBdHRyaWJ1dGVFcnJvcjogJ01hY09TSXNvbGF0ZWRFbmdpbmVlcmluZ0V4\nZWN1dG9yJyBvYmplY3QgaGFzIG5vIGF0dHJpYnV0ZSAnX3Byb19fX2ZpbGVf\nX18nCgp0ZXN0cy90ZXN0X2VuZ2luZWVyaW5nX3BhdGNoX2V4ZWN1dG9yLnB5\nOjMzOiBBdHRyaWJ1dGVFcnJvcgpfX19fX19fX18gdGVzdF9ydW5fc2V0c19s\naW1pdHNfaW5fdHJ1c3RlZF9sYXVuY2hlcl93aXRob3V0X3ByZWV4ZWNfZm4g\nX19fX19fX19fXwoKdG1wX3BhdGggPSBQb3NpeFBhdGgoJy9wcml2YXRlL3Zh\nci9mb2xkZXJzLzk0L2p4eDJkamhqN2czOHNoZnZuNDM1MHNrNDAwMDBnbi9U\nL3B5dGVzdC1vZi1kYW5pZWxkb25hdGVsbGkvcHl0ZXN0LTAvdGVzdF9ydW5f\nc2V0c19saW1pdHNfaW5fdHJ1c3RlMCcpCm1vbmtleXBhdGNoID0gPF9weXRl\nc3QubW9ua2V5cGF0Y2guTW9ua2V5UGF0Y2ggb2JqZWN0IGF0IDB4MTBiNDM5\nYTMwPgoKICAgIGRlZiB0ZXN0X3J1bl9zZXRzX2xpbWl0c19pbl90cnVzdGVk\nX2xhdW5jaGVyX3dpdGhvdXRfcHJlZXhlY19mbih0bXBfcGF0aCwgbW9ua2V5\ncGF0Y2gpOgogICAgICAgIGZyb20gc3JjLmFnZW50cyBpbXBvcnQgZW5naW5l\nZXJpbmdfcGF0Y2hfZXhlY3V0b3IgYXMgbW9kdWxlCiAgICAKICAgICAgICB3\nb3Jrc3BhY2UgPSB0bXBfcGF0aCAvICJ3b3Jrc3BhY2UiCiAgICAgICAgd29y\na3NwYWNlLm1rZGlyKCkKICAgICAgICBleGVjdXRvciA9IE1hY09TSXNvbGF0\nZWRFbmdpbmVlcmluZ0V4ZWN1dG9yLl9fbmV3X18oTWFjT1NJc29sYXRlZEVu\nZ2luZWVyaW5nRXhlY3V0b3IpCiAgICAgICAgZXhlY3V0b3IuX3JlYWR5ID0g\nVHJ1ZQogICAgICAgIGV4ZWN1dG9yLnNhbmRib3hfZXhlYyA9ICIvdXNyL2Jp\nbi9zYW5kYm94LWV4ZWMiCiAgICAgICAgZXhlY3V0b3IuZ2l0ID0gIi91c3Iv\nYmluL2dpdCIKICAgICAgICBleGVjdXRvci5weXRob24gPSBzeXMuZXhlY3V0\nYWJsZQogICAgICAgIGV4ZWN1dG9yLl9wcm9fX19maWxlX19fID0gbGFtYmRh\nIHBhdGg6ICIodmVyc2lvbiAxKShkZW55IGRlZmF1bHQpIgogICAgCiAgICAg\nICAgY2FwdHVyZWQgPSB7fQogICAgCiAgICAgICAgZGVmIGZha2VfcnVuKGNv\nbW1hbmQsICoqa3dhcmdzKToKICAgICAgICAgICAgY2FwdHVyZWRbImNvbW1h\nbmQiXSA9IGNvbW1hbmQKICAgICAgICAgICAgY2FwdHVyZWRbImt3YXJncyJd\nID0ga3dhcmdzCiAgICAgICAgICAgIHJldHVybiBzdWJwcm9jZXNzLkNvbXBs\nZXRlZFByb2Nlc3MoY29tbWFuZCwgMCwgc3Rkb3V0PWIib2siKQogICAgCiAg\nICAgICAgcmVhbF9ydW4gPSBzdWJwcm9jZXNzLnJ1bgogICAgICAgIG1vbmtl\neXBhdGNoLnNldGF0dHIobW9kdWxlLnN1YnByb2Nlc3MsICJydW4iLCBmYWtl\nX3J1bikKICAgICAgICByZXN1bHQgPSBleGVjdXRvci5fcnVuKAogICAgICAg\nICAgICBbZXhlY3V0b3IuZ2l0LCAic3RhdHVzIiwgIi0tc2hvcnQiXSwKICAg\nICAgICAgICAgY3dkPXdvcmtzcGFjZSwKICAgICAgICAgICAgd29ya3NwYWNl\nPXdvcmtzcGFjZSwKICAgICAgICAgICAgdGltZW91dD0xMCwKICAgICAgICAp\nCiAgICAKICAgICAgICBsYXVuY2hlciA9IHdvcmtzcGFjZSAvICIuamFydmlz\nLXJlc291cmNlLWxhdW5jaGVyLnB5IgogICAgICAgIGFzc2VydCByZXN1bHQu\ncmV0dXJuY29kZSA9PSAwCj4gICAgICAgYXNzZXJ0IGxhdW5jaGVyLmlzX19f\nX2ZpbGVfX18oKQogICAgICAgICAgICAgICBeXl5eXl5eXl5eXl5eXl5eXl5e\nXl5eCkUgICAgICAgQXR0cmlidXRlRXJyb3I6ICdQb3NpeFBhdGgnIG9iamVj\ndCBoYXMgbm8gYXR0cmlidXRlICdpc19fX19maWxlX19fJwoKdGVzdHMvdGVz\ndF9lbmdpbmVlcmluZ19wYXRjaF9leGVjdXRvci5weToxMDM6IEF0dHJpYnV0\nZUVycm9yCl9fX19fX19fX19fIHRlc3Rfa25vd25fbWFjX2xhdW5jaF9wYXRo\nc19lbmFibGVfd29ya2Vyc19hbmRfc2NoZWR1bGVyIF9fX19fX19fX19fCgog\nICAgZGVmIHRlc3Rfa25vd25fbWFjX2xhdW5jaF9wYXRoc19lbmFibGVfd29y\na2Vyc19hbmRfc2NoZWR1bGVyKCk6CiAgICAgICAgcm9vdCA9IFBhdGgoX19m\naWxlX18pLnJlc29sdmUoKS5wYXJlbnRzWzFdCiAgICAgICAgbGF1bmNoX3Nj\ncmlwdCA9ICgKICAgICAgICAgICAgcm9vdCAvICJzY3JpcHRzIiAvICJydW5f\nbG9jYWxfamFydmlzX21hYy5zaCIKICAgICAgICApLnJlYWRfdGV4dChlbmNv\nZGluZz0idXRmLTgiKQogICAgICAgIHBsaXN0X3RlbXBsYXRlID0gKAogICAg\nICAgICAgICByb290IC8gImNvbmZpZyIgLyAibGF1bmNoZCIgLyAiY29tLnNl\nY3VyZXN1cHBsaWVzLmphcnZpcy5zZXJ2ZXIucGxpc3QudGVtcGxhdGUiCiAg\nICAgICAgKS5yZWFkX2J5dGVzKCkKICAgICAgICBwbGlzdCA9IHBsaXN0bGli\nLmxvYWRzKHBsaXN0X3RlbXBsYXRlKQogICAgICAgIGxhdW5jaF9lbnYgPSBw\nbGlzdFsiRW52aXJvbm1lbnRWYXJpYWJsZXMiXQogICAgCj4gICAgICAgYXNz\nZXJ0ICJleHBvcnQgSkFSVklTX0FHRU5UX1dPUktFUlNfRU5BQkxFRD10cnVl\nIiBpbiBsYXVuY2hfc2NyaXB0CkUgICAgICAgYXNzZXJ0ICdleHBvcnQgSkFS\nVklTX0FHRU5UX1dPUktFUlNfRU5BQkxFRD10cnVlJyBpbiAnIyEvYmluL2Jh\nc2hcbiMgU3RhYmxlIExhdW5jaEFnZW50IGVudHJ5IHBvaW50IGZvciB0aGUg\nbG9jYWwgSkFSVklTIEFQSS5cbiMgVXNlcyB0aGUgZXhpc3RpbmcgZW52aXJv\nbm1lbnQgb25seTogbm8gaW5zLi4ublxuZXhlYyAiJFBZVEhPTiIgLW0gdXZp\nY29ybiBzcmMuYXBpLnNlcnZlcjphcHAgLS1ob3N0IDEyNy4wLjAuMSAtLXBv\ncnQgIiR7SkFSVklTX0xPQ0FMX1BPUlQ6LTgwMDB9IiAtLXByb3h5LWhlYWRl\ncnNcbicKCnRlc3RzL3Rlc3RfYWdlbnRfd29ya2Vyc19kZWZhdWx0X29mZi5w\neToxMTA6IEFzc2VydGlvbkVycm9yCj09PT09PT09PT09PT09PT09PT09PT09\nPT09PSBzaG9ydCB0ZXN0IHN1bW1hcnkgaW5mbyA9PT09PT09PT09PT09PT09\nPT09PT09PT09PT09CkZBSUxFRCB0ZXN0cy90ZXN0X2VuZ2luZWVyaW5nX3Bh\ndGNoX2V4ZWN1dG9yLnB5Ojp0ZXN0X3NlYXRiZWx0X3Byb19fX2ZpbGVfX19f\naXNfZGVmYXVsdF9kZW55X2FuZF93b3Jrc3BhY2Vfc2NvcGVkCkZBSUxFRCB0\nZXN0cy90ZXN0X2VuZ2luZWVyaW5nX3BhdGNoX2V4ZWN1dG9yLnB5Ojp0ZXN0\nX3J1bl9zZXRzX2xpbWl0c19pbl90cnVzdGVkX2xhdW5jaGVyX3dpdGhvdXRf\ncHJlZXhlY19mbgpGQUlMRUQgdGVzdHMvdGVzdF9hZ2VudF93b3JrZXJzX2Rl\nZmF1bHRfb2ZmLnB5Ojp0ZXN0X2tub3duX21hY19sYXVuY2hfcGF0aHNfZW5h\nYmxlX3dvcmtlcnNfYW5kX3NjaGVkdWxlcgozIGZhaWxlZCwgMTQwIHBhc3Nl\nZCBpbiAyLjkwcwoKU1RERVJSOgovVXNlcnMvZGFuaWVsZG9uYXRlbGxpL1NF\nQ1VSRS1TVVBQTElFUy1KQVJWSVMvLnZlbnYvbGliL3B5dGhvbjMuMTMvc2l0\nZS1wYWNrYWdlcy9weXRlc3RfYXN5bmNpby9wbHVnaW4ucHk6MzA2OiBQeXRl\nc3REZXByZWNhdGlvbldhcm5pbmc6IFRoZSBjb25maWd1cmF0aW9uIG9wdGlv\nbiAiYXN5bmNpb19kZWZhdWx0X2ZpeHR1cmVfbG9vcF9zY29wZSIgaXMgdW5z\nZXQuClRoZSBldmVudCBsb29wIHNjb3BlIGZvciBhc3luY2hyb25vdXMgZml4\ndHVyZXMgd2lsbCBkZWZhdWx0IHRvIHRoZSBmaXh0dXJlIHNjb3BlLiBGdXR1\ncmUgdmVyc2lvbnMgb2YgcHl0ZXN0LWFzeW5jaW8gd2lsbCBkZWZhdWx0IHRo\nZSBsb29wIHNjb3BlIGZvciBhc3luY2hyb25vdXMgZml4dHVyZXMgdG8gImZ1\nbmN0aW9uIiBzY29wZS4gU2V0IHRoZSBkZWZhdWx0IGZpeHR1cmUgbG9vcCBz\nY29wZSBleHBsaWNpdGx5IGluIG9yZGVyIHRvIGF2b2lkIHVuZXhwZWN0ZWQg\nYmVoYXZpb3IgaW4gdGhlIGZ1dHVyZS4gVmFsaWQgZml4dHVyZSBsb29wIHNj\nb3BlcyBhcmU6ICJmdW5jdGlvbiIsICJjbGFzcyIsICJtb2R1bGUiLCAicGFj\na2FnZSIsICJzZXNzaW9uIi4gU2V0IGl0IHRvICJmaXh0dXJlLXNjb3BlIiB0\nbyBrZWVwIHRoZSBjdXJyZW50IGJlaGF2aW9yLgoKICB3YXJuaW5ncy53YXJu\nKFB5dGVzdERlcHJlY2F0aW9uV2FybmluZyhfREVGQVVMVF9GSVhUVVJFX0xP\nT1BfU0NPUEVfVU5TRVQpKQoKRVhJVF9DT0RFPTEKQkxPQ0tFUj1Db2xsZWN0\nZWQgcmVncmVzc2lvbiB0ZXN0cyBmYWlsZWQgZHVyaW5nIGV4ZWN1dGlvbi4K\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/execution.log?ref=automation/mac-execution-evidence","git":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/a047629781fd1c47dc9a2c77f3199d8b6df4a031","html":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/execution.log"}}
+EXIT=0
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/checksums.sha256?ref=automation/mac-execution-evidence
+STDOUT:
+{"name":"checksums.sha256","path":"evidence/mac-cycle-reports/20261230T070723Z/checksums.sha256","sha":"c32603c03e738fbf2991fd343af0c2ad3700e2bc","size":158,"url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/checksums.sha256?ref=automation/mac-execution-evidence","html_url":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/checksums.sha256","git_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/c32603c03e738fbf2991fd343af0c2ad3700e2bc","download_url":"https://raw.githubusercontent.com/Secure-Supplies/securesupplies-agent-network/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/checksums.sha256","type":"file","content":"ZGY5OGQ1ZjQ0MjE1YzE1NGI1NTk3ZmMzMjJhMjhhNjA5NTBkM2ZiMzk1ZWZh\nMGNkZTdmNGVlYjlhZmZlMzY2ZSAgcmVwb3J0Lmpzb24KMzg5ZDFlYmNkNmQ5\nYzNkNDBjNWFjYzYxNjllZTU5ZDhlYmM2NmU5M2NkMmJiZjcyYjBkZGEzMTQz\nN2NmMGNjNCAgZXhlY3V0aW9uLmxvZwo=\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/checksums.sha256?ref=automation/mac-execution-evidence","git":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/c32603c03e738fbf2991fd343af0c2ad3700e2bc","html":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/checksums.sha256"}}
+EXIT=0
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/readback-receipt.json?ref=automation/mac-execution-evidence
+STDOUT:
+{"name":"readback-receipt.json","path":"evidence/mac-cycle-reports/20261230T070723Z/readback-receipt.json","sha":"d0928aeac5d7eccafd6d9d6bec76e51baa653445","size":423,"url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/readback-receipt.json?ref=automation/mac-execution-evidence","html_url":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/readback-receipt.json","git_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/d0928aeac5d7eccafd6d9d6bec76e51baa653445","download_url":"https://raw.githubusercontent.com/Secure-Supplies/securesupplies-agent-network/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/readback-receipt.json","type":"file","content":"ewogICJydW4iOiAiMjAyNjEyMzBUMDcwNzIzWiIsCiAgInByZXZpb3VzX3J1\nbiI6ICIyMDI2MTIzMFQwNzA0NTNaIiwKICAicmVwb3J0X3NoYTI1NiI6ICJk\nZjk4ZDVmNDQyMTVjMTU0YjU1OTdmYzMyMmEyOGE2MDk1MGQzZmIzOTVlZmEw\nY2RlN2Y0ZWViOWFmZmUzNjZlIiwKICAiZXhlY3V0aW9uX2xvZ19zaGEyNTYi\nOiAiMzg5ZDFlYmNkNmQ5YzNkNDBjNWFjYzYxNjllZTU5ZDhlYmM2NmU5M2Nk\nMmJiZjcyYjBkZGEzMTQzN2NmMGNjNCIsCiAgIm1hbmlmZXN0X3NoYTI1NiI6\nICI0NjI4MGNmZmYwNWQ3MmI1ODEzYThmM2M3MDgwYmUzZDZkY2Q1ODRkMmUy\nNDIxZGM0ZDk3YmE1ZWVhNjZkNTllIiwKICAicmVtb3RlX3JlYWRiYWNrIjog\nIlBBU1MiLAogICJ2ZXJpZmllZF91dGMiOiAiMjAyNi0xMi0zMFQwNzowNzo0\nMS44MDU4ODArMDA6MDAiCn0K\n","encoding":"base64","_links":{"self":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/20261230T070723Z/readback-receipt.json?ref=automation/mac-execution-evidence","git":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/blobs/d0928aeac5d7eccafd6d9d6bec76e51baa653445","html":"https://github.com/Secure-Supplies/securesupplies-agent-network/blob/automation/mac-execution-evidence/evidence/mac-cycle-reports/20261230T070723Z/readback-receipt.json"}}
+EXIT=0
+PREVIOUS_EVIDENCE=VERIFIED
+STAGE 2 — LOCAL REPOSITORY
+$ git rev-parse HEAD
+STDOUT:
+9830bd82fdb2cb4a5c2124cf2681c740a49b78e8
+
+EXIT=0
+$ git branch --show-current
+STDOUT:
+main
+
+EXIT=0
+$ git status --short
+STDOUT:
+ M src/trade/policy.py
+ M tests/test_engineering_patch_executor.py
+ M tests/test_trade_policy_scope.py
+?? .venv
+?? GitHub
+?? data/jarvis-diagnostics/
+?? data/jarvis_local_coding_bridge_state.json
+?? data/web_ai_accounts_state.json
+?? evidence/mac-executions/
+?? targeted
+?? trial-data/
+
+EXIT=0
+STAGE 3 — LAUNCHER SAFETY CHECK
+$ git status --porcelain -- scripts/run_local_jarvis_mac.sh
+EXIT=0
+$ git diff -- scripts/run_local_jarvis_mac.sh
+EXIT=0
+LAUNCHER_PATCH=APPLIED
+STAGE 5 — LAUNCHER SELF-CHECK
+$ /bin/bash -n /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/scripts/run_local_jarvis_mac.sh
+EXIT=0
+STAGE 6 — REGRESSION TESTS
+$ /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/.venv/bin/pytest -q /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_agent_task_worker.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_agent_workers_default_off.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_patch_executor.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_web_ai_dispatcher.py
+STDOUT:
+...............................F.F..F.........                           [100%]
+=================================== FAILURES ===================================
+___________ test_known_mac_launch_paths_enable_workers_and_scheduler ___________
+
+    def test_known_mac_launch_paths_enable_workers_and_scheduler():
+        root = Path(__file__).resolve().parents[1]
+        launch_script = (
+            root / "scripts" / "run_local_jarvis_mac.sh"
+        ).read_text(encoding="utf-8")
+        plist_template = (
+            root / "config" / "launchd" / "com.securesupplies.jarvis.server.plist.template"
+        ).read_bytes()
+        plist = plistlib.loads(plist_template)
+        launch_env = plist["EnvironmentVariables"]
+    
+        assert "export JARVIS_AGENT_WORKERS_ENABLED=true" in launch_script
+        assert "export JARVIS_SCHEDULER_ENABLED=true" in launch_script
+>       assert launch_env["JARVIS_AGENT_WORKERS_ENABLED"] == "true"
+E       AssertionError: assert 'false' == 'true'
+E         
+E         - true
+E         + false
+
+tests/test_agent_workers_default_off.py:112: AssertionError
+_______ test_seatbelt_pro___file____is_default_deny_and_workspace_scoped _______
+
+tmp_path = PosixPath('/private/var/folders/94/jxx2djhj7g38shfvn4350sk40000gn/T/pytest-of-danieldonatelli/pytest-1/test_seatbelt_pro___file____is0')
+
+    def test_seatbelt_pro___file____is_default_deny_and_workspace_scoped(tmp_path):
+        executor = MacOSIsolatedEngineeringExecutor.__new__(MacOSIsolatedEngineeringExecutor)
+        executor.git = "/usr/bin/git"
+        executor.python = "/usr/bin/python3"
+>       pro___file___ = executor._pro___file___(tmp_path / "stage")
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'MacOSIsolatedEngineeringExecutor' object has no attribute '_pro___file___'
+
+tests/test_engineering_patch_executor.py:33: AttributeError
+_________ test_run_sets_limits_in_trusted_launcher_without_preexec_fn __________
+
+tmp_path = PosixPath('/private/var/folders/94/jxx2djhj7g38shfvn4350sk40000gn/T/pytest-of-danieldonatelli/pytest-1/test_run_sets_limits_in_truste0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1076d83c0>
+
+    def test_run_sets_limits_in_trusted_launcher_without_preexec_fn(tmp_path, monkeypatch):
+        from src.agents import engineering_patch_executor as module
+    
+        workspace = tmp_path / "workspace"
+        workspace.mkdir()
+        executor = MacOSIsolatedEngineeringExecutor.__new__(MacOSIsolatedEngineeringExecutor)
+        executor._ready = True
+        executor.sandbox_exec = "/usr/bin/sandbox-exec"
+        executor.git = "/usr/bin/git"
+        executor.python = sys.executable
+        executor._pro___file___ = lambda path: "(version 1)(deny default)"
+    
+        captured = {}
+    
+        def fake_run(command, **kwargs):
+            captured["command"] = command
+            captured["kwargs"] = kwargs
+            return subprocess.CompletedProcess(command, 0, stdout=b"ok")
+    
+        real_run = subprocess.run
+        monkeypatch.setattr(module.subprocess, "run", fake_run)
+        result = executor._run(
+            [executor.git, "status", "--short"],
+            cwd=workspace,
+            workspace=workspace,
+            timeout=10,
+        )
+    
+        launcher = workspace / ".jarvis-resource-launcher.py"
+        assert result.returncode == 0
+>       assert launcher.is____file___()
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'PosixPath' object has no attribute 'is____file___'
+
+tests/test_engineering_patch_executor.py:103: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_agent_workers_default_off.py::test_known_mac_launch_paths_enable_workers_and_scheduler
+FAILED tests/test_engineering_patch_executor.py::test_seatbelt_pro___file____is_default_deny_and_workspace_scoped
+FAILED tests/test_engineering_patch_executor.py::test_run_sets_limits_in_trusted_launcher_without_preexec_fn
+3 failed, 43 passed in 1.36s
+
+STDERR:
+/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=1
+BLOCKER=Regression failures remain. Modified user tests were preserved.
+STAGE 7 — CHANGE SCOPE
+$ git status --short
+STDOUT:
+ M scripts/run_local_jarvis_mac.sh
+ M src/trade/policy.py
+ M tests/test_engineering_patch_executor.py
+ M tests/test_trade_policy_scope.py
+?? .venv
+?? GitHub
+?? data/jarvis-diagnostics/
+?? data/jarvis_local_coding_bridge_state.json
+?? data/web_ai_accounts_state.json
+?? evidence/mac-executions/
+?? targeted
+?? trial-data/
+
+EXIT=0
+$ git diff -- scripts/run_local_jarvis_mac.sh
+STDOUT:
+diff --git a/scripts/run_local_jarvis_mac.sh b/scripts/run_local_jarvis_mac.sh
+index 8043a675..f427ca64 100644
+--- a/scripts/run_local_jarvis_mac.sh
++++ b/scripts/run_local_jarvis_mac.sh
+@@ -103,4 +103,15 @@ if [[ "${JARVIS_PREFLIGHT_ONLY:-0}" == "1" ]]; then
+   exit 0
+ fi
+ 
++
++# Explicit approval gate for autonomous task execution.
++# Workers remain disabled unless the operator opts in locally.
++if [[ "${JARVIS_AUTONOMOUS_EXECUTION_APPROVED:-false}" == "true" ]]; then
++  export JARVIS_AGENT_WORKERS_ENABLED=true
++  export JARVIS_SCHEDULER_ENABLED=true
++else
++  export JARVIS_AGENT_WORKERS_ENABLED=false
++  export JARVIS_SCHEDULER_ENABLED=false
++fi
++
+ exec "$PYTHON" -m uvicorn src.api.server:app --host 127.0.0.1 --port "${JARVIS_LOCAL_PORT:-8000}" --proxy-headers
+
+EXIT=0
