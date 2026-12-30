@@ -1,0 +1,13 @@
+{
+  "run_id": "20261230T132352Z",
+  "repo_path": "/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW",
+  "python": "/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/.venv/bin/python",
+  "commit": "4ca2f4b41b4e1d4ae71cd3bf92da9474a8c53f5c",
+  "dirty_entries": 12,
+  "exit_code": 0,
+  "workers_enabled": false,
+  "scheduler_enabled": false,
+  "spend_cap": "0.00",
+  "ollama_models_preserved": true,
+  "assessment": "PASS"
+}
