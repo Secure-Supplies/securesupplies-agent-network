@@ -1,0 +1,16 @@
+{
+  "run": "20261230T074305Z",
+  "repository": "/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW",
+  "head": "9830bd82fdb2cb4a5c2124cf2681c740a49b78e8",
+  "branch": "main",
+  "working_tree": "M scripts/run_local_jarvis_mac.sh\n M src/trade/policy.py\n M tests/test_engineering_patch_executor.py\n M tests/test_trade_policy_scope.py\n?? .venv\n?? GitHub\n?? data/jarvis-diagnostics/\n?? data/jarvis_local_coding_bridge_state.json\n?? data/web_ai_accounts_state.json\n?? evidence/mac-executions/\n?? targeted\n?? trial-data/",
+  "targeted_test_exit": 1,
+  "collection_exit": 0,
+  "deployment": "NOT_DEPLOYED",
+  "workers": "DEFAULT_OFF",
+  "scheduler": "DEFAULT_OFF",
+  "spend_limit_usd": 0,
+  "ollama_models": "PRESERVED_NOT_TOUCHED",
+  "assessment": "BLOCKED",
+  "next_action": "Review captured assertion/source context and repair only source-confirmed test defects; retain worker/scheduler default-off."
+}
