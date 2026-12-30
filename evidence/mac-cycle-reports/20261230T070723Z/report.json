@@ -1,0 +1,39 @@
+{
+  "run": "20261230T070723Z",
+  "previous_run": "20261230T070453Z",
+  "started_utc": "2026-12-30T07:07:23.494408+00:00",
+  "repair": "Explicit repository-root PYTHONPATH for pytest",
+  "source_changes": [],
+  "user_changes_preserved": true,
+  "tests": "FAIL",
+  "collection": "PASS",
+  "blockers": [
+    "Collected regression tests failed during execution."
+  ],
+  "readiness": "4/10 provisional; not yet re-rated",
+  "previous_evidence": "CHECKSUMS_AND_RECEIPT_VERIFIED",
+  "previous_test_exit": 2,
+  "previous_test_status": "FAIL",
+  "local_repository": "/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW",
+  "local_head": "9830bd82fdb2cb4a5c2124cf2681c740a49b78e8",
+  "local_branch": "main",
+  "uncommitted_changes": "M src/trade/policy.py\n M tests/test_engineering_patch_executor.py\n M tests/test_trade_policy_scope.py\n?? .venv\n?? GitHub\n?? data/jarvis-diagnostics/\n?? data/jarvis_local_coding_bridge_state.json\n?? data/web_ai_accounts_state.json\n?? evidence/mac-executions/\n?? targeted\n?? trial-data/",
+  "package_path_checks": {
+    "src": true,
+    "src/agents": true,
+    "src/core": true,
+    "src/agents/engineering_patch_executor.py": true,
+    "src/agents/engineering_task_contract.py": true,
+    "src/agents/engineering_patch_worker.py": true,
+    "src/core/web_ai_accounts.py": true,
+    "src/core/config_flags.py": true
+  },
+  "pytest_executable": "/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/.venv/bin/pytest",
+  "pythonpath_repository_root": "/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW",
+  "pythonpath_repair": "APPLIED_TO_TEST_PROCESS_ONLY",
+  "package_resolution": "PASS",
+  "collection_exit": 0,
+  "test_exit": 1,
+  "next_action": "Fix the first failing collected regression and add a targeted test.",
+  "finished_utc": "2026-12-30T07:07:30.528916+00:00"
+}
