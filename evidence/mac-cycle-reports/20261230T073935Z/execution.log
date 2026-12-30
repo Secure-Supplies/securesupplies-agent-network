@@ -1,0 +1,87 @@
+==================================================
+SECURE SUPPLIES JARVIS ENGINEERING CYCLE 20261230T073935Z
+==================================================
+
+STAGE 1 — PRESERVE MAC STATE
+Branch: main
+HEAD: 9830bd82fdb2cb4a5c2124cf2681c740a49b78e8
+ M scripts/run_local_jarvis_mac.sh
+ M src/trade/policy.py
+ M tests/test_engineering_patch_executor.py
+ M tests/test_trade_policy_scope.py
+?? .venv
+?? GitHub
+?? data/jarvis-diagnostics/
+?? data/jarvis_local_coding_bridge_state.json
+?? data/web_ai_accounts_state.json
+?? evidence/mac-executions/
+?? targeted
+?? trial-data/
+
+STAGE 2 — VERIFY PREVIOUS GITHUB EVIDENCE
+Previous run: 20261230T071333Z
+Previous report checksum: PASS
+Previous log checksum: PASS
+Previous receipt: PASS
+Previous test status: unknown
+
+STAGE 3 — SOURCE-CONFIRMED REPAIRS
+Repaired executor reference: _profile
+SKIPPED: launcher Path assignment not uniquely established
+Narrow test-only modifications saved
+Executor methods: ['__init__', '_profile', '_run', 'execute']
+
+STAGE 4 — STATIC VALIDATION
+Python compilation: PASS
+Launcher syntax: PASS
+
+STAGE 5 — FOCUSED REGRESSION TESTS
+/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+==================================== ERRORS ====================================
+__________ ERROR collecting tests/test_engineering_patch_executor.py ___________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_patch_executor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_engineering_patch_executor.py:9: in <module>
+    from src.agents.engineering_patch_executor import (
+E   ModuleNotFoundError: No module named 'src.agents.engineering_patch_executor'
+___________ ERROR collecting tests/test_agent_workers_default_off.py ___________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_agent_workers_default_off.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_agent_workers_default_off.py:11: in <module>
+    from src.core.config_flags import env_flag
+E   ModuleNotFoundError: No module named 'src.core.config_flags'
+_______________ ERROR collecting tests/test_web_ai_dispatcher.py _______________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_web_ai_dispatcher.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_web_ai_dispatcher.py:3: in <module>
+    from src.core.web_ai_accounts import WebAccountError, WebAccountRegistry, WebSessionManager
+E   ModuleNotFoundError: No module named 'src.core.web_ai_accounts'
+=========================== short test summary info ============================
+ERROR tests/test_engineering_patch_executor.py
+ERROR tests/test_agent_workers_default_off.py
+ERROR tests/test_web_ai_dispatcher.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.11s
+
+STAGE 6 — GENERATE REPORT
+
+STAGE 7 — FINALIZE REPORT AND LOG
+cp: /var/folders/94/jxx2djhj7g38shfvn4350sk40000gn/T//ssg-engineering.TL2QVv/execution.log and /var/folders/94/jxx2djhj7g38shfvn4350sk40000gn/T//ssg-engineering.TL2QVv/execution.log are identical (not copied).
+
+STAGE 8 — PUBLISH GITHUB EVIDENCE
