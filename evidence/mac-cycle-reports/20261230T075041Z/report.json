@@ -1,0 +1,19 @@
+{
+  "run":"20261230T075041Z",
+  "repository":"/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW",
+  "head":"2e3685595aa18386778248077015c37e00933034",
+  "branch":"main",
+  "working_tree":" M scripts/run_local_jarvis_mac.sh; M src/trade/policy.py; M tests/test_trade_policy_scope.py;?? .venv;?? GitHub;?? data/jarvis-diagnostics/;?? data/jarvis_local_coding_bridge_state.json;?? data/web_ai_accounts_state.json;?? evidence/mac-executions/;?? targeted;?? trial-data/;",
+  "shell_syntax_exit":0,
+  "targeted_test_exit":1,
+  "collection_exit":0,
+  "filesystem_access_exit":0,
+  "safari_probe_exit":,
+  "deployment":"NOT_DEPLOYED",
+  "workers":"DEFAULT_OFF",
+  "scheduler":"DEFAULT_OFF",
+  "spend_limit_usd":0,
+  "ollama_models":"PRESERVED_NOT_TOUCHED",
+  "primary_exit":1,
+  "assessment":"BLOCKED"
+}
