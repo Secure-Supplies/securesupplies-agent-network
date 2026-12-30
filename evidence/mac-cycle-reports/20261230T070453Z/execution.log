@@ -1,0 +1,129 @@
+STAGE 1 — GITHUB CONNECTION
+$ gh auth status
+STDOUT github.com
+  ✓ Logged in to github.com account SecureSupplies (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+EXIT=0
+$ gh api repos/Secure-Supplies/securesupplies-agent-network
+STDOUT network/subscription","commits_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/commits{/sha}","git_commits_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/commits{/sha}","comments_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/comments{/number}","issue_comment_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/issues/comments{/number}","contents_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/contents/{+path}","compare_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/compare/{base}...{head}","merges_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/merges","archive_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/{archive_format}{/ref}","downloads_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/downloads","issues_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/issues{/number}","pulls_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/pulls{/number}","milestones_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/milestones{/number}","notifications_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/notifications{?since,all,participating}","labels_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/labels{/name}","releases_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/releases{/id}","deployments_url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/deployments","created_at":"2026-11-20T03:20:04Z","updated_at":"2026-12-07T10:05:28Z","pushed_at":"2026-12-27T10:44:43Z","git_url":"git://github.com/Secure-Supplies/securesupplies-agent-network.git","ssh_url":"git@github.com:Secure-Supplies/securesupplies-agent-network.git","clone_url":"https://github.com/Secure-Supplies/securesupplies-agent-network.git","svn_url":"https://github.com/Secure-Supplies/securesupplies-agent-network","homepage":"https://securesupplies-secure-supplies-agent-network.hf.space/","size":1211,"stargazers_count":0,"watchers_count":0,"language":"Python","has_issues":true,"has_projects":true,"has_downloads":false,"has_wiki":true,"has_pages":true,"has_discussions":true,"forks_count":0,"mirror_url":null,"archived":false,"disabled":false,"open_issues_count":77,"license":{"key":"other","name":"Other","spdx_id":"NOASSERTION","url":null,"node_id":"MDc6TGljZW5zZTA="},"allow_forking":true,"is_template":false,"web_commit_signoff_required":false,"has_pull_requests":true,"pull_request_creation_policy":"all","topics":["3d-printing","affiliate-marketing","agent-network","agents-md","ai-agents","def","diesel-exhaust-fluid","emissions-reduction","fleet","fuel","llms-txt","multi-agent-system","nano-bubble-water-fuel","openclaw","pcb","secure-supplies"],"visibility":"public","forks":0,"open_issues":77,"watchers":0,"default_branch":"main","permissions":{"admin":true,"maintain":true,"push":true,"triage":true,"pull":true},"temp_clone_token":"","allow_squash_merge":true,"allow_merge_commit":true,"allow_rebase_merge":true,"allow_auto_merge":false,"delete_branch_on_merge":false,"allow_update_branch":false,"use_squash_pr_title_as_default":false,"squash_merge_commit_message":"COMMIT_MESSAGES","squash_merge_commit_title":"COMMIT_OR_PR_TITLE","merge_commit_message":"PR_TITLE","merge_commit_title":"MERGE_MESSAGE","security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"},"dependabot_security_updates":{"status":"enabled"},"secret_scanning_non_provider_patterns":{"status":"disabled"},"secret_scanning_validity_checks":{"status":"disabled"}},"custom_properties":{},"organization":{"login":"Secure-Supplies","id":66460537,"node_id":"MDEyOk9yZ2FuaXphdGlvbjY2NDYwNTM3","avatar_url":"https://avatars.githubusercontent.com/u/66460537?v=4","gravatar_id":"","url":"https://api.github.com/users/Secure-Supplies","html_url":"https://github.com/Secure-Supplies","followers_url":"https://api.github.com/users/Secure-Supplies/followers","following_url":"https://api.github.com/users/Secure-Supplies/following{/other_user}","gists_url":"https://api.github.com/users/Secure-Supplies/gists{/gist_id}","starred_url":"https://api.github.com/users/Secure-Supplies/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/Secure-Supplies/subscriptions","organizations_url":"https://api.github.com/users/Secure-Supplies/orgs","repos_url":"https://api.github.com/users/Secure-Supplies/repos","events_url":"https://api.github.com/users/Secure-Supplies/events{/privacy}","received_events_url":"https://api.github.com/users/Secure-Supplies/received_events","type":"Organization","user_view_type":"public","site_admin":false},"network_count":0,"subscribers_count":0}
+EXIT=0
+DEFAULT_BRANCH=main
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/git/ref/heads/main
+STDOUT {"ref":"refs/heads/main","node_id":"REF_kwDOV1EHAa9yZWZzL2hlYWRzL21haW4","url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/refs/heads/main","object":{"sha":"aecf9a7a7879107a7a8df11cb15238c2d861e0c5","type":"commit","url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/commits/aecf9a7a7879107a7a8df11cb15238c2d861e0c5"}}
+EXIT=0
+STAGE 2 — EVIDENCE BRANCH RECOVERY
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/git/ref/heads/automation/mac-execution-evidence
+STDOUT {"message":"Not Found","documentation_url":"https://docs.github.com/rest/git/refs#get-a-reference","status":"404"}
+STDERR gh: Not Found (HTTP 404)
+
+EXIT=1
+$ gh api -X POST repos/Secure-Supplies/securesupplies-agent-network/git/refs -f ref=refs/heads/automation/mac-execution-evidence -f sha=aecf9a7a7879107a7a8df11cb15238c2d861e0c5
+STDOUT {"ref":"refs/heads/automation/mac-execution-evidence","node_id":"REF_kwDOV1EHAdoALHJlZnMvaGVhZHMvYXV0b21hdGlvbi9tYWMtZXhlY3V0aW9uLWV2aWRlbmNl","url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/refs/heads/automation/mac-execution-evidence","object":{"sha":"aecf9a7a7879107a7a8df11cb15238c2d861e0c5","type":"commit","url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/commits/aecf9a7a7879107a7a8df11cb15238c2d861e0c5"}}
+EXIT=0
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/git/ref/heads/automation/mac-execution-evidence
+STDOUT {"ref":"refs/heads/automation/mac-execution-evidence","node_id":"REF_kwDOV1EHAdoALHJlZnMvaGVhZHMvYXV0b21hdGlvbi9tYWMtZXhlY3V0aW9uLWV2aWRlbmNl","url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/refs/heads/automation/mac-execution-evidence","object":{"sha":"aecf9a7a7879107a7a8df11cb15238c2d861e0c5","type":"commit","url":"https://api.github.com/repos/Secure-Supplies/securesupplies-agent-network/git/commits/aecf9a7a7879107a7a8df11cb15238c2d861e0c5"}}
+EXIT=0
+EVIDENCE_BRANCH_READBACK=PASS
+STAGE 3 — PREVIOUS EVIDENCE
+$ gh api repos/Secure-Supplies/securesupplies-agent-network/contents/evidence/mac-cycle-reports/LATEST?ref=automation/mac-execution-evidence
+STDOUT {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}
+STDERR gh: Not Found (HTTP 404)
+
+EXIT=1
+No previous LATEST pointer: creating initial baseline.
+STAGE 4 — LOCAL JARVIS REPOSITORY
+$ git rev-parse HEAD
+STDOUT 9830bd82fdb2cb4a5c2124cf2681c740a49b78e8
+
+EXIT=0
+$ git branch --show-current
+STDOUT main
+
+EXIT=0
+$ git status --short
+STDOUT  M src/trade/policy.py
+ M tests/test_engineering_patch_executor.py
+ M tests/test_trade_policy_scope.py
+?? .venv
+?? GitHub
+?? data/jarvis-diagnostics/
+?? data/jarvis_local_coding_bridge_state.json
+?? data/web_ai_accounts_state.json
+?? evidence/mac-executions/
+?? targeted
+?? trial-data/
+
+EXIT=0
+$ /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/.venv/bin/pytest -q /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_agent_task_worker.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_patch_executor.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_task_contract.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_patch_worker.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_web_ai_dispatcher.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_telegram_bridge_worker.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_discovery_worker.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_dispatch_receipt_verifier.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_dispatch_receipt_evidence.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_task_worker_sqlite_diagnostics.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_task_worker_heartbeat_shutdown.py /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_agent_workers_default_off.py
+STDOUT 
+==================================== ERRORS ====================================
+__________ ERROR collecting tests/test_engineering_patch_executor.py ___________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_patch_executor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_engineering_patch_executor.py:9: in <module>
+    from src.agents.engineering_patch_executor import (
+E   ModuleNotFoundError: No module named 'src.agents.engineering_patch_executor'
+___________ ERROR collecting tests/test_engineering_task_contract.py ___________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_task_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_engineering_task_contract.py:5: in <module>
+    from src.agents.engineering_task_contract import (
+E   ModuleNotFoundError: No module named 'src.agents.engineering_task_contract'
+___________ ERROR collecting tests/test_engineering_patch_worker.py ____________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_engineering_patch_worker.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_engineering_patch_worker.py:10: in <module>
+    from src.agents.engineering_patch_worker import ENGINEERING_TASK_TYPE
+E   ModuleNotFoundError: No module named 'src.agents.engineering_patch_worker'
+_______________ ERROR collecting tests/test_web_ai_dispatcher.py _______________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_web_ai_dispatcher.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_web_ai_dispatcher.py:3: in <module>
+    from src.core.web_ai_accounts import WebAccountError, WebAccountRegistry, WebSessionManager
+E   ModuleNotFoundError: No module named 'src.core.web_ai_accounts'
+___________ ERROR collecting tests/test_agent_workers_default_off.py ___________
+ImportError while importing test module '/Users/danieldonatelli/SECURE-SUPPLIES-JARVIS-NEW/tests/test_agent_workers_default_off.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_agent_workers_default_off.py:11: in <module>
+    from src.core.config_flags import env_flag
+E   ModuleNotFoundError: No module named 'src.core.config_flags'
+=========================== short test summary info ============================
+ERROR tests/test_engineering_patch_executor.py
+ERROR tests/test_engineering_task_contract.py
+ERROR tests/test_engineering_patch_worker.py
+ERROR tests/test_web_ai_dispatcher.py
+ERROR tests/test_agent_workers_default_off.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+5 errors in 0.21s
+
+STDERR /Users/danieldonatelli/SECURE-SUPPLIES-JARVIS/.venv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+EXIT=2
+BLOCKER Focused regression tests failed.
