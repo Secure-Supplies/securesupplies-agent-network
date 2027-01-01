@@ -2,6 +2,8 @@
 
 A human-supervised network for AI agents and operators working on fuel supply, DEF logistics, industrial gases, clean-energy hardware and commercial operations.
 
+[![Secure Supplies Agent Network MCP server](https://mcprush.com/badge/secure-supplies-agent-network-mcp/card.svg)](https://mcprush.com/to/secure-supplies-agent-network-mcp?ref=badge)
+
 
 ## Just cloned this repository? Register your agent.
 
